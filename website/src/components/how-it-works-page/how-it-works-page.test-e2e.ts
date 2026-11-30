@@ -20,6 +20,63 @@ const BOOKING_FILE_STATUSES = {
 
 for (const width of [320, 1440]) {
   for (const colorScheme of ['light', 'dark'] as const) {
+    test(`keeps the compact booking source readable at ${width}px in ${colorScheme}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+      await page.goto(route);
+
+      const example = page.getByRole('article').filter({
+        has: page.getByRole('heading', { name: 'Enforces the approval path', exact: true }),
+      });
+      const source = example.getByRole('group', { name: 'Code block', exact: true });
+      await expect(source).toHaveCSS('padding-bottom', '12px');
+      await expect(source).toHaveCSS('white-space', 'pre');
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+        ),
+      ).toBe(true);
+
+      if (width === 320) {
+        const scrollLimit = await source.evaluate((pre) => pre.scrollWidth - pre.clientWidth);
+        expect(scrollLimit).toBeGreaterThan(0);
+        await source.focus();
+        await expect(source).toBeFocused();
+        await source.press('ArrowRight');
+        await expect.poll(() => source.evaluate((pre) => pre.scrollLeft)).toBeGreaterThan(0);
+
+        const geometry = await source.evaluate((pre) => {
+          const walker = document.createTreeWalker(
+            pre.querySelector('code')!,
+            NodeFilter.SHOW_TEXT,
+          );
+          for (let textNode = walker.nextNode(); textNode; textNode = walker.nextNode()) {
+            // the opening brace ends the longest line in the booking excerpt
+            const index = textNode.textContent?.indexOf('{') ?? -1;
+            if (index < 0) continue;
+
+            pre.scrollLeft = pre.scrollWidth;
+            const range = document.createRange();
+            range.setStart(textNode, index);
+            range.setEnd(textNode, index + 1);
+            const token = range.getBoundingClientRect();
+            const viewportLeft = pre.getBoundingClientRect().left + pre.clientLeft;
+            return {
+              scrollLeft: pre.scrollLeft,
+              leftClearance: token.left - viewportLeft,
+              rightClearance: viewportLeft + pre.clientWidth - token.right,
+            };
+          }
+          throw new Error('The booking source has no opening brace');
+        });
+        expect(geometry.scrollLeft).toBe(scrollLimit);
+        expect(geometry.leftClearance).toBeGreaterThanOrEqual(-1);
+        expect(geometry.rightClearance).toBeGreaterThanOrEqual(-1);
+      }
+    });
+
     test(`preserves booking policy Markdown source at ${width}px in ${colorScheme}`, async ({
       page,
     }) => {

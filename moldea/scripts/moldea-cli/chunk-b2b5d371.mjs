@@ -1,18 +1,19 @@
 const e = import.meta.filename, t = import.meta.dirname;
 import { n, r, t as i } from "./chunk-d6656fa6.mjs";
+import { a } from "./chunk-6bfebb90.mjs";
 //#region __vite-browser-external
-var a = i(((e, t) => {
+var o = i(((e, t) => {
 	t.exports = {};
-})), o = r(i(((r, i) => {
-	var o = {};
+})), s = r(i(((r, i) => {
+	var a = {};
 	((r) => {
-		var i = Object.defineProperty, o = (e, t) => {
+		var i = Object.defineProperty, a = (e, t) => {
 			for (var n in t) i(e, n, {
 				get: t[n],
 				enumerable: !0
 			});
 		}, s = (e) => e, c = {};
-		o(c, {
+		a(c, {
 			ANONYMOUS: () => w$,
 			AccessFlags: () => bi,
 			AssertionLevel: () => Pt,
@@ -3958,7 +3959,7 @@ ${n.join("\n")}
 			return cr;
 		}
 		var dr = lr ? () => lr.now() : Date.now, fr = {};
-		o(fr, {
+		a(fr, {
 			clearMarks: () => Ar,
 			clearMeasures: () => kr,
 			createTimer: () => gr,
@@ -4810,13 +4811,13 @@ ${n.join("\n")}
 		}
 		var La = (() => {
 			function r() {
-				let r = /^native |^\([^)]+\)$|^(?:internal[\\/]|[\w\s]+(?:\.js)?$)/, i = n("fs"), o = n("path"), s = n("os"), c;
+				let r = /^native |^\([^)]+\)$|^(?:internal[\\/]|[\w\s]+(?:\.js)?$)/, i = n("fs"), a = n("path"), s = n("os"), c;
 				try {
 					c = n("crypto");
 				} catch {
 					c = void 0;
 				}
-				let l, u = "./profile.cpuprofile", d = process.platform === "darwin", f = process.platform === "linux" || d, p = { throwIfNoEntry: !1 }, m = s.platform(), h = O(), g = i.realpathSync.native ? process.platform === "win32" ? I : i.realpathSync.native : i.realpathSync, _ = e.endsWith("sys.js") ? o.join(o.dirname(t), "__fake__.js") : e, v = process.platform === "win32" || d, y = Mt(() => process.cwd()), { watchFile: b, watchDirectory: x } = Fa({
+				let l, u = "./profile.cpuprofile", d = process.platform === "darwin", f = process.platform === "linux" || d, p = { throwIfNoEntry: !1 }, m = s.platform(), h = O(), g = i.realpathSync.native ? process.platform === "win32" ? I : i.realpathSync.native : i.realpathSync, _ = e.endsWith("sys.js") ? a.join(a.dirname(t), "__fake__.js") : e, v = process.platform === "win32" || d, y = Mt(() => process.cwd()), { watchFile: b, watchDirectory: x } = Fa({
 					pollingWatchFileWorker: A,
 					getModifiedTime: ae,
 					setTimeout,
@@ -4852,7 +4853,7 @@ ${n.join("\n")}
 					watchFile: b,
 					watchDirectory: x,
 					preferNonRecursiveWatch: !v,
-					resolvePath: (e) => o.resolve(e),
+					resolvePath: (e) => a.resolve(e),
 					fileExists: re,
 					directoryExists: P,
 					getAccessibleFileSystemEntries: M,
@@ -4894,7 +4895,7 @@ ${n.join("\n")}
 					debugMode: !!process.env.NODE_INSPECTOR_IPC || !!process.env.VSCODE_INSPECTOR_OPTIONS || L(process.execArgv, (e) => /^--(?:inspect|debug)(?:-brk)?(?:=\d+)?$/i.test(e)) || !!process.recordreplay,
 					tryEnableSourceMapsForHost() {
 						try {
-							a().install();
+							o().install();
 						} catch {}
 					},
 					setTimeout,
@@ -4945,10 +4946,10 @@ ${n.join("\n")}
 					}), !0;
 				}
 				function T(e) {
-					let t = 0, n = new Map(), i = fo(o.dirname(_)), a = `file://${U(i) === 1 ? "" : "/"}${i}`;
+					let t = 0, n = new Map(), i = fo(a.dirname(_)), o = `file://${U(i) === 1 ? "" : "/"}${i}`;
 					for (let i of e.nodes) if (i.callFrame.url) {
 						let e = fo(i.callFrame.url);
-						No(a, e, h) ? i.callFrame.url = zo(a, e, a, fn(h), !0) : r.test(e) || (i.callFrame.url = (n.has(e) ? n : n.set(e, `external${t}.js`)).get(e), t++);
+						No(o, e, h) ? i.callFrame.url = zo(o, e, o, fn(h), !0) : r.test(e) || (i.callFrame.url = (n.has(e) ? n : n.set(e, `external${t}.js`)).get(e), t++);
 					}
 					return e;
 				}
@@ -4957,9 +4958,9 @@ ${n.join("\n")}
 						let t = l;
 						return l.post("Profiler.stop", (n, { profile: r }) => {
 							if (!n) {
-								C(u)?.isDirectory() && (u = o.join(u, `${new Date().toISOString().replace(/:/g, "-")}+P${process.pid}.cpuprofile`));
+								C(u)?.isDirectory() && (u = a.join(u, `${new Date().toISOString().replace(/:/g, "-")}+P${process.pid}.cpuprofile`));
 								try {
-									i.mkdirSync(o.dirname(u), { recursive: !0 });
+									i.mkdirSync(a.dirname(u), { recursive: !0 });
 								} catch {}
 								i.writeFileSync(u, JSON.stringify(T(r)));
 							}
@@ -35276,7 +35277,7 @@ ${n.join("\n")}
 			}
 		}
 		var Ez = {};
-		o(Ez, {
+		a(Ez, {
 			RelativePreference: () => Oz,
 			countPathComponents: () => Bz,
 			forEachFileNameOfModule: () => Dne,
@@ -77042,7 +77043,7 @@ ${n.join("\n")}
 			}
 		}
 		var AY = {};
-		o(AY, {
+		a(AY, {
 			NameValidationResult: () => YY,
 			discoverTypings: () => $re,
 			isTypingUpToDate: () => KY,
@@ -80968,7 +80969,7 @@ ${n.join("\n")}
 			return e;
 		}
 		var a0 = {};
-		o(a0, { getNavigateToItems: () => foe });
+		a(a0, { getNavigateToItems: () => foe });
 		function foe(e, t, n, r, i, a, o, s) {
 			let c = L1(r);
 			if (!c) return f;
@@ -81053,7 +81054,7 @@ ${n.join("\n")}
 			};
 		}
 		var s0 = {};
-		o(s0, {
+		a(s0, {
 			getNavigationBarItems: () => Coe,
 			getNavigationTree: () => woe
 		});
@@ -81527,7 +81528,7 @@ ${n.join("\n")}
 			return e = e.length > c0 ? e.substring(0, c0) + "..." : e, e.replace(/\\?(?:\r?\n|[\r\u2028\u2029])/g, "");
 		}
 		var N0 = {};
-		o(N0, {
+		a(N0, {
 			addExportsInOldFile: () => e2,
 			addImportsForMovedSymbols: () => t2,
 			addNewFileToTsconfig: () => $0,
@@ -83726,7 +83727,7 @@ ${e.split("\n").map((e) => ` * ${e}`).join("\n")}
 			l && (Fk(l) || Ik(l) || Lk(l)) && (Xk(s) ? n.replaceNodeRange(e, c, a, l) : Zk(s) && n.replaceNode(e, s, J.createBinaryExpression(l, J.createToken(61), s.whenFalse)));
 		}
 		var Hle = {};
-		o(Hle, {
+		a(Hle, {
 			Messages: () => Z2,
 			RangeFacts: () => Gle,
 			getRangeToExtract: () => Q2,
@@ -86370,7 +86371,7 @@ ${e.split("\n").map((e) => ` * ${e}`).join("\n")}
 			return a.diagnostics = pe(a.diagnostics, r), a;
 		}
 		var k4 = {};
-		o(k4, { spanInSourceFileAtLocation: () => mde });
+		a(k4, { spanInSourceFileAtLocation: () => mde });
 		function mde(e, t) {
 			if (e.isDeclarationFile) return;
 			let n = hZ(e, t), r = e.getLineAndCharacterOfPosition(t).line;
@@ -86665,7 +86666,7 @@ ${e.split("\n").map((e) => ` * ${e}`).join("\n")}
 			}
 		}
 		var A4 = {};
-		o(A4, {
+		a(A4, {
 			createCallHierarchyItem: () => P4,
 			getIncomingCalls: () => jde,
 			getOutgoingCalls: () => Vde,
@@ -86973,9 +86974,9 @@ ${e.split("\n").map((e) => ` * ${e}`).join("\n")}
 			return t.flags & 33554432 || ZO(t) ? [] : st(Rde(e, t), Ode, (t) => Bde(e, t));
 		}
 		var F4 = {};
-		o(F4, { v2020: () => Hde });
+		a(F4, { v2020: () => Hde });
 		var Hde = {};
-		o(Hde, {
+		a(Hde, {
 			TokenEncodingConsts: () => Eue,
 			TokenModifier: () => Oue,
 			TokenType: () => Due,
@@ -86983,7 +86984,7 @@ ${e.split("\n").map((e) => ` * ${e}`).join("\n")}
 			getSemanticClassifications: () => kue
 		});
 		var I4 = {};
-		o(I4, {
+		a(I4, {
 			PreserveOptionalFlags: () => Vve,
 			addNewNodeForMemberSymbol: () => Hve,
 			codeFixAll: () => G4,
@@ -93271,7 +93272,7 @@ ${e.split("\n").map((e) => ` * ${e}`).join("\n")}
 			} else return e.typeArguments;
 		}
 		var P8 = {};
-		o(P8, {
+		a(P8, {
 			CompletionKind: () => hxe,
 			CompletionSource: () => xbe,
 			SortText: () => I8,
@@ -95606,7 +95607,7 @@ ${e.split("\n").map((e) => ` * ${e}`).join("\n")}
 			return e === "abstract" || e === "async" || e === "await" || e === "declare" || e === "module" || e === "namespace" || e === "type" || e === "satisfies" || e === "as";
 		}
 		var m5 = {};
-		o(m5, {
+		a(m5, {
 			getStringLiteralCompletionDetails: () => eSe,
 			getStringLiteralCompletions: () => Qxe
 		});
@@ -96236,7 +96237,7 @@ ${e.split("\n").map((e) => ` * ${e}`).join("\n")}
 			return Lk(e.parent) && Ie(e.parent.arguments) === e && Y(e.parent.expression) && e.parent.expression.escapedText === "require";
 		}
 		var C5 = {};
-		o(C5, {
+		a(C5, {
 			Core: () => L5,
 			DefinitionKind: () => ZSe,
 			EntryKind: () => QSe,
@@ -97830,7 +97831,7 @@ ${e.split("\n").map((e) => ` * ${e}`).join("\n")}
 			}
 		})(L5 ||= {});
 		var R5 = {};
-		o(R5, {
+		a(R5, {
 			createDefinitionInfo: () => H5,
 			getDefinitionAndBoundSpan: () => jCe,
 			getDefinitionAtPosition: () => bCe,
@@ -98215,7 +98216,7 @@ ${e.split("\n").map((e) => ` * ${e}`).join("\n")}
 			}
 		}
 		var q5 = {};
-		o(q5, { provideInlayHints: () => WCe });
+		a(q5, { provideInlayHints: () => WCe });
 		var BCe = (e) => RegExp(`^\\s?/\\*\\*?\\s?${e}\\s?\\*\\/\\s?$`);
 		function VCe(e) {
 			return e.includeInlayParameterNameHints === "literals" || e.includeInlayParameterNameHints === "all";
@@ -98603,7 +98604,7 @@ ${e.split("\n").map((e) => ` * ${e}`).join("\n")}
 			}
 		}
 		var J5 = {};
-		o(J5, {
+		a(J5, {
 			getDocCommentTemplateAtPosition: () => cwe,
 			getJSDocParameterNameCompletionDetails: () => swe,
 			getJSDocParameterNameCompletions: () => owe,
@@ -98871,7 +98872,7 @@ ${e.split("\n").map((e) => ` * ${e}`).join("\n")}
 			}
 		}
 		var Z5 = {};
-		o(Z5, { mapCode: () => hwe });
+		a(Z5, { mapCode: () => hwe });
 		function hwe(e, t, n, r, i, a) {
 			return v7.ChangeTracker.with({
 				host: r,
@@ -98954,7 +98955,7 @@ ${t}
 			e.pos = -1, e.end = -1, e.forEachChild(bwe);
 		}
 		var e7 = {};
-		o(e7, {
+		a(e7, {
 			compareImportsOrRequireStatements: () => Xwe,
 			compareModuleSpecifiers: () => $we,
 			getImportDeclarationInsertionIndex: () => Jwe,
@@ -99345,7 +99346,7 @@ ${t}
 			return jwe(e, t, r7(!!n));
 		}
 		var a7 = {};
-		o(a7, { collectElements: () => eTe });
+		a(a7, { collectElements: () => eTe });
 		function eTe(e, t) {
 			let n = [];
 			return tTe(e, t, n), nTe(e, n), n.sort((e, t) => e.textSpan.start - t.textSpan.start), n;
@@ -99536,7 +99537,7 @@ ${t}
 			return cZ(t, 19, n);
 		}
 		var l7 = {};
-		o(l7, {
+		a(l7, {
 			getRenameInfo: () => uTe,
 			nodeIsEligibleForRename: () => vTe
 		});
@@ -99643,7 +99644,7 @@ ${t}
 			}
 		}
 		var d7 = {};
-		o(d7, {
+		a(d7, {
 			getArgumentInfoForCompletions: () => wTe,
 			getSignatureHelpItems: () => yTe
 		});
@@ -100083,7 +100084,7 @@ ${t}
 			};
 		}
 		var p7 = {};
-		o(p7, { getSmartSelectionRange: () => rEe });
+		a(p7, { getSmartSelectionRange: () => rEe });
 		function rEe(e, t) {
 			let n = { textSpan: Tc(t.getFullStart(), t.getEnd()) }, r = t;
 			outer: for (;;) {
@@ -100189,7 +100190,7 @@ ${t}
 			}
 		}
 		var _7 = {};
-		o(_7, {
+		a(_7, {
 			getSymbolDisplayPartsDocumentationAndSymbolKind: () => gEe,
 			getSymbolKind: () => dEe,
 			getSymbolModifiers: () => mEe
@@ -100483,7 +100484,7 @@ ${t}
 			});
 		}
 		var v7 = {};
-		o(v7, {
+		a(v7, {
 			ChangeTracker: () => OEe,
 			LeadingTriviaOption: () => SEe,
 			TrailingTriviaOption: () => CEe,
@@ -101428,7 +101429,7 @@ ${n.prefix}` : "\n" : n.prefix
 			});
 		}
 		var O7 = {};
-		o(O7, {
+		a(O7, {
 			FormattingContext: () => GEe,
 			FormattingRequestKind: () => WEe,
 			RuleAction: () => YEe,
@@ -103296,7 +103297,7 @@ ${n.prefix}` : "\n" : n.prefix
 			}
 		})(X7 ||= {});
 		var Z7 = {};
-		o(Z7, { preparePasteEdits: () => FOe });
+		a(Z7, { preparePasteEdits: () => FOe });
 		function FOe(e, t, n) {
 			let r = !1;
 			return t.forEach((t) => {
@@ -103318,7 +103319,7 @@ ${n.prefix}` : "\n" : n.prefix
 			}), r;
 		}
 		var Q7 = {};
-		o(Q7, { pasteEditsProvider: () => LOe });
+		a(Q7, { pasteEditsProvider: () => LOe });
 		var IOe = "providePostPasteEdits";
 		function LOe(e, t, n, r, i, a, o, s) {
 			return {
@@ -103387,7 +103388,7 @@ ${n.prefix}` : "\n" : n.prefix
 			};
 		}
 		var BOe = {};
-		o(BOe, {
+		a(BOe, {
 			ANONYMOUS: () => w$,
 			AccessFlags: () => bi,
 			AssertionLevel: () => Pt,
@@ -105703,7 +105704,7 @@ ${n.prefix}` : "\n" : n.prefix
 			}) }) };
 		}
 		var QOe = {};
-		o(QOe, {
+		a(QOe, {
 			ActionInvalidate: () => MY,
 			ActionPackageInstalled: () => NY,
 			ActionSet: () => jY,
@@ -105801,7 +105802,7 @@ ${n.prefix}` : "\n" : n.prefix
 			updateProjectIfDirty: () => z9
 		});
 		var $Oe = {};
-		o($Oe, {
+		a($Oe, {
 			TypingsInstaller: () => ike,
 			getNpmCommandForInstallation: () => rke,
 			installNpmPackages: () => nke,
@@ -106203,7 +106204,7 @@ ${n.prefix}` : "\n" : n.prefix
 			return t === "tsconfig.json" || t === "jsconfig.json" ? t : void 0;
 		}
 		var gke = {};
-		o(gke, {
+		a(gke, {
 			ClassificationType: () => bX,
 			CommandTypes: () => _ke,
 			CompletionTriggerKind: () => aX,
@@ -112292,7 +112293,7 @@ Additional information: BADCLIENT: Bad error code, ${l} not found in range ${a}.
 		};
 		Cje.requestDelayMillis = 100;
 		var wje = Cje, Tje = {};
-		o(Tje, {
+		a(Tje, {
 			ActionInvalidate: () => MY,
 			ActionPackageInstalled: () => NY,
 			ActionSet: () => jY,
@@ -112398,13 +112399,13 @@ Additional information: BADCLIENT: Bad error code, ${l} not found in range ${a}.
 		} });
 	})({
 		get exports() {
-			return o;
+			return a;
 		},
 		set exports(e) {
-			o = e, i !== void 0 && i.exports && (i.exports = e);
+			a = e, i !== void 0 && i.exports && (i.exports = e);
 		}
 	});
-}))(), 1), s = (e, t) => o.default.canHaveModifiers(e) && o.default.getModifiers(e)?.some((e) => e.kind === t) === !0, c = (e, t) => o.default.createProgram({
+}))(), 1), c = (e, t) => s.default.canHaveModifiers(e) && s.default.getModifiers(e)?.some((e) => e.kind === t) === !0, l = (e, t) => s.default.createProgram({
 	host: {
 		fileExists: (t) => t === e.fileName,
 		getCanonicalFileName: (e) => e,
@@ -112419,14 +112420,42 @@ Additional information: BADCLIENT: Bad error code, ${l} not found in range ${a}.
 	},
 	options: {
 		allowJs: !0,
-		jsx: o.default.JsxEmit.Preserve,
-		module: o.default.ModuleKind.ESNext,
+		jsx: s.default.JsxEmit.Preserve,
+		module: s.default.ModuleKind.ESNext,
 		noLib: !0,
 		noResolve: !0,
-		target: o.default.ScriptTarget.ES2023
+		target: s.default.ScriptTarget.ES2023
 	},
 	rootNames: [e.fileName]
-}).getSyntacticDiagnostics(e).some((e) => e.category === o.default.DiagnosticCategory.Error), l = (e, t) => {
+}).getSyntacticDiagnostics(e).some((e) => e.category === s.default.DiagnosticCategory.Error), u = (e, t) => {
+	let n = [e];
+	for (; n.length > 0;) {
+		let e = n.pop();
+		if (s.default.isIdentifier(e)) t(e.text);
+		else for (let t of e.elements) s.default.isBindingElement(t) && n.push(t.name);
+	}
+}, d = (e) => {
+	let t = new Map(), n = new Set(), r = (e, r, i) => {
+		r ? n.add(e) : t.set(e, t.has(e) ? null : i);
+	};
+	for (let t of e.statements) {
+		let e = s.default.isInterfaceDeclaration(t) || s.default.isTypeAliasDeclaration(t) || c(t, s.default.SyntaxKind.DeclareKeyword) || s.default.isFunctionDeclaration(t) && t.body === void 0;
+		if (s.default.isVariableStatement(t)) for (let n of t.declarationList.declarations) u(n.name, (n) => r(n, e, t));
+		else (s.default.isInterfaceDeclaration(t) || s.default.isTypeAliasDeclaration(t) || s.default.isFunctionDeclaration(t) || s.default.isClassDeclaration(t) || s.default.isEnumDeclaration(t) || s.default.isModuleDeclaration(t)) && t.name && s.default.isIdentifier(t.name) && r(t.name.text, e, t);
+		if (s.default.isImportDeclaration(t)) {
+			let e = t.importClause;
+			if (e?.name && r(e.name.text, e.isTypeOnly, null), e?.namedBindings) {
+				if (s.default.isNamespaceImport(e.namedBindings)) r(e.namedBindings.name.text, e.isTypeOnly, null);
+				else for (let t of e.namedBindings.elements) r(t.name.text, e.isTypeOnly || t.isTypeOnly, null);
+			}
+		} else s.default.isImportEqualsDeclaration(t) && r(t.name.text, t.isTypeOnly, null);
+	}
+	for (let e of t.keys()) n.delete(e);
+	return {
+		declarations: t,
+		typeOnlyNames: n
+	};
+}, f = (e, t) => {
 	let n;
 	try {
 		n = new TextDecoder("utf-8", { fatal: !0 }).decode(t).replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
@@ -112440,73 +112469,62 @@ Additional information: BADCLIENT: Bad error code, ${l} not found in range ${a}.
 		kind: "not-checked",
 		reason: "unparseable-source"
 	};
-	let r = e.endsWith(".tsx") ? o.default.ScriptKind.TSX : e.endsWith(".jsx") ? o.default.ScriptKind.JSX : /\.(?:js|mjs)$/.test(e) ? o.default.ScriptKind.JS : o.default.ScriptKind.TS, i = o.default.createSourceFile(e, n, o.default.ScriptTarget.ES2023, !0, r);
-	if (c(i, n)) return {
+	let r = e.endsWith(".tsx") ? s.default.ScriptKind.TSX : e.endsWith(".jsx") ? s.default.ScriptKind.JSX : /\.(?:js|mjs)$/.test(e) ? s.default.ScriptKind.JS : s.default.ScriptKind.TS, i = s.default.createSourceFile(e, n, s.default.ScriptTarget.ES2023, !0, r);
+	if (l(i, n)) return {
 		kind: "not-checked",
 		reason: "unparseable-source"
 	};
-	let a = new Set(), l = new Set(), u = !0, d = new Set(), f = (e, t) => {
-		let n = [e];
-		for (; n.length > 0;) {
-			let e = n.pop();
-			if (o.default.isIdentifier(e)) t.add(e.text);
-			else for (let t of e.elements) o.default.isBindingElement(t) && n.push(t.name);
-		}
+	let { declarations: o, typeOnlyNames: u } = d(i), f = a(n), p = new Map(), m = !0, h = (e, t) => {
+		let { start: n, end: r } = f.locateRange(t.getStart(i), t.getEnd() - 1), a = p.get(e);
+		p.set(e, {
+			startLine: Math.min(a?.startLine ?? n.line, n.line),
+			endLine: Math.max(a?.endLine ?? r.line, r.line)
+		});
 	};
-	for (let e of i.statements) {
-		let t = o.default.isInterfaceDeclaration(e) || o.default.isTypeAliasDeclaration(e) || s(e, o.default.SyntaxKind.DeclareKeyword) || o.default.isFunctionDeclaration(e) && e.body === void 0 ? l : d;
-		if (o.default.isVariableStatement(e)) for (let n of e.declarationList.declarations) f(n.name, t);
-		else (o.default.isInterfaceDeclaration(e) || o.default.isTypeAliasDeclaration(e) || o.default.isFunctionDeclaration(e) || o.default.isClassDeclaration(e) || o.default.isEnumDeclaration(e) || o.default.isModuleDeclaration(e)) && e.name && o.default.isIdentifier(e.name) && t.add(e.name.text);
-		if (o.default.isImportDeclaration(e)) {
-			let t = e.importClause;
-			if (t?.name && (t.isTypeOnly ? l : d).add(t.name.text), t?.namedBindings) {
-				if (o.default.isNamespaceImport(t.namedBindings)) (t.isTypeOnly ? l : d).add(t.namedBindings.name.text);
-				else for (let e of t.namedBindings.elements) (t.isTypeOnly || e.isTypeOnly ? l : d).add(e.name.text);
-			}
-		} else o.default.isImportEqualsDeclaration(e) && (e.isTypeOnly ? l : d).add(e.name.text);
-	}
-	for (let e of d) l.delete(e);
-	for (let e of i.statements) if (!(o.default.isInterfaceDeclaration(e) || o.default.isTypeAliasDeclaration(e) || s(e, o.default.SyntaxKind.DeclareKeyword))) {
-		if (o.default.isExportAssignment(e)) {
-			e.isExportEquals ? u = !1 : (!o.default.isIdentifier(e.expression) || !l.has(e.expression.text)) && a.add("default");
+	for (let e of i.statements) if (!(s.default.isInterfaceDeclaration(e) || s.default.isTypeAliasDeclaration(e) || c(e, s.default.SyntaxKind.DeclareKeyword))) {
+		if (s.default.isExportAssignment(e)) {
+			e.isExportEquals ? m = !1 : (!s.default.isIdentifier(e.expression) || !u.has(e.expression.text)) && h("default", e);
 			continue;
 		}
-		if (s(e, o.default.SyntaxKind.DefaultKeyword)) {
-			a.add("default");
+		if (c(e, s.default.SyntaxKind.DefaultKeyword)) {
+			h("default", e);
 			continue;
 		}
-		if (o.default.isExportDeclaration(e)) {
+		if (s.default.isExportDeclaration(e)) {
 			if (e.isTypeOnly) continue;
 			let t = e.exportClause;
-			if (t === void 0) u = !1;
-			else if (o.default.isNamespaceExport(t)) a.add(t.name.text);
+			if (t === void 0) m = !1;
+			else if (s.default.isNamespaceExport(t)) h(t.name.text, e);
 			else for (let n of t.elements) {
 				let t = n.propertyName?.text ?? n.name.text;
-				!n.isTypeOnly && (e.moduleSpecifier !== void 0 || !l.has(t)) && a.add(n.name.text);
+				if (!n.isTypeOnly && (e.moduleSpecifier !== void 0 || !u.has(t))) {
+					let r = e.moduleSpecifier === void 0 ? o.get(t) : void 0;
+					h(n.name.text, r ?? e);
+				}
 			}
 			continue;
 		}
-		if (s(e, o.default.SyntaxKind.ExportKeyword)) {
-			if (o.default.isImportEqualsDeclaration(e)) e.isTypeOnly || (u = !1);
-			else if (o.default.isVariableStatement(e)) for (let t of e.declarationList.declarations) o.default.isIdentifier(t.name) ? a.add(t.name.text) : u = !1;
-			else (o.default.isFunctionDeclaration(e) && e.body !== void 0 || o.default.isClassDeclaration(e) || o.default.isEnumDeclaration(e) || o.default.isModuleDeclaration(e)) && e.name && o.default.isIdentifier(e.name) && a.add(e.name.text);
+		if (c(e, s.default.SyntaxKind.ExportKeyword)) {
+			if (s.default.isImportEqualsDeclaration(e)) e.isTypeOnly || (m = !1);
+			else if (s.default.isVariableStatement(e)) for (let t of e.declarationList.declarations) s.default.isIdentifier(t.name) ? h(t.name.text, e) : m = !1;
+			else (s.default.isFunctionDeclaration(e) && e.body !== void 0 || s.default.isClassDeclaration(e) || s.default.isEnumDeclaration(e) || s.default.isModuleDeclaration(e)) && e.name && s.default.isIdentifier(e.name) && h(e.name.text, e);
 		}
 	}
-	let p = [i];
-	for (; p.length > 0;) {
-		let e = p.pop();
-		o.default.isIdentifier(e) && (e.text === "module" || e.text === "exports") && (u = !1), o.default.forEachChild(e, (e) => {
-			p.push(e);
+	let g = [i];
+	for (; g.length > 0;) {
+		let e = g.pop();
+		s.default.isIdentifier(e) && (e.text === "module" || e.text === "exports") && (m = !1), s.default.forEachChild(e, (e) => {
+			g.push(e);
 		});
 	}
 	return {
 		kind: "parsed",
-		names: a,
-		complete: u
+		ranges: p,
+		complete: m
 	};
-}, u = (e, t) => {
+}, p = (e, t) => {
 	try {
-		return l(e, t);
+		return f(e, t);
 	} catch (e) {
 		if (e instanceof RangeError) return {
 			kind: "not-checked",
@@ -112516,4 +112534,4 @@ Additional information: BADCLIENT: Bad error code, ${l} not found in range ${a}.
 	}
 };
 //#endregion
-export { u as inventoryExports };
+export { p as inventoryExports };

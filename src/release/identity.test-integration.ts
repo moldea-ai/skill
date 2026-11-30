@@ -13,17 +13,17 @@ const repository = path.resolve(import.meta.dirname, '../..');
 test('the pinned distribution and manifest scope identify one release', () => {
   const release = assertReleaseIdentity(repository);
   expect(release).toMatchObject({
-    releaseVersion: '11.0.3',
-    cliVersion: '15.0.1',
+    releaseVersion: '12.0.0',
+    cliVersion: '15.1.0',
     cliJsonSchemaVersion: 9,
-    coreVersion: '10.0.1',
+    coreVersion: '12.0.0',
   });
   expect(createSemanticCliIdentity(repository)).toStrictEqual({
     integrity: release.cliIntegrity,
     jsonSchemaVersion: 9,
     name: '@moldea.ai/cli',
     packageLockSha256: release.packageLockSha256,
-    version: '15.0.1',
+    version: '15.1.0',
   });
 });
 

@@ -57,7 +57,7 @@ Depending on the change, maintenance can reconsider:
 
 ## Keep accumulated context organized
 
-`project.md` stays a light entry point explaining purpose, users, goals, and boundaries, with descriptive links to focused owners or topic indexes. Around 32 KiB for the entry point and 128 KiB for a focused document are readability review points. Keep cohesive owners intact at any size.
+`project.md` stays a light entry point explaining purpose, users, goals, and boundaries, with descriptive links to focused owners or topic indexes. When possible, keep a focused context document within 32 KiB so a review can read it whole. Keep a cohesive single-topic document intact at any size.
 
 Keep one focused owner for each product area, policy domain or subsystem. Save durable rules in their canonical owner. When a human doc already states the rule, replace the statement with an owner link if the authorized scope includes the doc. Otherwise report the duplicate. Link the doc from the owner for supporting detail. Run **Fix moldea** routinely and after large changes to assess ownership, routes and relationships. The agent proposes structural changes, and Maintain applies approved moves without changing their meaning.
 
@@ -67,7 +67,7 @@ You can authorize broader context compression naturally:
 >
 > Consolidate the duplicated project context so each durable fact has one authoritative owner. Preserve current facts and constraints, update references, and leave implementation unchanged.
 
-This is a Maintain operation. Similar wording alone does not establish duplication. The coding agent keeps current truth, plans, history, rationale, and unresolved state distinct. It can consolidate proven duplicates, move facts to established owners, split mixed-responsibility documents, remove superseded wording, and update manifest paths and directly affected references, consumers, and docs. It preserves distinct current facts, accepted rationale, current constraints, unresolved boundaries, relationships, and consumers. If two sources make consequential conflicting claims, the coding agent identifies the conflict and waits for the answer to one focused question before editing.
+This is a Maintain operation. Similar wording alone does not establish duplication. The coding agent keeps current truth, plans, history, rationale, and unresolved state distinct. It can consolidate proven duplicates, move facts to established owners, split mixed-responsibility documents, remove superseded wording, and update manifest paths and directly affected references, consumers, and docs. It preserves distinct current facts, accepted rationale, current constraints, unresolved boundaries, relationships, and consumers. If two sources make consequential conflicting claims, the coding agent reports the conflict and asks which claim is in force today or whether one describes a proposed or future state. It waits for the answer before editing.
 
 Compression is limited to repository-owned context. It does not manage host context windows, conversation compaction, prompt caches, token budgets, or model internals, and it does not claim token savings.
 

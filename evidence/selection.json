@@ -1,11 +1,11 @@
 {
   "formatVersion": 1,
   "semantic": {
-    "assetName": "semantic-sem-20261128172057006-091d6e0b.json.gz",
+    "assetName": "semantic-sem-20261130022102592-90c47894.json.gz",
     "classification": "official",
     "repository": "moldea-ai/skill",
-    "sha256": "7ae84beed0b6c2c23038daca39b1d9e57a30635d12b4976db524b7f2bffc2e4f",
-    "tag": "evidence-11.0.3-20261128"
+    "sha256": "f4ce7833f5b7242293cfc6742f9c1b6658697f74bda5a9e39468d3db11ff418c",
+    "tag": "evidence-sem-20261130022102592-90c47894"
   },
   "journeys": {
     "assetName": "journeys-20261013-da9709.json.gz",

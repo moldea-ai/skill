@@ -40,7 +40,7 @@ test('the shipped CLI validates and inspects a project without a package manifes
       expect(invocation.status, invocation.stdout).toBe(exitCode);
       const envelope = JSON.parse(invocation.stdout) as { result: unknown };
       expect(envelope).toMatchObject({
-        cliVersion: '15.0.1',
+        cliVersion: '15.1.0',
         command: args[0],
         schemaVersion: 9,
         status,
@@ -54,7 +54,7 @@ test('the shipped CLI validates and inspects a project without a package manifes
       repositoryFormatVersions: [1],
       supportedNodeRange: '>=22.17.0',
     });
-    expect(composition.packages).toContainEqual({ name: '@moldea.ai/core', version: '10.0.1' });
+    expect(composition.packages).toContainEqual({ name: '@moldea.ai/core', version: '12.0.0' });
     expect(run(['validate'], 0, 'valid')).toMatchObject({
       coverageCounts: { exportsPassed: 1 },
       page: {

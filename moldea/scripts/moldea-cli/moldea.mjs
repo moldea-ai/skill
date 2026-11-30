@@ -1,7 +1,7 @@
 import { c as e, d as t, f as n, l as r, m as i, n as a, t as o, u as s } from "./chunk-2cc3bf5c.mjs";
-import { A as c, B as l, C as u, D as d, E as f, F as p, H as m, I as h, L as g, M as _, N as v, O as ee, P as y, R as b, S as te, T as ne, U as x, V as S, _ as re, a as ie, b as ae, c as oe, d as se, f as ce, g as le, h as ue, j as de, k as fe, l as pe, m as me, o as he, p as ge, s as _e, u as C, v as ve, w as ye, x as be, y as xe, z as Se } from "./chunk-ad32cb41.mjs";
+import { A as c, B as l, C as u, D as d, E as f, F as p, H as m, I as h, L as g, M as _, N as v, O as ee, P as y, R as b, S as te, T as ne, U as x, V as S, _ as re, a as ie, b as ae, c as oe, d as se, f as ce, g as le, h as ue, j as de, k as fe, l as pe, m as me, o as he, p as ge, s as _e, u as C, v as ve, w as ye, x as be, y as xe, z as Se } from "./chunk-7f853aa4.mjs";
 import { g as Ce } from "./chunk-8f198616.mjs";
-import { n as we } from "./chunk-d372f5e0.mjs";
+import { n as we } from "./chunk-c2f53c20.mjs";
 import { a as Te, c as Ee, i as w, l as T, n as E, o as De, r as Oe } from "./chunk-98d84174.mjs";
 import D from "node:path";
 import O from "node:process";
@@ -2475,10 +2475,10 @@ var We = (e) => new Uint8Array(e), Ge = ({ maxBytes: r, maxEntries: i }) => {
 		stdout: n ? d(a, t) : be(a)
 	});
 }, Ti = async (e) => {
-	let { executeMoldeaCliCoreInspection: t } = await import("./chunk-afb0cf51.mjs");
+	let { executeMoldeaCliCoreInspection: t } = await import("./chunk-a75a7ed1.mjs");
 	return t(e);
 }, Ei = async (e) => {
-	let { resolveInstalledMoldeaCliComposition: t } = await import("./chunk-cb0442cc.mjs");
+	let { resolveInstalledMoldeaCliComposition: t } = await import("./chunk-739cffe9.mjs");
 	return t(e);
 }, Q = (e, t, n) => Z(_(e, n), t.invocation.command, t.packageMetadata.version, t.invocation.options.isJson, A.OperationalError), Di = ((e = _t, t = _i, n = Ti, r = Ei, i = Ht, a = Ft) => async (o) => {
 	let s = o.invocation.command, c = o.invocation.options;
@@ -2625,7 +2625,7 @@ try {
 		invocationDirectory: e,
 		packageMetadata: {
 			dependencies: {
-				"@moldea.ai/core": "workspace:^10.0.1",
+				"@moldea.ai/core": "workspace:^12.0.0",
 				"@moldea.ai/repository": "workspace:^4.0.0",
 				"@moldea.ai/repository-fs": "workspace:^4.0.0",
 				"jg-crypto": "0.3.0",
@@ -2636,12 +2636,12 @@ try {
 				semver: "7.8.5"
 			},
 			installedPackageVersions: {
-				"@moldea.ai/core": "10.0.1",
+				"@moldea.ai/core": "12.0.0",
 				"@moldea.ai/repository": "4.0.1",
 				"@moldea.ai/repository-fs": "4.0.1"
 			},
 			supportedNodeRange: ">=22.17.0",
-			version: "15.0.1"
+			version: "15.1.0"
 		},
 		readStdin: Ai,
 		signal: $.signal

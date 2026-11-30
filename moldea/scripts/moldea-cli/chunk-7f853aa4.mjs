@@ -1761,7 +1761,7 @@ ${Je}  --help                             Show this help.
 	"@moldea.ai/repository",
 	"@moldea.ai/repository-fs"
 ]), Un = Object.freeze({
-	"@moldea.ai/core": "^10.0.1",
+	"@moldea.ai/core": "^12.0.0",
 	"@moldea.ai/repository": "^4.0.0",
 	"@moldea.ai/repository-fs": "^4.0.0"
 }), Wn = (e, t) => {

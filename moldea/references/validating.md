@@ -4,7 +4,7 @@ Use for an explicit structural Validate or when the selected operation needs CLI
 
 ## Supported contract
 
-Skill 11.0.3 supports Git `>=2.32.0`, Node.js `>=22.17.0`, repository format 1, and CLI JSON schema 9. The skill ships its CLI and requires no package manifest or dependency install in the adopted repository.
+The bundled CLI requires Git `>=2.32.0` and Node.js `>=22.17.0`. It supports repository format 1 and emits CLI JSON schema 9. The adopted repository needs no package manifest or dependency installation.
 
 ## Run the requested check
 

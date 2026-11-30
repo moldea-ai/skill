@@ -74,6 +74,12 @@ for (const width of [320, 1440]) {
       );
       await expect(table.getByRole('cell', { name: '15 minutes' })).toBeVisible();
       await expect(frame).toHaveCSS('overflow-x', 'auto');
+      const tableFitsInReply = await frame.evaluate((element) => {
+        const frameEnd = element.getBoundingClientRect().bottom;
+        const replyEnd = element.parentElement!.getBoundingClientRect().bottom;
+        return frameEnd <= replyEnd + 1;
+      });
+      expect(tableFitsInReply).toBe(true);
       await frame.focus();
       await expect(frame).toBeFocused();
       expect(await frame.evaluate((element) => getComputedStyle(element).boxShadow)).not.toBe(

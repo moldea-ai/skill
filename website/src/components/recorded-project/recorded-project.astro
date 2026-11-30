@@ -56,7 +56,7 @@ const replyHtml = reply
             class="dark:invert"
           />
           <div
-            class="prose-moldea replay-markdown line-clamp-4 min-w-0 text-sm leading-7 break-words"
+            class="prose-moldea replay-markdown line-clamp-4 min-w-0 text-sm leading-7 break-words has-[.table-scroll]:line-clamp-none [&:has(.table-scroll)>p]:line-clamp-4"
             data-code-copy="false"
             set:html={replyHtml}
           />

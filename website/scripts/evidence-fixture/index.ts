@@ -254,7 +254,17 @@ const semanticBoundaryCase: ISemanticEvaluationCaseModel = {
   rationale: changeRationale,
   replay: createSemanticReplay(
     changeRequest,
-    'The cleanup schedule now responds to the backlog. I updated the scheduler, its tests, and the saved cleanup policy. Checks pass.',
+    [
+      'The cleanup schedule now responds to the backlog.',
+      '',
+      '| Pending documents | Cleanup interval |',
+      '| --- | --- |',
+      '| Up to 100, or count unavailable | 60 minutes |',
+      '| 101–1,000 | 30 minutes |',
+      '| 1,001 or more | 15 minutes |',
+      '',
+      'I updated the scheduler, its tests, and the saved cleanup policy. Checks pass.',
+    ].join('\n'),
     [
       { status: 'created', paths: [] },
       {

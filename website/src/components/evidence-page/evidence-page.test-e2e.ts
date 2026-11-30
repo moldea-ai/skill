@@ -48,6 +48,46 @@ test('fixture previews include the conversations and files described by each exa
   await expect(page.getByText('Recorded reply excerpt', { exact: true })).toHaveCount(0);
 });
 
+for (const width of [320, 1440]) {
+  for (const colorScheme of ['light', 'dark'] as const) {
+    test(`keeps the recorded scheduler table readable at ${width}px in ${colorScheme}`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+      await page.goto(toPublicPath('/evidence/'));
+
+      const preview = page.getByRole('article', { name: 'Connected scheduler change test' });
+      const frame = preview.getByRole('group', { name: 'Scrollable table' });
+      const table = frame.getByRole('table');
+      await expect(table.getByRole('columnheader', { name: 'Pending documents' })).toHaveCSS(
+        'padding-inline-start',
+        '12px',
+      );
+      await expect(table.getByRole('cell', { name: 'Up to 100, or count unavailable' })).toHaveCSS(
+        'padding-inline-end',
+        '12px',
+      );
+      await expect(table.getByRole('cell', { name: '60 minutes' })).toHaveCSS(
+        'padding-inline-start',
+        '12px',
+      );
+      await expect(table.getByRole('cell', { name: '15 minutes' })).toBeVisible();
+      await expect(frame).toHaveCSS('overflow-x', 'auto');
+      await frame.focus();
+      await expect(frame).toBeFocused();
+      expect(await frame.evaluate((element) => getComputedStyle(element).boxShadow)).not.toBe(
+        'none',
+      );
+      expect(
+        await page.evaluate(
+          () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
+        ),
+      ).toBe(true);
+    });
+  }
+}
+
 test('presents each evidence source as a navigable section', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(toPublicPath('/evidence/'));

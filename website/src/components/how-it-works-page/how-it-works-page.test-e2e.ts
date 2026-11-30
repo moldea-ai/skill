@@ -31,7 +31,7 @@ for (const width of [320, 1440]) {
         has: page.getByRole('heading', { name: 'Enforces the approval path', exact: true }),
       });
       const source = example.getByRole('group', { name: 'Code block', exact: true });
-      await expect(source).toHaveCSS('padding-bottom', '12px');
+      await expect(source).toHaveCSS('padding-bottom', width === 320 ? '12px' : '4px');
       await expect(source).toHaveCSS('white-space', 'pre');
       expect(
         await page.evaluate(
@@ -39,8 +39,9 @@ for (const width of [320, 1440]) {
         ),
       ).toBe(true);
 
+      await page.evaluate(() => document.fonts.ready);
+      const scrollLimit = await source.evaluate((pre) => pre.scrollWidth - pre.clientWidth);
       if (width === 320) {
-        const scrollLimit = await source.evaluate((pre) => pre.scrollWidth - pre.clientWidth);
         expect(scrollLimit).toBeGreaterThan(0);
         await source.focus();
         await expect(source).toBeFocused();
@@ -74,6 +75,8 @@ for (const width of [320, 1440]) {
         expect(geometry.scrollLeft).toBe(scrollLimit);
         expect(geometry.leftClearance).toBeGreaterThanOrEqual(-1);
         expect(geometry.rightClearance).toBeGreaterThanOrEqual(-1);
+      } else {
+        expect(scrollLimit).toBe(0);
       }
     });
 

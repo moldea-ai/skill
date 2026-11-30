@@ -81,8 +81,8 @@ const replyHtml = result
               class:list={[
                 'prose-moldea replay-markdown text-sm leading-6 break-words',
                 isCompact
-                  ? '[&>:first-child]:line-clamp-1 [&>:not(:first-child)]:hidden'
-                  : 'line-clamp-8',
+                  ? '[&>:first-child:not(.table-scroll):not(:has(.table-scroll))]:line-clamp-1 [&>:not(:first-child)]:hidden'
+                  : 'line-clamp-8 has-[.table-scroll]:line-clamp-none [&:has(.table-scroll)>p]:line-clamp-8',
               ]}
               data-code-copy="false"
               set:html={replyHtml!}

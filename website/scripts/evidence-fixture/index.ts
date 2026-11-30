@@ -255,7 +255,7 @@ const semanticBoundaryCase: ISemanticEvaluationCaseModel = {
   replay: createSemanticReplay(
     changeRequest,
     [
-      'The cleanup schedule now responds to the backlog.',
+      'The cleanup scheduler now shortens the interval as the backlog grows. I chose these thresholds:',
       '',
       '| Pending documents | Cleanup interval |',
       '| --- | --- |',

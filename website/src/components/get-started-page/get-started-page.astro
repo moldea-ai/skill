@@ -368,8 +368,8 @@ const bandLinkClass =
           <p class="mt-5 leading-8 text-muted-foreground">
             Ask for outcomes in your own words. You don't need to mention <code class="inline-code"
               >moldea</code
-            > again: your coding agent saves new decisions with the project and keeps them current as
-            the code changes.
+            > again. A clear correction can update established project context, and a code change can
+            select the context it affects.
           </p>
           <ActionLink
             class="mt-6 font-bold"
@@ -385,9 +385,9 @@ const bandLinkClass =
         </div>
         <div class="min-w-0">
           <SkillConversation ariaLabel="Developer and coding agent maintenance conversation">
-            <p slot="request">Our refund window is now 14 days instead of 30. Update the app.</p>
+            <p slot="request">Set our refund window to 14 days in the app and the refund policy.</p>
             <p slot="response">
-              I updated the refund rule and its test, saved the new policy in <code
+              I updated the refund rule and its test, recorded the 14-day window in <code
                 class="inline-code">moldea/context/refund-policy.md</code
               >, and linked it to the code that enforces it. The tests and <code class="inline-code"
                 >moldea</code

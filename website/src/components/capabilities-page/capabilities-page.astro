@@ -156,10 +156,12 @@ const capabilityLinks = [
       <div data-project-truth-visual>
         <SkillConversation ariaLabel="Developer and coding agent project context conversation">
           <p slot="request">
-            Our support team can approve refunds up to $100. Finance approves anything higher.
+            Correct our refund policy. Support can approve refunds up to $100. Finance approves
+            larger refunds.
           </p>
           <p slot="response">
-            I saved the rule and its owner, so future sessions start with the same answer.
+            I recorded the approval rule in the canonical refund policy and validated the project
+            structure.
           </p>
 
           <div class="grid gap-3 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
@@ -220,7 +222,7 @@ const capabilityLinks = [
                   Saved as project truth
                 </p>
                 <blockquote class="mt-2 text-sm leading-6 font-semibold">
-                  “Support approves refunds up to $100. Finance reviews larger refunds.”
+                  “Support approves refunds up to $100. Finance approves larger refunds.”
                 </blockquote>
                 <p class="mt-2 text-xs leading-5 text-muted-foreground">
                   Stored beside the code and reviewed through Git.
@@ -394,7 +396,7 @@ const capabilityLinks = [
             href={withBase('/docs/designing-agents/#follow-the-defining-sdk', basePath)}
             variant="link"
           >
-            Read SDK guidance
+            Connect an agent to its SDK
             <ArrowRight
               class="size-4"
               aria-hidden="true"
@@ -543,7 +545,8 @@ const capabilityLinks = [
             Create a release review skill using our policy and existing verifier.
           </p>
           <p slot="response">
-            I created the release review workflow and kept its guidance, check, and report together.
+            I created the review procedure with its verifier and report template. The entrypoint
+            links to the canonical release policy.
           </p>
 
           <div class="grid gap-3 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
@@ -563,20 +566,6 @@ const capabilityLinks = [
                   class="relative before:absolute before:top-3 before:-left-3 before:w-2 before:border-t before:border-border sm:before:-left-4 sm:before:w-3"
                 >
                   <code>SKILL.md</code>
-                </li>
-                <li
-                  class="relative before:absolute before:top-3 before:-left-3 before:w-2 before:border-t before:border-border sm:before:-left-4 sm:before:w-3"
-                >
-                  <code class="font-semibold">references/</code>
-                  <ul
-                    class="ms-1 mt-2 border-s border-border ps-3 text-muted-foreground sm:ms-2 sm:ps-4"
-                  >
-                    <li
-                      class="relative before:absolute before:top-3 before:-left-3 before:w-2 before:border-t before:border-border sm:before:-left-4 sm:before:w-3"
-                    >
-                      <code>policy.md</code>
-                    </li>
-                  </ul>
                 </li>
                 <li
                   class="relative before:absolute before:top-3 before:-left-3 before:w-2 before:border-t before:border-border sm:before:-left-4 sm:before:w-3"
@@ -618,7 +607,11 @@ const capabilityLinks = [
                   <IconTile size="sm">
                     <FileText />
                   </IconTile>
-                  <span class="min-w-0 text-sm font-semibold">Policy loaded only when needed</span>
+                  <span class="min-w-0 text-sm font-semibold">
+                    <code>SKILL.md</code> links to <code class="break-words"
+                      >/moldea/context/release-policy.md</code
+                    >
+                  </span>
                 </li>
                 <li class="flex items-center gap-3">
                   <IconTile size="sm">
@@ -781,7 +774,7 @@ const capabilityLinks = [
         </ActionLink>
         <ActionLink
           class="font-bold"
-          href={withBase('/examples/compress-project-context/', basePath)}
+          href={withBase('/examples/consolidate-project-context/', basePath)}
           variant="link"
         >
           Consolidate context

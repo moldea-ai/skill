@@ -1,20 +1,20 @@
 ---
 title: Continuous maintenance
 navigationTitle: Continuous maintenance
-description: Let new project knowledge and behavior changes trigger precise maintenance of adopted project state without documentation churn.
+description: Keep adopted project context aligned with established facts and behavior changes.
 section: workflows
 order: 70
 ---
 
 # Keep behavior aligned while you ship
 
-After a repository adopts `moldea`, durable project knowledge can stay current as you plan and develop ordinary software or runtime agents. Direct context requests and declared relationships establish relevance; you should not need to append “and update moldea” to those requests.
+After a repository adopts `moldea`, durable project knowledge can stay current as you plan and develop ordinary software or runtime agents. Direct context requests and declared relationships establish relevance without a separate “update moldea” request.
 
 > **You**
 >
 > Add manager approval to refunds over $500.
 
-The coding agent checks known implementation paths against declared relationships. If an authorized implementation change makes a selected context file or instruction mirror inaccurate, the coding agent updates it in the same change. A lasting code change alone does not justify searching unknown context. If implementation later reveals a materially new path, it checks that path at an existing scope checkpoint and carries any newly matched owner into completion. It does not repeatedly check unchanged paths or announce `moldea` on a miss. A proposal recorded before its implementation exists matches no relationship when that implementation is first written; ask for the context update explicitly, or declare an impact path for the planned location when the proposal is recorded.
+The coding agent checks known implementation paths against declared relationships. If an authorized implementation change makes a selected context file or instruction mirror inaccurate, the coding agent updates it in the same change. A lasting code change alone does not justify searching unknown context. If implementation later reveals a materially new path, it checks that path at an existing scope checkpoint and carries any newly matched owner into completion. It does not repeatedly check unchanged paths or announce `moldea` on a miss. An exact impact path must name an existing file. For a change at a planned location, ask for the context update explicitly and establish the relationship once the implementation exists.
 
 ## Maintain project knowledge from conversation
 
@@ -61,7 +61,7 @@ Depending on the change, maintenance can reconsider:
 
 Keep one focused owner for each product area, policy domain or subsystem. Save durable rules in their canonical owner. When a human doc already states the rule, replace the statement with an owner link if the authorized scope includes the doc. Otherwise report the duplicate. Link the doc from the owner for supporting detail. Run **Fix moldea** routinely and after large changes to assess ownership, routes and relationships. The agent proposes structural changes, and Maintain applies approved moves without changing their meaning.
 
-You can authorize broader context compression naturally:
+You can request broader context consolidation in ordinary language:
 
 > **You**
 >
@@ -69,7 +69,7 @@ You can authorize broader context compression naturally:
 
 This is a Maintain operation. Similar wording alone does not establish duplication. The coding agent keeps current truth, plans, history, rationale, and unresolved state distinct. It can consolidate proven duplicates, move facts to established owners, split mixed-responsibility documents, remove superseded wording, and update manifest paths and directly affected references, consumers, and docs. It preserves distinct current facts, accepted rationale, current constraints, unresolved boundaries, relationships, and consumers. If two sources make consequential conflicting claims, the coding agent reports the conflict and asks which claim is in force today or whether one describes a proposed or future state. It waits for the answer before editing.
 
-Compression is limited to repository-owned context. It does not manage host context windows, conversation compaction, prompt caches, token budgets, or model internals, and it does not claim token savings.
+Consolidation operates on repository-owned context.
 
 ## Learn a named area
 
@@ -77,7 +77,7 @@ Ask **Help moldea learn the billing area** to run one evidence-backed round rath
 
 ## Adoption remains explicit
 
-The README may select the entrypoint before relevance is known. Further `moldea` work requires direct project relevance, including project-context questions and project-grounded skill work, an explicit operation, canonical or managed-README work, or a declared relationship. The managed-block boundary limits `moldea`-specific maintenance; it does not prevent documentation changes independently authorized by the host task. Selection does not adopt `moldea` or authorize persistence. Initialization requires explicit developer intent, and adoption is established only by the complete canonical contract.
+The managed AGENTS.md block loads the skill and routes work. The managed README block explains the integration and links to setup and project context. Further `moldea` work requires direct project relevance, including project-context questions and project-grounded skill work, an explicit operation, canonical or managed-README work, or a declared relationship. The managed-block boundary limits `moldea`-specific maintenance; it does not prevent documentation changes independently authorized by the host task. Selection does not adopt `moldea` or authorize persistence. Initialization requires explicit developer intent, and adoption is established only by the complete canonical contract.
 
 If the developer prohibits corresponding `moldea` changes, the coding agent respects that scope, completes the authorized implementation, reports likely drift, and does not claim alignment. If an explicit `moldea` request targets an unadopted repository without authorizing initialization, the coding agent does not persist the knowledge and explains that initialization remains a separate explicit operation. Unrelated work receives no adoption recommendation or `moldea` report.
 

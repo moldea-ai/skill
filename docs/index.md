@@ -8,7 +8,7 @@ order: 0
 
 # The invisible operating layer for your coding agent
 
-`moldea` helps a coding agent understand what a project is, design agent-enabled systems carefully, create grounded agents, and keep their declared behavior aligned with the implementation.
+`moldea` keeps project purpose, rules, and decisions in Git so coding agents can use them during planning and development. The same context guides the design and maintenance of project agents.
 
 Explore [Capabilities](/capabilities/) for the complete visual overview, or follow [How moldea works](/how-it-works/) through one connected project change. The documentation below contains the technical details and complete examples.
 
@@ -46,7 +46,7 @@ After adoption, the coding agent uses `moldea` for agent and project-grounded sk
 - [Workflow reference](/docs/how-it-works/): inspect activation, operation selection, evidence, and local tooling.
 - [Limitations](/docs/limitations/): understand warnings, unfinished checks, large inputs, and practical next steps.
 - [Repository format](/docs/repository-format/): see how a two-file foundation grows into focused, explicit project organization.
-- [Continuous maintenance](/docs/continuous-maintenance/): keep affected truth aligned and explicitly compress accumulated context without losing unique meaning.
+- [Continuous maintenance](/docs/continuous-maintenance/): keep affected truth aligned and consolidate accumulated context on request without losing unique meaning.
 - [Evidence](/evidence/): inspect selected semantic results, independently recorded project runs, and scripted journeys with their source provenance.
 - [Semantic evaluation](/docs/semantic-evaluation/): inspect actor blindness, sourced scenarios, protected repository controls, coverage, and release evidence.
 - [Examples](/examples/): follow complete developer, coding-agent, and skill interactions.

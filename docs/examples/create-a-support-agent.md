@@ -27,9 +27,9 @@ This repository is already adopted and its refund policy is mapped.
 3. It uses the bundled CLI for bounded structural checks when needed.
 4. It gathers the minimum order, refund, authorization, queue, schema, and runtime evidence needed to establish behavior.
 5. It creates the support agent's canonical description and instruction and updates the manifest.
-6. It registers only real repository-local runtime, schema, and tool relationships.
+6. It applies Maintain’s material relationship rules and registers only evidenced repository-local bindings, capability paths, and impact paths.
 7. It makes the runtime derive its instruction from the canonical asset and removes any superseded independent instruction source within scope.
-8. It adds tests at the real integration boundary, runs project checks, then validates after the last write.
+8. It adds tests at the real integration boundary, runs project checks, then runs Validate after the last write.
 
 ## Representative resulting state
 
@@ -37,6 +37,8 @@ This repository is already adopted and its refund policy is mapped.
 moldea/
 ├── moldea.yaml
 ├── project.md
+├── context/
+│   └── refund-policy.md
 └── agents/
     └── support-agent/
         ├── description.md

@@ -22,7 +22,7 @@ Use bindings for the actual invocation, loader and executable schemas that the r
 
 ## Follow the defining SDK
 
-Verify the installed version of the defining SDK and inspect the relevant fields or functions in its types or source-owned documentation. An opaque client or dynamic registry can need a focused observation. The public [SDK guidance](https://packages.moldea.ai/runtimes/) helps locate package documentation.
+Verify the installed version of the defining SDK and inspect the relevant fields or functions in its types or source-owned documentation. An opaque client or dynamic registry can need a focused observation.
 
 ## Prove instruction provenance
 

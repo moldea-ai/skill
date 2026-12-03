@@ -147,7 +147,7 @@ Repository format stays efficient through a few operating principles:
 3. **Separate truth from rationale.** Context explains what is true. Decisions preserve why a consequential choice remains active.
 4. **Keep canonical behavior singular.** Runtime instructions derive from the canonical agent instruction instead of becoming independently maintained copies.
 5. **Let impact paths narrow future work.** `affectedBy` relationships guide evidence gathering while preserving a legitimate no-change result.
-6. **Compress only with explicit intent.** Ordinary maintenance removes only duplication affected by the authorized change. A broader consolidation request may reorganize canonical context, but it must preserve every unique fact, rationale, decision, unresolved boundary, relationship, and consumer and stop before consequential conflicts.
+6. **Consolidate only with explicit intent.** Ordinary maintenance removes only duplication affected by the authorized change. A broader consolidation request may reorganize canonical context, but it must preserve every unique fact, rationale, decision, unresolved boundary, relationship, and consumer and stop before consequential conflicts.
 
 ## What validates the structure
 

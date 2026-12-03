@@ -23,11 +23,11 @@ The developer does not mention `moldea`.
 ## Coding agent and `moldea` under the hood
 
 1. The coding agent recognizes relevance-triggered maintenance in an adopted project.
-2. It uses the maintenance reference and reads the focused owner from the bundled CLI scope result.
+2. It follows Use to scope the known change paths and read the focused refund-policy owner.
 3. It traces the implementation change through the refund context's material impact paths, agent instruction, capability use conditions, schemas, routing, and tests. The runtime binding already establishes relevance; shared UI and presentation code do not become refund-policy relationships.
 4. It confirms that approval remains deterministic and the support agent only escalates.
-5. It edits only the representations whose truth changed.
-6. It reruns project-native tests and deterministic inspection.
+5. It follows Maintain to update the affected canonical policy and instruction.
+6. It runs focused project tests, then runs Validate once after the last write.
 
 ## A legitimate no-change variant
 

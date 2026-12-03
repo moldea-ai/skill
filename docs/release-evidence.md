@@ -10,11 +10,7 @@ order: 178
 
 The skill website presents the official semantic bundle and the independent recorded evidence selected by the repository. These pages show results with their recorded versions, dates, artifacts, and sources. A release claim follows the scope of the recorded evidence.
 
-## Skill 12.0.0 release notes
-
-- Tightened the preferred size for focused context documents from 128 KiB to 32 KiB so a review can more often read them whole. Keep cohesive single-topic documents intact at any size.
-- Clarified the consolidation stop for conflicting claims. Ask which claim is in force today or whether one describes a proposed or future state.
-- Bundled CLI 15.1.0, built with Core 12.0.0.
+Release notes are published in [GitHub Releases](https://github.com/moldea-ai/skill/releases).
 
 ## Current selection
 
@@ -23,12 +19,6 @@ The skill website presents the official semantic bundle and the independent reco
 - [Project runs](/evidence/project-runs/) shows coding sessions selected by `website/project-runs.json`. Each session identifies its recorded project, source checkpoints, and outcomes.
 
 Use [Semantic evaluation](/docs/semantic-evaluation/) to qualify a candidate and review the results before selecting semantic evidence. Composed evidence identifies the source attempt and artifact digest for each selected trial.
-
-## Skill 12.0.0 evidence reuse decision
-
-Both consolidation cases passed on the qualified artifact `d92165a10b21a144d3aa541a5246411b9a65a05216ffe08641881c90a5117022`. The fresh attempts were `sem-20261130021815296-f72f1f8d` for ordinary compression and `sem-20261130021610702-c78a81ac` for conflicting ownership.
-
-The remaining 130 qualifying cases reuse Skill 11.0.3 evidence from composition `sem-20261128172057006-091d6e0b` on artifact `4a4b446ff5029bae79ed757f71ff8bb18ef2d045b7ac2b6d8aac86f085874289`. The changed question is specific to consolidation. The size preference does not change which facts belong together or impose a file-size rule. The bundled CLI adds export declaration ranges while preserving the command and result contracts covered by these cases. The selected bundle retains each trial's original verdict, attempt and artifact. The [case audit](https://github.com/moldea-ai/skill/blob/main/src/semantic/audit.md#skill-1200-wording-and-evidence-review) records the decisions for the potentially affected cases.
 
 ## Pack a completed run
 

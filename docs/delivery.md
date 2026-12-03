@@ -24,7 +24,9 @@ Follow [testing](../testing/) and the [development workflow](../compatibility-an
 
 ## main
 
-Merge the reviewed development work into `main`, push, and verify the checks and website deployment described in the [website guide](https://github.com/moldea-ai/skill/blob/main/website/README.md). Verify the live artifact when the website is affected.
+`main` requires a pull request. Open one targeting `main` with the reviewed `development` changes. Verify the pull request checks, merge it, and confirm the resulting commit on remote `main`.
+
+Follow the [website guide](https://github.com/moldea-ai/skill/blob/main/website/README.md) to verify the deployment for that exact commit. Check the live artifact when the website is affected.
 
 ## release
 

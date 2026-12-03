@@ -1,9 +1,5 @@
 ---
-import ActionLink from '@moldea.ai/website-ui/action-link';
 import RuntimeGrid from '@moldea.ai/website-ui/runtime-grid';
-import { withBase } from '@moldea.ai/website-ui/site';
-
-const basePath = import.meta.env.BASE_URL;
 ---
 
 <section
@@ -23,26 +19,13 @@ const basePath = import.meta.env.BASE_URL;
         </h2>
       </div>
       <p class="text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-        <code class="inline-code">moldea</code> keeps agent instructions as plain files in your repository.
-        Your coding agent connects them through your SDK’s own instruction, schema, and tool settings,
-        without an adapter, plugin, or added runtime dependency. Your project can use any language. The
-        bundled CLI checks declared files and explicit JavaScript and TypeScript ESM exports.
+        <code class="inline-code">moldea</code> keeps agent instructions in plain files. Your coding agent
+        connects them through your SDK’s settings. Use any language without adding an adapter, plugin,
+        or runtime dependency.
       </p>
     </header>
     <div class="mt-8">
-      <p class="mb-4 text-sm text-muted-foreground">Examples of widely used SDKs and frameworks.</p>
       <RuntimeGrid ariaLabel="SDKs" />
-      <p class="mt-5 text-xs leading-5 text-muted-foreground">
-        Names and marks belong to their respective owners. Listing an SDK does not imply
-        endorsement.
-      </p>
     </div>
-    <ActionLink
-      class="mt-8 font-bold"
-      href={withBase('/docs/designing-agents/#follow-the-defining-sdk', basePath)}
-      variant="outline"
-    >
-      Connect an agent to its SDK
-    </ActionLink>
   </div>
 </section>

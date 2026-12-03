@@ -58,22 +58,16 @@ for (const width of [320, 375, 1440]) {
   }
 }
 
-test('links SDK examples to the skill connection instructions', async ({ page }) => {
+test('keeps the homepage SDK section focused on the examples', async ({ page }) => {
   await page.goto(homepage);
   const section = page.getByRole('region', { name: 'Works with the SDK you already use.' });
+  await expect(section.getByRole('list', { name: 'SDKs', exact: true })).toBeVisible();
   await expect(
-    section.getByText(
-      'Names and marks belong to their respective owners. Listing an SDK does not imply endorsement.',
-      { exact: true },
-    ),
-  ).toBeVisible();
-
-  const connectionGuide = section.getByRole('link', { name: 'Connect an agent to its SDK' });
-  const destination = withBase('/docs/designing-agents/#follow-the-defining-sdk', basePath);
-  await expect(connectionGuide).toHaveAttribute('href', destination);
-  await connectionGuide.click();
-  await expect(page).toHaveURL(destination);
-  await expect(page.getByRole('heading', { name: 'Follow the defining SDK' })).toBeVisible();
+    section.getByText('Names and marks belong to their respective owners.', { exact: false }),
+  ).toHaveCount(0);
+  await expect(
+    section.getByRole('link', { name: 'Connect an agent to its SDK', exact: true }),
+  ).toHaveCount(0);
 });
 
 test.describe('without JavaScript', () => {

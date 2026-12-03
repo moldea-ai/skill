@@ -1,6 +1,6 @@
 ---
-title: Compress accumulated project context
-navigationTitle: Compress project context
+title: Consolidate accumulated project context
+navigationTitle: Consolidate project context
 description: Consolidate proven duplication while preserving unique facts, constraints, relationships, and consumers.
 section: examples
 order: 135
@@ -32,11 +32,11 @@ The coding agent moves the unique boundary to its established owner, removes the
 >
 > Which team currently owns escalation approval, or does one claim describe proposed or future state?
 
-Compression stops before any semantic write. The coding agent does not choose a source based on location, recency, or brevity and does not merge contradictory current claims into vague wording.
+Consolidation stops before any semantic write. The coding agent does not choose a source based on location, recency, or brevity and does not merge contradictory current claims into vague wording.
 
 ## Under the hood
 
-Explicit natural consolidation, deduplication, organization, cleanup, or compression intent selects a Maintain subtype. The coding agent:
+An explicit request to consolidate or deduplicate project context selects Maintain. The coding agent:
 
 1. Confirms adoption and write authority.
 2. Resolves the requested canonical scope and affected consumers.
@@ -45,5 +45,3 @@ Explicit natural consolidation, deduplication, organization, cleanup, or compres
 5. Synchronizes manifest paths, references, indexes, consumers, and directly affected documentation when content moves or disappears.
 6. Stops on consequential conflict and asks one focused question.
 7. Verifies that unique meaning and unrelated implementation remain unchanged.
-
-This workflow reorganizes Git-owned project context. It does not manage a coding host's context window, conversation compaction, prompt cache, token budget, or model internals, and it does not claim token savings.

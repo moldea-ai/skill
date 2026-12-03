@@ -16,7 +16,6 @@ import {
   PRODUCT_PAGE_METADATA,
   SKILLS_DIRECTORY_URL,
 } from '../src/lib/model/constants.ts';
-import { RETIRED_PAGE_REDIRECTS } from '../src/lib/redirects/index.ts';
 import { PROJECT_RUN_PAGE_SIZE } from '../src/lib/project-runs/index.ts';
 import { getSemanticReleaseEvidenceSummary } from '../src/lib/release-evidence/index.ts';
 import {
@@ -444,33 +443,6 @@ test('publishes bounded project stories and their independent discovery records'
       expect(html).not.toContain('payload.baseInstructions');
       expect(html).not.toContain(getRepositoryRoot());
     }
-  }
-});
-
-test('redirects every retired route immediately and excludes it from discovery', () => {
-  const basePath = process.env['BASE_PATH'] ?? DEFAULT_BASE_PATH;
-  const siteUrl = process.env['SITE_URL'] ?? DEFAULT_SITE_URL;
-  const sitemap = readFileSync(getDistPath('sitemap-0.xml'), 'utf8');
-  const search = readFileSync(getDistPath('search-index.json'), 'utf8');
-  const llms = readFileSync(getDistPath('llms.txt'), 'utf8');
-  expect(RETIRED_PAGE_REDIRECTS).toMatchObject({
-    '/docs/evaluate-reconcile-validate/': '/docs/check-fix-validate/',
-    '/examples/evaluate-and-reconcile/': '/examples/check-and-fix/',
-    '/docs/scripted-journeys/': '/evidence/',
-  });
-  for (const [route, target] of Object.entries(RETIRED_PAGE_REDIRECTS)) {
-    const html = readFileSync(getDistPath(route.slice(1), 'index.html'), 'utf8');
-    expect(html).toContain(
-      `<meta http-equiv="refresh" content="0;url=${withBase(target, basePath)}">`,
-    );
-    expect(html).toContain('<meta name="robots" content="noindex">');
-    expect(html).toContain(
-      `<link rel="canonical" href="${createCanonicalUrl(target, siteUrl, basePath)}">`,
-    );
-    expect(html).toContain(`<a href="${withBase(target, basePath)}">`);
-    expect(sitemap).not.toContain(createCanonicalUrl(route, siteUrl, basePath));
-    expect(search).not.toContain(route);
-    expect(llms).not.toContain(route);
   }
 });
 

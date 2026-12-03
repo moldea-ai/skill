@@ -30,7 +30,7 @@ export const PRODUCT_PAGE_METADATA = {
       'Explore guided project context, project agents, grounded skills, maintenance, and Check, Fix, and Validate.',
     route: '/capabilities/',
     searchText:
-      'capabilities guided initialization project context rules decisions coding agent product planning project agents grounded skills maintain check fix validate SDK guidance',
+      'capabilities guided initialization project context rules decisions coding agent product planning project agents grounded skills maintain check fix validate SDK connections binding checks',
     title: 'Capabilities',
   },
   howItWorks: {

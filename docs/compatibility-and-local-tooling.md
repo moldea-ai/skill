@@ -58,7 +58,7 @@ npm run resource:check
 
 `resource:calibrate` refreshes deterministic calibration observations. `resource:check` verifies both calibration sources, internal observation integrity, required headroom, and agreement with the active profiles.
 
-## SDK guidance
+## SDKs and binding checks
 
 Use the defining SDK's installed version and its relevant types or official documentation to verify the outgoing instruction, routing text, schema, and tools. Confirm actual consumption with a focused native connection test. The repository can use any language. The CLI checks declared files and supports explicit JavaScript and TypeScript ESM symbols; unsupported symbols remain `not-checked`.
 

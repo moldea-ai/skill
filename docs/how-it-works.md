@@ -23,7 +23,7 @@ Other work uses the known-path relevance gate. A hit scopes the checked paths to
 | Adopt the repository or resume onboarding                                   | Initialize |
 | Read context governing a plan or a related change                           | Use        |
 | Update an established fact, decision or relationship, or learn a named area | Maintain   |
-| Plan, create, review, or change a project agent or project-grounded skill   | Agents     |
+| Plan, create, change, or retire a project agent or project-grounded skill   | Agents     |
 | Assess context, routing and relationships or repair established defects     | Check/Fix  |
 | Run deterministic format and binding checks                                 | Validate   |
 

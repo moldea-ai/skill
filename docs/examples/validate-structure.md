@@ -34,7 +34,7 @@ The mirror must match the canonical instruction after text normalization. These 
 1. The coding agent selects read-only validation.
 2. It selects the repository-local installed skill and its bundled CLI.
 3. It runs the bundled CLI’s bounded `validate` operation directly with Node.
-4. It validates the current release’s schema identity, CLI version, command, status, payload, diagnostic totals, and exit-code consistency before reading diagnostics.
+4. It validates the schema identity, command, status, payload, diagnostic totals, and exit-code consistency before reading diagnostics.
 5. It treats `status: invalid` as completed deterministic evidence and an operational or resource-limit failure as an incomplete operation.
 6. It reports the diagnostic without editing the mirror or claiming semantic alignment.
 

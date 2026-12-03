@@ -22,7 +22,7 @@ When SDK behavior affects the recommendation, identify the installed package tha
 
 The coding agent identifies the recipient, trigger or cadence, deliverables, success criteria, constraints, side effects, permissions, privacy, failure expectations, and prohibited outcomes that shape the system.
 
-It begins with instructions, README content, manifests, and canonical state. When that view is sparse, it inspects a bounded root inventory and searches objective terms across source, documentation, configuration, and tests. Discovery creates a candidate queue, not evidence. Before claiming evidence is unavailable or recommending responsibilities or topology, it opens every accessible material candidate and maps the path to the component, contract, fact, and responsibility it establishes. A repository-specific plan remains incomplete while a material candidate is unread.
+The coding agent reads `moldea/project.md` and follows its routing to the context that governs the requested behavior. It reads bounded passages from named sources that could change the plan, such as the relevant contract, implementation, or test. If routing is missing or unusable, it uses one content-free inventory to select likely owners. It identifies any missing material evidence in the recommendation.
 
 ## Classify responsibilities
 

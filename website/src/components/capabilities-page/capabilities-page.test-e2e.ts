@@ -58,6 +58,10 @@ test('presents all six capabilities as distinct visual outcomes', async ({ page 
     'href',
     withBase('/examples/plan-an-agent-system/', basePath),
   );
+  await expect(page.getByRole('link', { name: 'Connect an agent to its SDK' })).toHaveAttribute(
+    'href',
+    withBase('/docs/designing-agents/#follow-the-defining-sdk', basePath),
+  );
   await expect(page.getByRole('link', { name: 'Check and fix guide' })).toHaveAttribute(
     'href',
     withBase('/docs/check-fix-validate/#fix-a-project', basePath),

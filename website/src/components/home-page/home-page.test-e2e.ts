@@ -184,7 +184,7 @@ for (const width of HEADING_ROLE_WIDTHS) {
           'why-moldea-title',
           'capabilities-overview-title',
           'behavior-alignment-title',
-          'sdk-guidance-title',
+          'sdk-examples-title',
           'repository-format-title',
           'getting-started-title',
           'coding-agent-compatibility-title',
@@ -216,12 +216,12 @@ for (const width of HEADING_ROLE_WIDTHS) {
 
 for (const width of [320, 1440]) {
   for (const colorScheme of ['light', 'dark'] as const) {
-    test(`renders SDK guidance at ${width}px in ${colorScheme}`, async ({ page }) => {
+    test(`renders SDK examples at ${width}px in ${colorScheme}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
       await page.goto(toPublicPath('/'));
-      const section = page.getByRole('region', { name: 'Guidance for the SDK you use.' });
-      const grid = section.getByRole('list', { name: 'SDK guidance' });
+      const section = page.getByRole('region', { name: 'Works with the SDK you already use.' });
+      const grid = section.getByRole('list', { name: 'SDKs' });
       const links = grid.getByRole('link');
       await expect(links).toHaveCount(width === 320 ? 3 : 9);
       const loadMore = section.getByRole('button', { name: 'Load more SDKs' });
@@ -266,7 +266,7 @@ for (const width of [320, 1440]) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
         width,
       );
-      const accessibility = await new AxeBuilder({ page }).include('[data-sdk-guidance]').analyze();
+      const accessibility = await new AxeBuilder({ page }).include('[data-sdk-examples]').analyze();
       expect(accessibility.violations).toStrictEqual([]);
     });
   }
@@ -375,7 +375,7 @@ test('presents the product story before proof and adoption', async ({ page }) =>
     },
     { level: 2, name: 'One skill for the complete moldea workflow.' },
     { level: 2, name: 'Change one rule. See everything it affects.' },
-    { level: 2, name: 'Guidance for the SDK you use.' },
+    { level: 2, name: 'Works with the SDK you already use.' },
     { level: 2, name: 'Project context lives beside the code.' },
     { level: 2, name: 'See what was tested.' },
     { level: 2, name: 'Install, then map your project.' },
@@ -404,7 +404,7 @@ test('presents the product story before proof and adoption', async ({ page }) =>
 
   const productStoryBackgrounds = await page
     .locator(
-      '[data-home-hero], [data-why-moldea], [data-capabilities-overview], [data-behavior-alignment], [data-sdk-guidance], [data-repository-format], [data-home-evidence], [data-adoption]',
+      '[data-home-hero], [data-why-moldea], [data-capabilities-overview], [data-behavior-alignment], [data-sdk-examples], [data-repository-format], [data-home-evidence], [data-adoption]',
     )
     .evaluateAll((sections) =>
       sections.map((section) => getComputedStyle(section).backgroundColor),

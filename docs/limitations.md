@@ -72,7 +72,7 @@ On Windows, repository roots at or above the [native process working-directory l
 
 ## Compatibility and evidence
 
-SDK guidance points to the package and its official documentation. Application behavior depends on the installed version and observed wiring. Unsupported CommonJS, type-only declarations, and inconclusive export inventories are not checked and never become missing-export errors. Read the [SDK guidance](https://packages.moldea.ai/runtimes/) and [recorded evidence](/evidence/) for their separate purposes.
+Application behavior depends on the installed version and observed wiring. Unsupported CommonJS, type-only declarations, and inconclusive export inventories are not checked and never become missing-export errors. See the [recorded evidence](/evidence/) for examples of behavior exercised in specific projects.
 
 Release-evaluation command, token, and output profiles constrain assurance trials. They are not universal limits on users’ repositories or coding-agent sessions. See [resource profiles](/docs/compatibility-and-local-tooling/#resource-profiles).
 

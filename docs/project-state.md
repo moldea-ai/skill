@@ -26,7 +26,7 @@ Each registered agent has one `description.md` and one `instruction.md` in `/mol
 
 Repository-native Agent Skills stay in their authoritative directories. A real consumer can declare a supported skill relationship. An exact mirror maintains another tracked copy only when the actual model integration needs one.
 
-## Context ownership and compression
+## Relationships and context ownership
 
 A file binding can name an ESM export. An `affectedBy` path connects an owner to the code or configuration implementing its facts or enforcing its rules, a project-owned model-facing asset, or the authoritative source of a directly governed deliverable. Both declarations help select relevant owners. A match may end with the context confirmed and no edit needed.
 

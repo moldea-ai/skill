@@ -58,7 +58,7 @@ An explicit correction can replace stale truth:
 
 > **You**
 >
-> The existing context is outdated: Finance no longer approves production access. Security owns that approval now.
+> Correct the project context to record Security as the owner of production access approval.
 
 After adoption and ownership checks, clear corrections authorize the minimal update to the existing canonical owner and final validation without ceremonial questions. An explicitly read-only request still forbids writes. If an unresolved conflict prevents requested maintenance, the coding agent asks one focused question before writing; it does not interrupt unrelated work to ask whether incidental information should be saved.
 
@@ -77,6 +77,7 @@ After adoption and ownership checks, clear corrections authorize the minimal upd
 
 ```text
 moldea/
+├── moldea.yaml
 ├── project.md
 └── context/
     ├── purchase-order-matching.md

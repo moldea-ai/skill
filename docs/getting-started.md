@@ -16,7 +16,7 @@ npx skills add moldea-ai/skill
 
 For a reproducible install, append an immutable tag from the [published releases](https://github.com/moldea-ai/skill/releases) to the repository argument. Use a repository-local installation so your [coding agent](/docs/coding-agent-compatibility/) uses the selected skill.
 
-The skill runs its bundled CLI with Node.js `>=22.17.0` in a Git worktree. Your project can use any language and needs neither `package.json` nor a separate CLI installation. Validation checks declared files in any language and supports symbols from JavaScript and TypeScript ESM sources. Named symbols in unsupported sources are reported as `not-checked`.
+The skill runs its bundled CLI in a worktree with Node.js `>=22.17.0` and Git `>=2.32.0`. Your project can use any language and needs neither `package.json` nor a separate CLI installation. Validation checks declared files in any language and supports symbols from JavaScript and TypeScript ESM sources. Named symbols in unsupported sources are reported as `not-checked`.
 
 Canonical project files live under `/moldea`. Local use requires no `moldea Cloud` account.
 

@@ -21,7 +21,7 @@ order: 32
 
 `valid: true` means **zero errors**. Warnings and not-checked binding checks can remain. Accepted warnings retain their identity and the developer’s reason in a separate count. None of these fields certifies business readiness or production correctness.
 
-Ask the coding agent to fix a warning, or explicitly accept a supported warning with your own reason. Acceptance does not fix its cause or change errors. Remove an obsolete acceptance after its warning disappears, then validate again. Integration warnings identify a missing or stale AGENTS.md block or installed skill assets. If your instructions protect AGENTS.md, repair supplies the exact block for you to add.
+Ask the coding agent to fix a warning, or explicitly accept a supported warning with your own reason. Acceptance does not fix its cause or change errors. Remove an obsolete acceptance after its warning disappears, then validate again. Integration warnings cover missing or stale AGENTS.md blocks or installed skill assets, missing Claude Code imports (`MOLDEA_INTEGRATION_CLAUDE_IMPORT_MISSING`), and unresolved instruction links (`MOLDEA_INTEGRATION_LINK_UNRESOLVED`). If your instructions protect AGENTS.md, repair supplies the exact block for you to add.
 
 The skill offers integration acceptance only for shared Git-tracked instruction subjects. Local fallback and ignored instructions receive the permitted fix or handoff. Core still matches the actual diagnostic identity, including a missing-block warning; an absent file does not by itself make an acceptance unmatched. A validation digest can also remain unchanged after context-only wording changes because it identifies validation results, not every canonical body; use inspect/content identities for those changes.
 
@@ -43,7 +43,7 @@ The skill offers integration acceptance only for shared Git-tracked instruction 
 
 See [deterministic examples](https://packages.moldea.ai/capabilities/) and the [inspection contracts](https://packages.moldea.ai/packages/core/repository-inspection/) for concrete results.
 
-Initialization registers relationships only for source it inspected; in the four-agent Platform run this was narrower than the curated manifest, missing agent-specific context, output and judge paths, so use a named-area Maintain round to map the remaining areas when they matter.
+Initialization registers relationships only for inspected sources. Use a named-area Maintain round to map an uncovered area when it becomes relevant.
 
 ## Large projects and files
 
@@ -78,7 +78,7 @@ Release-evaluation command, token, and output profiles constrain assurance trial
 
 ## Trust and privacy
 
-Local deterministic checks call no model or provider and require no Moldea Cloud account. The skill itself does not upload repository content to Moldea Cloud. Your coding-agent host’s provider, permissions, and privacy settings still apply.
+Local deterministic checks call no model or provider and require no moldea Cloud account. The skill itself does not upload repository content to moldea Cloud. Your coding-agent host’s provider, permissions, and privacy settings still apply.
 
 The CLI selects Git paths; a raw filesystem reader can expose ignored files and dependencies. Path/link checks require a tree trusted against hostile concurrent replacement. Unsupported Git content transforms are refused, and continuation stays within one snapshot. Use the [reader trust contract](https://packages.moldea.ai/packages/repository-fs/security-and-limits/), [snapshot contract](https://packages.moldea.ai/packages/repository/reader-contract/#snapshot-consistency), and [privacy guide](/docs/safety-and-privacy/) before choosing another data source.
 

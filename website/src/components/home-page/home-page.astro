@@ -20,6 +20,7 @@ import { withBase } from '@moldea.ai/website-ui/site';
 
 import skillInstallationCover from '../../assets/video-covers/skill-installation.jpg';
 import contextAlignmentCover from '../../assets/video-covers/context-alignment.jpg';
+import projectRulesCover from '../../assets/video-covers/project-rules.jpg';
 import AgentExample from '../agent-example/agent-example.astro';
 import BehaviorAlignment from '../behavior-alignment/behavior-alignment.astro';
 import CapabilitiesOverview from '../capabilities-overview/capabilities-overview.astro';
@@ -168,6 +169,39 @@ const recordedSessionCount = projectAttempts.filter(({ session }) => session !==
       </div>
 
       <AgentExample />
+    </div>
+  </section>
+
+  {/* the Skill film follows the hero as a large cover, ahead of the written explanation */}
+  <section
+    id="skill-film"
+    class="scroll-mt-24 border-b border-border bg-background py-12 sm:py-16"
+    aria-labelledby="home-skill-film-title"
+  >
+    <div class="page-shell grid justify-items-center gap-8 text-center sm:gap-10">
+      <div class="max-w-2xl">
+        <p class="eyebrow mb-4">Watch the film</p>
+        <h2
+          id="home-skill-film-title"
+          class="section-title"
+        >
+          See how project rules reach your coding agent.
+        </h2>
+        <p class="mt-5 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+          Follow two projects as the agent finds a saved rule, asks before breaking it, and updates
+          the rule and the code together.
+        </p>
+      </div>
+      <div class="w-full max-w-4xl min-w-0 text-left">
+        <VideoPreview
+          id="home-skill-film-video"
+          videoUrl="https://www.youtube.com/watch?v=Zqz1Igu38I0"
+          title="How moldea brings project rules to coding agents"
+          triggerLabel="Watch the Skill film (3:15)"
+          cover={projectRulesCover}
+          previewWidth="wide"
+        />
+      </div>
     </div>
   </section>
 

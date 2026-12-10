@@ -5,6 +5,14 @@ import { DEFAULT_BASE_PATH, withBase } from '@moldea.ai/website-ui/site';
 const basePath = process.env['BASE_PATH'] ?? DEFAULT_BASE_PATH;
 const previews = [
   {
+    route: '/',
+    id: 'home-skill-film-video',
+    title: 'How moldea brings project rules to coding agents',
+    triggerLabel: 'Watch the Skill film (3:15)',
+    cover: 'project-rules',
+    videoId: 'Zqz1Igu38I0',
+  },
+  {
     route: '/#workflow-video',
     id: 'home-context-alignment-video',
     title: 'Keep project knowledge in Git with moldea',
@@ -93,6 +101,15 @@ for (const preview of previews) {
           await expect(trigger).toBeFocused();
           await expect(card).not.toHaveCSS('box-shadow', 'none');
           const bounds = (await cover.boundingBox())!;
+          const triggerBounds = (await trigger.boundingBox())!;
+          // phones place the action below the cover; wider screens overlay its lower corner
+          if (width < 640) {
+            expect(triggerBounds.y).toBeGreaterThanOrEqual(bounds.y + bounds.height);
+          } else {
+            expect(triggerBounds.y + triggerBounds.height).toBeLessThanOrEqual(
+              bounds.y + bounds.height,
+            );
+          }
           // the shared trigger's hit area covers the image, not only its visible label
           await page.mouse.click(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2);
           await expect(dialog).toBeVisible();

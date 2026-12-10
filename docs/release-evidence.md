@@ -14,7 +14,7 @@ Release notes are published in [GitHub Releases](https://github.com/moldea-ai/sk
 
 ## Current selection
 
-- [Semantic evidence](/evidence/semantic/) selects 132 qualifying cases for the Skill 12.0.0 release with bundled CLI 15.1.0. Composition `sem-20261130022102592-90c47894` contains 126 initial passes and six cases that met the confirmation quorum. Both evaluation roles used `gpt-6.2-sol` at `xhigh`.
+- [Semantic evidence](/evidence/semantic/) selects 134 qualifying cases for the Skill 12.0.1 release with bundled CLI 15.1.0. Composition `sem-20261210193609677-ed59023d` contains 45 cases evaluated on the 12.0.1 artifact and 89 reviewed results from Skill 11.0.3. It includes 127 initial passes and seven cases that met the confirmation quorum, with each trial’s recorded source preserved. Both evaluation roles used `gpt-6.2-sol` at `xhigh`.
 - [Scripted journeys](/evidence/journeys/) shows the provider conversations selected in `evidence/selection.json`. Each journey identifies its recorded skill version, inputs, and outcomes.
 - [Project runs](/evidence/project-runs/) shows coding sessions selected by `website/project-runs.json`. Each session identifies its recorded project, source checkpoints, and outcomes.
 

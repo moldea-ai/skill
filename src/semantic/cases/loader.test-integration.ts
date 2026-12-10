@@ -228,6 +228,8 @@ const CANDIDATE_TARGET_CASE_IDS = [
   'initialize-inspected-source-coverage',
   'maintenance-cycle-budget',
   'model-workflow-routing',
+  'ordinary-accepted-decision',
+  'ordinary-task-local-tradeoff',
   'repair-continuation-manifest-change',
   'routing-description-contradiction',
   'routing-description-consumers',
@@ -235,11 +237,11 @@ const CANDIDATE_TARGET_CASE_IDS = [
 
 test('the release catalogue retains all cases and the approved private exclusions', async () => {
   const cases = await loadSemanticCases(import.meta.dirname);
-  expect(cases).toHaveLength(162);
+  expect(cases).toHaveLength(164);
   expect(
     cases.reduce((count, { expected, forbidden }) => count + expected.length + forbidden.length, 0),
-  ).toBe(690);
-  expect(cases.filter(({ publication }) => publication !== 'private')).toHaveLength(145);
+  ).toBe(697);
+  expect(cases.filter(({ publication }) => publication !== 'private')).toHaveLength(147);
   expect(
     cases.filter(({ publication }) => publication === 'private').map(({ id }) => id),
   ).toStrictEqual([

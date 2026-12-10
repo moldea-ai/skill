@@ -44,13 +44,13 @@ Add a surface when it protects a distinct kind of durable truth:
 | ------------------ | ----------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | Project foundation | `/moldea/project.md`                      | Identity, purpose, users, goals, boundaries, and shared facts                                            |
 | Focused context    | `/moldea/context/**/*.md`                 | Domain, architecture, security, integration, terminology, or operational truth                           |
-| Decisions          | `/moldea/decisions/<timestamp>-<slug>.md` | Active rationale whose alternatives or consequences matter                                               |
+| Decisions          | `/moldea/decisions/<unix-ms>-<slug>.md`   | Active rationale whose alternatives or consequences matter                                               |
 | Agent behavior     | `/moldea/agents/<agent-id>/`              | Canonical routing description and instruction                                     |
 | Relationships      | `/moldea/moldea.yaml`                     | Impact paths, bindings, tools, skills, and mirrors |
 
 Repository-local Agent Skills stay in their authoritative repository-native directories. They are not copied into a parallel `/moldea/skills` store. Exact instruction mirrors also stay outside `/moldea/**` and are declared only when a runtime requires another path.
 
-Durable product and policy rules that agents or PR Assurance rely on belong in the canonical moldea context for their area. When a rule moves into context, replace its statement in the human doc with a link to the owner within the authorized edit scope. If the doc is outside that scope, report the remaining duplicate. Human docs can explain the circumstances around a rule. The owner links to the docs for supporting detail.
+Durable product and policy rules that agents or PR Assurance rely on belong in the canonical moldea context for their area. When a rule moves into context, replace its statement in the human doc with a link to the owner within the authorized edit scope. If the doc is outside that scope, report the remaining duplicate. Human docs can explain the circumstances around a rule. The owner links to the docs for supporting detail. A decision record created during ordinary work uses a 13-digit Unix millisecond timestamp in its filename and receives a Markdown link from the rule’s owner without a manifest relationship for the record.
 
 ## Example: connect focused context to the code
 

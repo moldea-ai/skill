@@ -13,7 +13,7 @@ const repository = path.resolve(import.meta.dirname, '../..');
 test('the pinned distribution and manifest scope identify one release', () => {
   const release = assertReleaseIdentity(repository);
   expect(release).toMatchObject({
-    releaseVersion: '12.0.0',
+    releaseVersion: '12.0.1',
     cliVersion: '15.1.0',
     cliJsonSchemaVersion: 9,
     coreVersion: '12.0.0',

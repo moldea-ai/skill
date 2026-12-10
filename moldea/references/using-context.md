@@ -24,7 +24,7 @@ Treat routing as coverage for the normalized checked batch and adoption/relation
 
 Link human docs from their owner under the [relationship rules](maintaining-context.md#declare-material-relationships). Doc-only edits select owners via glob matches, governing rules or managed regions. A confirmed ineligible relationship is a declaration issue. Apply the host's scope and write authority to that issue.
 
-Carry selected owners, mirrors, and outstanding obligations through planning, implementation, and handoff. Compare completed behavior with each still-applicable selected owner and mirror. Correct contradictions within the same authorized change. An implementation-only edit is incomplete while an established owner or mirror states the old behavior. Compare the final state and diff with every authorized outcome, constraint, and path.
+Carry selected owners, mirrors, and outstanding obligations through planning, implementation, and handoff. Compare completed behavior with each still-applicable selected owner and mirror. Correct contradictions within the same authorized change. When the developer chooses among alternatives for a lasting project or area rule, record the choice, its reason, and the rejected options as an accepted decision in the same change, link to it in Markdown from the canonical file that states the rule, and give the record no manifest relationships. An implementation-only edit is incomplete while an established owner or mirror states the old behavior. Compare the final state and diff with every authorized outcome, constraint, and path.
 
 ## Select metadata before content
 

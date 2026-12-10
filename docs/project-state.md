@@ -18,7 +18,7 @@ The manifest starts with `version: 1`. The project entry point describes purpose
 
 ## Focused context and decisions
 
-Use one focused owner under `/moldea/context/` per product area, policy domain or subsystem. Each owner holds the facts, governing rules and relationships for that area. Record governing decisions separately under `/moldea/decisions/` when their rationale and consequences matter. Link human documentation from the owner for supporting detail.
+Use one focused owner under `/moldea/context/` per product area, policy domain or subsystem. Each owner holds the facts, governing rules and relationships for that area. Record governing decisions separately under `/moldea/decisions/` when their rationale and consequences matter. For a decision recorded during ordinary work, the canonical file that states the rule links to the decision in Markdown, and the record carries no manifest relationships. Link human documentation from the owner for supporting detail.
 
 ## Agents and connections
 

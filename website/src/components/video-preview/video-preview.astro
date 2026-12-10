@@ -11,13 +11,28 @@ export interface Props {
   triggerLabel: string;
   cover: ImageMetadata;
   loading?: 'eager' | 'lazy';
+  // a half-width column beside text, or a wide centered cover
+  previewWidth?: 'column' | 'wide';
 }
 
-const { id, videoUrl, title, triggerLabel, cover, loading = 'lazy' } = Astro.props;
+const PREVIEW_SIZES = {
+  column: '(min-width: 64rem) 560px, (min-width: 40rem) calc(100vw - 5rem), calc(100vw - 2rem)',
+  wide: '(min-width: 64rem) 896px, (min-width: 40rem) calc(100vw - 5rem), calc(100vw - 2rem)',
+} as const;
+
+const {
+  id,
+  videoUrl,
+  title,
+  triggerLabel,
+  cover,
+  loading = 'lazy',
+  previewWidth = 'column',
+} = Astro.props;
 ---
 
 <div
-  class="relative aspect-video min-w-0 rounded-xl border border-border bg-card shadow-surface focus-within:ring-2 focus-within:ring-foreground focus-within:ring-offset-2 focus-within:ring-offset-background"
+  class="relative min-w-0 rounded-xl border border-border bg-card shadow-surface focus-within:ring-2 focus-within:ring-foreground focus-within:ring-offset-2 focus-within:ring-offset-background sm:aspect-video"
   data-video-preview={id}
 >
   <Image
@@ -26,13 +41,14 @@ const { id, videoUrl, title, triggerLabel, cover, loading = 'lazy' } = Astro.pro
     width={1024}
     height={576}
     widths={[320, 640, 1024, 2048]}
-    sizes="(min-width: 64rem) 560px, (min-width: 40rem) calc(100vw - 5rem), calc(100vw - 2rem)"
+    sizes={PREVIEW_SIZES[previewWidth]}
     loading={loading}
     fetchpriority={loading === 'eager' ? 'high' : undefined}
     decoding="async"
-    class="h-full w-full rounded-xl object-contain"
+    class="aspect-video h-auto w-full rounded-t-xl object-contain sm:h-full sm:rounded-xl"
   />
-  <div class="absolute inset-0 flex items-end justify-end p-3 sm:p-4">
+  {/* phones show the action below the cover, so its label never hides the image */}
+  <div class="flex p-3 sm:absolute sm:inset-0 sm:items-end sm:justify-end sm:p-4">
     <div class="max-w-full rounded-lg bg-background">
       <YouTubeVideoDialog
         {id}

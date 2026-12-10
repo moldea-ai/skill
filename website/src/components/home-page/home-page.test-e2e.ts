@@ -369,6 +369,7 @@ test('presents the product story before proof and adoption', async ({ page }) =>
   await page.goto(toPublicPath('/'));
 
   const orderedHeadings = [
+    { level: 2, name: 'See how project rules reach your coding agent.' },
     {
       level: 2,
       name: 'Your coding agent can remember. Your project still needs a system.',

@@ -28,7 +28,7 @@ const pageTitle = title === SITE_NAME ? title : `${title} · ${SITE_NAME}`;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const homeUrl = new URL(withBase('/', basePath), Astro.site);
 // asset fingerprint prevents browsers from retaining an earlier local favicon state
-const faviconUrl = withBase('/favicon.ico?v=a8cfe06f', basePath);
+const faviconUrl = withBase('/favicon.ico?v=b3c5b58a', basePath);
 const openGraphImage = new URL(withBase(SOCIAL_IMAGE.path, basePath), Astro.site);
 const structuredWebsite =
   canonicalUrl.href === homeUrl.href

@@ -47,7 +47,7 @@ test('shows installation and a guided round before ordinary work', async ({ page
   ).toBeVisible();
   await expect(gettingStarted.locator('[data-getting-started-agent-panel] img')).toHaveAttribute(
     'src',
-    toPublicPath('/logo/icon-xs-dark.png'),
+    toPublicPath('/logo/icon-dark.png'),
   );
   await expect(gettingStarted.getByText('Trailside adopted', { exact: true })).toBeVisible();
   await expect(gettingStarted.getByText('Coverage: 0 of 2 areas.', { exact: false })).toBeVisible();

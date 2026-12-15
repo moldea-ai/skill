@@ -303,7 +303,7 @@ test('follows one booking request through five connected stages', async ({ page 
   );
   await expect(page.locator('[data-requested-outcome-agent-mark]')).toHaveAttribute(
     'src',
-    toPublicPath('/logo/icon-xs-dark.png'),
+    toPublicPath('/logo/icon-dark.png'),
   );
   await expect(page.locator('[data-connection-map] .lucide-bot')).toHaveCount(0);
   await expect(page.locator('[data-connected-change] .lucide-bot')).toHaveCount(1);

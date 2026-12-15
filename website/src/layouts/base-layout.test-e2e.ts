@@ -174,7 +174,7 @@ test('makes the Get started page the primary action on desktop and mobile', asyn
   await page.goto(toPublicPath('/'));
 
   const faviconLink = page.locator('link[rel="icon"]');
-  await expect(faviconLink).toHaveAttribute('href', `${toPublicPath('/favicon.ico')}?v=a8cfe06f`);
+  await expect(faviconLink).toHaveAttribute('href', `${toPublicPath('/favicon.ico')}?v=b3c5b58a`);
   await expect(faviconLink).toHaveAttribute('type', 'image/x-icon');
 
   const desktopGetStartedLink = page

@@ -210,7 +210,6 @@ export const verifyProductionBuild = (): void => {
     'logo/icon-light.png',
     'logo/logo-dark.png',
     'logo/logo-light.png',
-    'logo/source.jpg',
     'logo/wordmark-dark.png',
     'logo/wordmark-light.png',
     'open-graph/ogimage.png',

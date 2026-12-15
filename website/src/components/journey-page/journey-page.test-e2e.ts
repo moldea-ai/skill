@@ -62,7 +62,7 @@ test('shows exact requests and replies with file changes and separate local chec
   );
   await expect(
     provider.locator('[data-conversation-message="assistant"] img').first(),
-  ).toHaveAttribute('src', toPublicPath('/logo/icon-xs-light.png'));
+  ).toHaveAttribute('src', toPublicPath('/logo/icon-light.png'));
   const result = provider.locator('[data-journey-result]').first();
   await result.locator('[data-journey-diff] > summary').click();
   await expect(result.locator('[data-code-diff]')).toContainText(

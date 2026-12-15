@@ -262,7 +262,7 @@ test('keeps semantic evidence accessible without JavaScript and at 320px', async
     await expect(codingAgentMark).toBeVisible();
     await expect(codingAgentMark).toHaveCSS(
       'mask-image',
-      `url("${new URL(toPublicPath('/logo/icon-xs-dark.png'), noJavaScriptPage.url()).href}")`,
+      `url("${new URL(toPublicPath('/logo/icon-dark.png'), noJavaScriptPage.url()).href}")`,
     );
     await expect(codingAgentMark).toHaveCSS('stroke', 'none');
     await expect(codingAgentMark).toHaveCSS(

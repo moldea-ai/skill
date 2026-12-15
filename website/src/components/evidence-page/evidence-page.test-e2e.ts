@@ -151,7 +151,7 @@ test('presents each evidence source as a navigable section', async ({ page }) =>
   for (const message of await assistantMessages.all())
     await expect(message.locator('img').first()).toHaveAttribute(
       'src',
-      toPublicPath('/logo/icon-xs-light.png'),
+      toPublicPath('/logo/icon-light.png'),
     );
   const journeyPreview = page.locator('[data-recorded-journeys]');
   await expect(journeyPreview).toContainText('Claude');

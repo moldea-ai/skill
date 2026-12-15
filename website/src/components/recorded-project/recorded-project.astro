@@ -12,7 +12,7 @@ interface Props {
   attempt: IProjectAttempt;
 }
 const { attempt } = Astro.props;
-const skillMarkPath = withBase('/logo/icon-xs-light.png', import.meta.env.BASE_URL);
+const skillMarkPath = withBase('/logo/icon-light.png', import.meta.env.BASE_URL);
 const actionStatuses = { Add: 'created', Update: 'modified', Delete: 'deleted' } as const;
 const paths = getProjectPatchPaths(attempt).map(({ path, action }) => ({
   path,

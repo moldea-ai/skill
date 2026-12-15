@@ -38,6 +38,7 @@
     "npm": ">=10.9.0"
   },
   "scripts": {
+    "brand:check": "npm run test:integration -- src/brand/brand.test-integration.ts",
     "docs:check": "npm --workspace website run docs:check",
     "docs:generate": "npm --workspace website run docs:generate",
     "evidence:pack": "node src/command-line/evidence.ts pack",

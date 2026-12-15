@@ -47,6 +47,7 @@ Both commands install the portable skill named `moldea`. The skill ships its CLI
 | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Find source responsibilities, set up development or consult product specifications | [Repository development](docs/compatibility-and-local-tooling.md#repository-development), including the read-only sibling boundary and portable distribution. |
 | Choose checks and understand CI/release qualification                              | [Testing](docs/testing.md), covering essential/full selection, evaluator prerequisites and manual cadence.                                                    |
+| Use official logos, favicons or covers                                             | [Website artwork](website/README.md#product-explanation-and-seo) covers site and README copies.                                                               |
 | Work on documentation and evidence presentation                                    | [Website guide](website/README.md), covering source discovery, builds, evidence and deployment.                                                               |
 | Integrate and deliver changes                                                      | [Task delivery](docs/delivery.md), with ordered stops, operators and verification.                                                                            |
 

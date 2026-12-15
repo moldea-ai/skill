@@ -1,4 +1,4 @@
-![moldea](assets/cover.png)
+![moldea. Keeping project context and code aligned.](assets/cover.png)
 
 # moldea Agent Skill
 

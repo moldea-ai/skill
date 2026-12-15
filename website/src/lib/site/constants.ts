@@ -3,7 +3,7 @@ export const DEFAULT_SITE_URL = 'https://skill.moldea.ai';
 export const SITE_NAME = 'moldea Agent Skill';
 export const SITE_ALTERNATE_NAMES = ['moldea', 'skill.moldea.ai'] as const;
 export const SOCIAL_IMAGE = {
-  alt: 'moldea logo with the message: Structure context. Align behavior. Ship with confidence.',
+  alt: 'moldea. Keeping project context and code aligned.',
   height: 909,
   path: '/open-graph/ogimage.png',
   width: 1730,

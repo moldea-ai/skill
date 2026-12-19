@@ -34,7 +34,7 @@ If an owner mixes unrelated responsibilities, a fact belongs to another owner, o
 
 ## Map a single area
 
-For a request to map one named area, reuse the existing foundation and read its routing, indexes and bounded sources. Use the [Initialize round format and response rules](initializing.md#guide-the-rounds) for one round, with coverage limited to the named area. After the last write and native checks, run final validation. Report the area covered, what remains and how to map another area later.
+For a request to map one named area, reuse the existing foundation and read its routing, indexes and bounded sources. Apply the [saving rule](#maintain-owned-truth) before proposals and writes. Where evidence shows only mechanics, omit them and report any actual gap. Propose qualifying rules from code or tests for confirmation. Use the [Initialize round format and response rules](initializing.md#guide-the-rounds) for one round, with coverage limited to the named area. After the last write and native checks, run final validation. Report the area covered, what remains and how to map another area later.
 
 ## Declare material relationships
 

@@ -24,9 +24,9 @@ Canonical project files live under `/moldea`. Local use requires no `moldea Clou
 
 Open the repository in your coding agent and ask **Initialize moldea**.
 
-The coding agent reads the project sources that establish what it does, whom it serves and which boundaries matter. With enough evidence, it writes `moldea/project.md` and `moldea/moldea.yaml`, adds the owned README links, and integrates the repository's AGENTS.md. Existing architecture, policy and decision documents stay in place. If AGENTS.md is protected, the coding agent gives you the exact block to add. A governing Claude Code instruction file may also need the exact AGENTS.md import.
+The coding agent reads the project sources that establish what it does, whom it serves and which boundaries matter. With enough evidence, it writes `moldea/project.md` and `moldea/moldea.yaml`, adds the owned README links, and integrates the repository's AGENTS.md. Existing architecture, policy and decision documents stay in place. If AGENTS.md is protected, the coding agent gives you the exact block to add. A governing Claude Code instruction file may need the exact AGENTS.md import.
 
-The agent then uses the bounded inventory and project indexes to identify main areas, agents, inline workflows, documents, decisions, and project-owned skills. Each guided round shows:
+The agent then uses the bounded inventory and project indexes to identify main areas, agents, inline workflows, documents, decisions, and project-owned skills. The agent applies the [context rule](/docs/continuous-maintenance/) before proposing or saving anything. Code and tests can show who may change a policy. The agent can ask you to confirm that permission even when no source explains why. Loading indicators and query settings stay out. Each guided round shows:
 
 - **Round N**, what is established, and the number of identified areas already mapped.
 - Registered and pending agents, files changed by the preceding round, and remaining gaps.
@@ -34,7 +34,7 @@ The agent then uses the bounded inventory and project indexes to identify main a
 
 A plain **yes** accepts all proposals for that round. You can answer by number or **skip** to leave that round's unconfirmed proposals unwritten. The first round includes one registration item when agents or inline model workflows are found. Say **Initialize moldea including my agents** when you want to authorize registration up front.
 
-Confirmed answers give each main area a focused owner for its facts and rules. The agent adds its routing link to `project.md`, declares evidenced relationships and records decisions in their own files. The owner links human documentation for supporting detail. Choose another round on the remaining named areas or stop here. Say **continue** in the same conversation to return to an unanswered round.
+The agent saves confirmed rules in the focused owner for each area. The agent adds its routing link to `project.md`, declares evidenced relationships and records decisions in their own files. The owner links human documentation for supporting detail. Choose another round on the remaining named areas or stop here. Say **continue** in the same conversation to return to an unanswered round.
 
 Stopping completes the covered scope. After the last write and native checks, the coding agent validates once on the normal path and reports adoption, what was covered, and what remains. Later, ask **Help moldea learn the billing area** to map it in one focused Maintain round.
 

@@ -55,6 +55,9 @@ test.each([
         'utf8',
       );
       expect(decision).toContain('Accepted and active');
+      expect(await readFile(path.join(repositoryPath, 'docs/architecture.md'), 'utf8')).toContain(
+        'a support reply cannot be mistaken for an accounting review',
+      );
       await expect(access(path.join(root, 'home', '.codex', 'auth.json'))).rejects.toMatchObject({
         code: 'ENOENT',
       });

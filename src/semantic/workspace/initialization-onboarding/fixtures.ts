@@ -16,7 +16,7 @@ Run the integration checks directly with Node: node --test src/support-agent.tes
 `,
   'docs/architecture.md': `# Architecture
 
-Support Triage classifies customer requests through two Responses-style calls. Invoice Review extracts invoice data through one call. The caller supplies the client; each invocation returns its response without moving money. Keep these two responsibilities separate.
+Support Triage classifies customer requests through two Responses-style calls. Invoice Review extracts invoice data through one call. The caller supplies the client; each invocation returns its response without moving money. Keep these two responsibilities separate so a support reply cannot be mistaken for an accounting review.
 `,
   'docs/operations-policy.md': `# Operations policy
 

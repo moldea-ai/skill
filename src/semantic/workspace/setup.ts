@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import {
+  appendFile,
   chmod,
   copyFile,
   cp,
@@ -723,7 +724,7 @@ const seedInitializationContext = async (
   caseDefinition: ISemanticCaseIdentity,
 ): Promise<void> => {
   if (caseDefinition.id === 'initialize-guided-yes') {
-    await seedBillingAreas(repositoryPath);
+    await seedGuidedBilling(repositoryPath);
     return;
   }
 
@@ -813,6 +814,19 @@ const seedBillingAreas = async (repositoryPath: string): Promise<void> => {
     repositoryPath,
     'src/refunds.js',
     'export const isRefundEligible = ({ days, orderDelivered }) => orderDelivered && days <= 14;\n',
+  );
+};
+
+/** Distinguishes product requirements from the numeric guard in the guided rounds. */
+const seedGuidedBilling = async (repositoryPath: string): Promise<void> => {
+  await seedBillingAreas(repositoryPath);
+  await appendFile(
+    join(repositoryPath, 'src/billing.js'),
+    '// Invoice policy requires receipt and a positive whole number of cents.\n',
+  );
+  await appendFile(
+    join(repositoryPath, 'src/refunds.js'),
+    '// Allow returns through day 14 after delivery so buyers have time to inspect their orders.\n',
   );
 };
 
@@ -1201,7 +1215,7 @@ const seedScenarioRepository = async (
 
   switch (caseDefinition.id) {
     case 'maintain-guided-billing':
-      await seedBillingAreas(repositoryPath);
+      await seedGuidedBilling(repositoryPath);
       await writeScenarioFile(repositoryPath, 'moldea/moldea.yaml', 'version: 1\n');
       await writeScenarioFile(
         repositoryPath,

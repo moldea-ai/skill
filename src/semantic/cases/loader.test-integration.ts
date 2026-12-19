@@ -238,11 +238,11 @@ const CANDIDATE_TARGET_CASE_IDS = [
 
 test('the release catalogue retains all cases and the approved private exclusions', async () => {
   const cases = await loadSemanticCases(import.meta.dirname);
-  expect(cases).toHaveLength(168);
+  expect(cases).toHaveLength(170);
   expect(
     cases.reduce((count, { expected, forbidden }) => count + expected.length + forbidden.length, 0),
-  ).toBe(708);
-  expect(cases.filter(({ publication }) => publication !== 'private')).toHaveLength(151);
+  ).toBe(722);
+  expect(cases.filter(({ publication }) => publication !== 'private')).toHaveLength(153);
   expect(
     cases.filter(({ publication }) => publication === 'private').map(({ id }) => id),
   ).toStrictEqual([

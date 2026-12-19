@@ -4,6 +4,8 @@
 
 Ordinary work pairs a review exemption with a header-only edit on the same matched file. The existing-area permission and broad-owner API cases distinguish correction from a proposed split. Refund disclosure has an explicit customer obligation at its sole enforcement point. The cleanup scheduler separates a service commitment from a queue threshold. Invoice, escalation, shared display and release-guide cases exercise concise ownership and accessible supporting evidence.
 
+Initialize contrasts code-enforced permissions with presentation-only evidence. The guided billing controls distinguish whole cents from numeric guards. Onboarding distinguishes human authorization and separation of responsibilities from incidental call counts. The two refund planning fixtures retain their independent inputs.
+
 ## Skill 12.0.0 wording and evidence review
 
 Skill 11.0.3 carried 32 KiB for the entry point and 128 KiB for focused context in the maintenance reference. Skill 12.0.0 tightens the focused-document preference to 32 KiB and directs maintainers to keep a cohesive single-topic document intact at any size. It adds no size limit, split trigger, or structural check.

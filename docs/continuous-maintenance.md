@@ -83,7 +83,7 @@ Consolidation operates on repository-owned context.
 
 ## Learn a named area
 
-Ask **Help moldea learn the billing area** to run one evidence-backed round rather than a broad audit. The coding agent shows coverage, agent status, changed files and gaps, then offers up to five numbered proposals. Accept all with **yes**, answer by number, or **skip**. Only confirmed rules, decisions, relationships and routing are saved. Final validation follows the last write.
+Ask **Help moldea learn the billing area** for one round limited to Billing. A whole-cent invoicing requirement can merit confirmation. The numeric type’s internal limit stays out. The coding agent shows coverage, agent status, changed files and gaps, then offers up to five numbered proposals. Accept all with **yes**, answer by number, or **skip**. Only confirmed rules, decisions, relationships and routing are saved. Final validation follows the last write.
 
 ## Adoption remains explicit
 

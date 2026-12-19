@@ -12,7 +12,7 @@ order: 30
 
 Ask **Initialize moldea**. With sufficient evidence, the coding agent writes the grounded foundation and integrates it with your instructions before asking guided questions. When the foundation is unclear, it asks one focused question before writing. A guided round shows established facts, area coverage, agent status, files changed and remaining gaps. It offers up to five numbered, evidence-backed proposals. Answer **yes**, answer by number, or **skip**. Existing agents are one approval item in the first round unless your request includes them.
 
-The agent saves confirmed facts and rules in their canonical owners, links supporting guides and policies, and declares relationships for the artifacts that qualify. Decisions have their own records. Choose another round on the named gaps or stop and validate the covered scope. **Continue** resumes an unanswered round in this conversation. See [Initialize a project](/examples/initialize-a-project/).
+The agent proposes consequential rules from code and guides, saves confirmed rules in their canonical owners, links supporting guides and policies, and declares relationships for the artifacts that qualify. Decisions have their own records. Choose another round on the named gaps or stop and validate the covered scope. **Continue** resumes an unanswered round in this conversation. See [Initialize a project](/examples/initialize-a-project/).
 
 ## Use governing context
 

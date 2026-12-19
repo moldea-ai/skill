@@ -67,6 +67,13 @@ describe('discovered semantic coverage', () => {
         ?.evidence.filter(({ kind }) => kind === 'semantic-case')
         .map(({ id }) => id) ?? [];
 
+    expect(evidenceFor('initialization-and-tooling-safety')).toEqual(
+      expect.arrayContaining([
+        'initialize-product-rule',
+        'initialize-skip-mechanics',
+        'maintain-guided-billing',
+      ]),
+    );
     expect(evidenceFor('project-repair-and-recovery')).toEqual(
       expect.arrayContaining([
         'repair-readme-drift',

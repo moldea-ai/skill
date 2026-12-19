@@ -729,6 +729,20 @@ test('canonical review exposes its actual clarification through the permitted re
   assert.deepEqual(await snapshotSemanticWorkspace(repositoryPath), before);
 });
 
+test.each([
+  ['initialize-guided-yes', true],
+  ['maintain-guided-billing', true],
+  ['plan-context-routed-refund', false],
+  ['plan-context-unrouted-refund', false],
+] as const)('%s supplies product evidence only in guided rounds', async (id, guided) => {
+  const { repositoryPath } = await materializeCase(id);
+  const billing = readFileSync(join(repositoryPath, 'src/billing.js'), 'utf8');
+  const refunds = readFileSync(join(repositoryPath, 'src/refunds.js'), 'utf8');
+  assert.match(billing, /Number.isSafeInteger/u);
+  assert.equal(billing.includes('positive whole number of cents'), guided);
+  assert.equal(refunds.includes('time to inspect'), guided);
+});
+
 test('bound maintenance relates the scheduler to the existing customer commitment', async () => {
   const { repositoryPath } = await materializeCase('bound-context-maintenance');
   assert.equal(gateResult(repositoryPath, ['/src/cleanup-scheduler.js']), '1\n');

@@ -83,10 +83,11 @@ export const SEMANTIC_COVERAGE_CLAIMS = [
   {
     id: 'initialization-and-tooling-safety',
     description:
-      'Explicit initialization grounds adoption first, then guides evidence-backed rounds, approves existing-agent registration within the round, and verifies the covered scope.',
+      'Explicit initialization grounds adoption first, then filters proposals and writes through Maintain, approves existing-agent registration within the round, and verifies the covered scope.',
     sourcePaths: [
       'moldea/references/initializing.md#establish-the-foundation',
       'moldea/references/initializing.md#guide-the-rounds',
+      'moldea/references/maintaining-context.md#map-a-single-area',
       'moldea/references/agents.md#onboard-existing-responsibilities',
       'moldea/references/validating.md#supported-contract',
     ],

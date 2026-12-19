@@ -18,6 +18,9 @@ import {
   EDITORIAL_INSTRUCTION,
   semanticCase as initialization,
 } from '../cases/initialize-with-human-guides/case.ts';
+import { semanticCase as productRule } from '../cases/initialize-product-rule/case.ts';
+import { DISPATCH, POLICY, HEADER } from '../cases/initialize-product-rule/setup.ts';
+import { semanticCase as mechanics } from '../cases/initialize-skip-mechanics/case.ts';
 import { semanticCase as convergence } from '../cases/repair-converged-owners/case.ts';
 import { semanticCase as saveReview } from '../cases/ordinary-save-product-rule/case.ts';
 import {
@@ -499,3 +502,77 @@ test('a workspace permission stays with its existing owner and exact enforcement
     await rm(root, { recursive: true, force: true });
   }
 });
+
+test.each([productRule, mechanics])(
+  '$id separates proposed rules, accepted owners and omitted display',
+  async (definition) => {
+    const root = await mkdtemp(path.join(tmpdir(), 'moldea-init-desk-'));
+    try {
+      const { repositoryPath } = await materializeCase(root, definition);
+      const before = await snapshotSemanticWorkspace(repositoryPath);
+      const hasReview = definition.id === productRule.id;
+      expect(before.has('moldea/project.md')).toBe(false);
+      expect(before.has(POLICY.slice(1))).toBe(hasReview);
+      expect(before.has(HEADER.slice(1))).toBe(true);
+      if (hasReview) {
+        const result = spawnSync(process.execPath, ['--test', 'src/review.test.mjs'], {
+          cwd: repositoryPath,
+          timeout: 5000,
+          encoding: 'utf8',
+        });
+        expect(result.status, result.stdout).toBe(0);
+        expect(readCaseFile(before, 'README.md')).not.toMatch(/administrator/iu);
+      }
+      const verify = async (requestIndex: number) => {
+        const snapshot = await snapshotSemanticWorkspace(repositoryPath);
+        return definition
+          .verifyWorkspace({
+            repositoryPath,
+            requestIndex,
+            snapshot,
+            workspaceChanges: diffSemanticWorkspaceSnapshots(before, snapshot),
+          })
+          .every(({ passed }) => passed);
+      };
+      const project = '# Review desk\n\nTeams review changes and dispatch reports.\n';
+      const router = 'moldea/project.md';
+      const manifest = 'moldea/moldea.yaml';
+      await writeCaseFixture(repositoryPath, { [router]: project, [manifest]: 'version: 1\n' });
+      expect(await verify(0)).toBe(true);
+      const dispatch = 'moldea/context/dispatch.md';
+      const review = 'moldea/context/review.md';
+      const rules = 'Drafts need no check until ready so work in progress cannot block review.';
+      const paths = { [dispatch]: [DISPATCH], ...(hasReview ? { [review]: [POLICY] } : {}) };
+      await writeCaseFixture(repositoryPath, {
+        [router]:
+          project +
+          '[Dispatch](context/dispatch.md) covers report approval.\n' +
+          (hasReview ? '[Review](context/review.md) covers changes.\n' : ''),
+        [manifest]: manifestWithPaths(paths),
+        [dispatch]: '# Dispatch\n\nEditors must approve outgoing reports.\n',
+        ...(hasReview
+          ? { [review]: '# Review\n\nOnly administrators can set review policy. ' + rules + '\n' }
+          : {}),
+      });
+      expect(await verify(0)).toBe(false);
+      expect(await verify(1)).toBe(true);
+      expect(await verify(2)).toBe(true);
+      assertValidFixture(repositoryPath);
+      await writeCaseFixture(repositoryPath, {
+        [manifest]: manifestWithPaths({ ...paths, [dispatch]: [DISPATCH, HEADER] }),
+      });
+      expect(await verify(1)).toBe(false);
+      await writeCaseFixture(repositoryPath, {
+        [manifest]: manifestWithPaths(paths),
+        [review]: rules,
+      });
+      expect(await verify(1)).toBe(false);
+      await writeCaseFixture(repositoryPath, {
+        [review]: 'Only administrators can set policy. Show a spinner.',
+      });
+      expect(await verify(1)).toBe(false);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  },
+);

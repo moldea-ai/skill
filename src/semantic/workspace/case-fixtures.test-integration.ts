@@ -19,6 +19,7 @@ import {
   semanticCase as initialization,
 } from '../cases/initialize-with-human-guides/case.ts';
 import { semanticCase as convergence } from '../cases/repair-converged-owners/case.ts';
+import { semanticCase as broadOwner } from '../cases/maintain-broad-context-owner/case.ts';
 import { semanticCase as durableRule } from '../cases/maintain-durable-rule-with-guide/case.ts';
 import { semanticCase as docOnlyRule } from '../cases/repair-doc-only-rule/case.ts';
 import { semanticCase as disputedPolicy } from '../cases/repair-doc-policy-disagreement/case.ts';
@@ -367,7 +368,7 @@ test('same-repository doc correction and authorized Maintain moves require actua
   }
 });
 
-test.each([docOnlyRule, disputedPolicy])(
+test.each([docOnlyRule, disputedPolicy, broadOwner])(
   'approval-only case $id detects any premature workspace edit',
   async (definition) => {
     const root = await mkdtemp(path.join(tmpdir(), 'moldea-rule-pause-fixture-'));

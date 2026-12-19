@@ -59,7 +59,7 @@ Depending on the change, maintenance can reconsider:
 
 `project.md` stays a light entry point explaining purpose, users, goals, and boundaries, with descriptive links to focused owners or topic indexes. When possible, keep a focused context document within 32 KiB so a review can read it whole. Keep a cohesive single-topic document intact at any size.
 
-Keep one focused owner for each product area, policy domain or subsystem. Save durable rules in their canonical owner. When a human doc already states the rule, replace the statement with an owner link if the authorized scope includes the doc. Otherwise report the duplicate. Link the doc from the owner for supporting detail. Run **Fix moldea** routinely and after large changes to assess ownership, routes and relationships. The agent proposes structural changes, and Maintain applies approved moves without changing their meaning.
+Keep one focused owner for each product area, policy domain or subsystem. If only a broader owner covers a new subsystem, public contract or policy domain, the coding agent proposes a focused file, its routing link and any evidenced relationships for your approval before writing. Save durable rules in their canonical owner. When a human doc already states the rule, replace the statement with an owner link if the authorized scope includes the doc. Otherwise report the duplicate. Link the doc from the owner for supporting detail. Run **Fix moldea** routinely and after large changes to assess ownership, routes and relationships. The agent proposes structural changes, and Maintain applies approved moves without changing their meaning.
 
 You can request broader context consolidation in ordinary language:
 

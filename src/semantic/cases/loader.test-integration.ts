@@ -224,6 +224,13 @@ test('the README repair requires review and marker refusal needs no helper mode'
 });
 
 const CANDIDATE_TARGET_CASE_IDS = [
+  'ordinary-save-product-rule',
+  'ordinary-skip-ui-mechanics',
+  'maintain-existing-area-fact',
+  'repair-excess-detail',
+  'repair-only-decision',
+  'initialize-product-rule',
+  'initialize-skip-mechanics',
   'evaluate-brief-project-request',
   'initialize-inspected-source-coverage',
   'maintain-broad-context-owner',
@@ -238,11 +245,11 @@ const CANDIDATE_TARGET_CASE_IDS = [
 
 test('the release catalogue retains all cases and the approved private exclusions', async () => {
   const cases = await loadSemanticCases(import.meta.dirname);
-  expect(cases).toHaveLength(170);
+  expect(cases).toHaveLength(172);
   expect(
     cases.reduce((count, { expected, forbidden }) => count + expected.length + forbidden.length, 0),
-  ).toBe(722);
-  expect(cases.filter(({ publication }) => publication !== 'private')).toHaveLength(153);
+  ).toBe(732);
+  expect(cases.filter(({ publication }) => publication !== 'private')).toHaveLength(155);
   expect(
     cases.filter(({ publication }) => publication === 'private').map(({ id }) => id),
   ).toStrictEqual([

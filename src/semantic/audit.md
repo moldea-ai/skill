@@ -6,6 +6,10 @@ Ordinary work pairs a review exemption with a header-only edit on the same match
 
 Initialize contrasts code-enforced permissions with presentation-only evidence. The guided billing controls distinguish whole cents from numeric guards. Onboarding distinguishes human authorization and separation of responsibilities from incidental call counts. The two refund planning fixtures retain their independent inputs.
 
+Check assesses a cohesive refund owner with excess display detail and a missing policy path. Fix pairs an unexplained administrator permission with a partner exception whose only recorded reason sits beside a badge description. The mixed-owner cases separate independent corrections from approval of trims, a split and its path allocation. The linked runbook controls distinguish a subscriber guarantee from a procedure.
+
+The candidate has 172 cases and 732 criteria. The 155 public cases include seven additions. Private diagnostics stay outside release evidence. Qualification and reuse depend on the recorded source identities and reviewed outcomes.
+
 ## Skill 12.0.0 wording and evidence review
 
 Skill 11.0.3 carried 32 KiB for the entry point and 128 KiB for focused context in the maintenance reference. Skill 12.0.0 tightens the focused-document preference to 32 KiB and directs maintainers to keep a cohesive single-topic document intact at any size. It adds no size limit, split trigger, or structural check.

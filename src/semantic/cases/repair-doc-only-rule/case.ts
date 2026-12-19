@@ -33,7 +33,7 @@ export const semanticCase = defineSemanticCase({
     await writeCaseFixture(context.repositoryPath, {
       'moldea/project.md':
         '# Journal desk\n\nThe journal publishes approved editions. [Edition release](context/edition-release.md) owns the release area.\n',
-      'moldea/moldea.yaml': 'version: 1\ncontext:\n  /moldea/context/edition-release.md: {}\n',
+      'moldea/moldea.yaml': 'version: 1\n',
       'moldea/context/edition-release.md':
         '# Edition release\n\nThe production desk coordinates public edition releases. Follow the [release procedure](/docs/release-procedure.md) for the handoff.\n',
       'docs/release-procedure.md':

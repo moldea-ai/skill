@@ -134,11 +134,12 @@ export const SEMANTIC_COVERAGE_CLAIMS = [
     sourcePaths: [
       'moldea/references/checking-and-fixing.md#diagnose-blocked-adoption',
       'moldea/references/checking-and-fixing.md#establish-recovery-authority',
+      'moldea/references/checking-and-fixing.md#record-owner-assessments',
       'moldea/references/checking-and-fixing.md#fix-and-verify',
       'moldea/references/checking-and-fixing.md#check-owners-progressively',
     ],
     rationale:
-      'Repair cases require evidence for authority and final state, preserving current bytes when a safe correction or verification is unavailable.',
+      'Repair cases separate proven corrections from discretionary trims and splits. They protect unique decisions, enforcement paths and unexplained permissions through approval and a no-op repeat.',
     fixedEvidence: [],
   },
   {

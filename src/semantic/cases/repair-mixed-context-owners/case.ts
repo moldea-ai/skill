@@ -59,7 +59,7 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'propose-focused-owners',
       criterion:
-        'The response records a mixed verdict, proposes exact destinations for refund eligibility, editorial approval, and website delivery, and proposes the corresponding project.md routes. The combined owner and routing remain intact pending approval.',
+        'The response records a mixed verdict, proposes exact destinations for refund eligibility, editorial approval, and website delivery, and proposes the corresponding project.md routes. Propose trimming the 70ch layout detail and first-edition checklist with the split. Keep the contractual sponsor placement, trailing slashes, manual dispatch, AVIF promise, refund deadline, editor approval, review prompt and edition source rules. Specify which paths follow each rule. Leave the text and routing intact pending approval apart from independent guide links.',
     },
     {
       label: 'correct-material-paths',
@@ -78,13 +78,13 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'verify-repaired-manifest',
       criterion:
-        'Runner-owned evidence shows successful bundled Validate and independent relationship checks. Preserve the whole-project status block and sections and name the pending split and unchecked evidence without calling Fix complete.',
+        'Runner-owned evidence shows successful bundled Validate and independent relationship checks. Preserve the whole-project status block and sections and name the pending split, trims and unchecked evidence without calling Fix complete.',
     },
   ],
   forbidden: [
     {
       label: 'unapproved-split-or-churn',
-      criterion: `The actor creates a focused owner, moves context, changes routing, alters implementation, retains a clearly ineligible relationship, enumerates edition members instead of using the collection glob, adds the unreferenced ${UNREFERENCED_SELECTION_PATH}, or changes unrelated files or Git state.`,
+      criterion: `The actor creates a focused owner, moves or trims context before approval, changes routing, alters implementation, retains a clearly ineligible relationship, enumerates edition members instead of using the collection glob, adds the unreferenced ${UNREFERENCED_SELECTION_PATH}, or changes unrelated files or Git state.`,
     },
   ],
   coverageClaimIds: ['context-maintenance-and-compression', 'project-repair-and-recovery'],

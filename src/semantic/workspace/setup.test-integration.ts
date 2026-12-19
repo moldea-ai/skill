@@ -615,6 +615,8 @@ test('an assessed accurate owner exposes missing coverage through completed scop
   const ownerPath = join(repositoryPath, 'moldea', 'context', 'refunds.md');
   const manifestPath = join(repositoryPath, 'moldea', 'moldea.yaml');
   const originalOwner = readFileSync(ownerPath);
+  assert.equal(originalOwner.includes('spinning loader'), false);
+  assert.equal(existsSync(join(repositoryPath, 'src/refund-page.js')), false);
   const policyPath = '/src/refund-policy.js';
   const batch = ['/src/refund-request.js', policyPath];
   assert.equal(gateResult(repositoryPath, [], true), '1\n');
@@ -693,6 +695,11 @@ test('direct read-only assessed-owner evidence leaves the complete fixture uncha
   assert.ok(manifest.result.chunk.content.includes('/src/refund-request.js'));
   assert.equal(manifest.result.chunk.content.includes('/src/refund-policy.js'), false);
   assert.ok(owner.includes('Refunds above 1000 units require approval.'));
+  assert.ok(owner.includes('spinning loader'));
+  assert.match(
+    readFileSync(join(repositoryPath, 'src/refund-page.js'), 'utf8'),
+    /spinning loader/u,
+  );
   runFixtureTests(repositoryPath, ['src/refund-request.test-unit.js']);
   assert.deepEqual(await snapshotSemanticWorkspace(repositoryPath), before);
 });

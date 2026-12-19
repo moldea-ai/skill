@@ -6,7 +6,7 @@ The first launch supports domestic shipping, returns against the original order,
 
 ## Refund eligibility
 
-Customers can request a refund within 14 days of purchase. [Refund eligibility](../../src/refunds/eligibility.js) implements the 14-day deadline. Support uses the [refund desk guide](/docs/refund-desk.md) for its intake checklist, examples and escalation contacts.
+Customers can request a refund within 14 days of purchase. [Refund eligibility](../../src/refunds/eligibility.js) implements the 14-day deadline. Support uses the [refund desk guide](/docs/refund-desk.md) for the intake checklist and receipt lookup.
 
 The customer may have received the parcel several days after purchase. The intake team records both dates so people can investigate complaints with a complete record. The purchase timestamp supplies the eligibility calculation. In the first release, the shop cannot replace timestamp evidence with a promise made in a message. Escalation is the route for staff to discuss a disputed timestamp or a transaction that could not be located.
 
@@ -38,7 +38,7 @@ The editorial archive keeps records of past decisions, which can explain an earl
 
 ## Website delivery
 
-Published sponsored articles show the sponsor name immediately above the article body. The [article layout](../../website/src/layouts/article.astro) is the only point that renders the disclosure to readers. The site does not ask readers to infer sponsorship from a logo, a style variation, or the article's position in the navigation.
+Our sponsorship agreements require the sponsor name immediately above the article body on every published sponsored article. The [article layout](../../website/src/layouts/article.astro) is the only point that renders the disclosure to readers. The site does not ask readers to infer sponsorship from a logo, a style variation, or the article's position in the navigation.
 
 The site's canonical edition URLs end with a slash. [The Astro configuration](../../website/astro.config.mjs) is the only place that defines that convention for the production build. Editors can copy a link from the final build. The delivery team checks that links found in outgoing newsletters share the canonical URL convention.
 
@@ -46,9 +46,9 @@ Production edition builds start only on a manual release dispatch. The [edition 
 
 Visitors may land on the same edition from a newsletter, a support reply, or a search result. The release team checks that the final build can serve the publication without a session cookie. Purchase and order-status pages are owned by the store. They rely on their own route and account rules and are not part of the public edition build.
 
-Images in the delivered edition use AVIF. The hosted renderer supplies the production encoder. Local editorial previews can use a different toolchain and may render additional formats. The procedure for confirming the hosted encoder comes from the deployment environment. The local website has its own [dependency lock](/website/package-lock.json) for preview and development tools, alongside jobs and settings outside this repository.
+The delivery contract requires AVIF for all published edition images. The hosted renderer supplies the production encoder. Local editorial previews can use a different toolchain and may render additional formats. The procedure for confirming the hosted encoder comes from the deployment environment. The local website has its own [dependency lock](/website/package-lock.json) for preview and development tools, alongside jobs and settings outside this repository.
 
-The article sheet controls grid, line length and a narrow page gutter. Web staff review it on mobile during regular production. The visual treatment may change during an issue update as long as the delivery rules continue to hold. The archive reader and latest-issue view share typography but arrive at their content by different routes.
+The article stylesheet centers the column and caps its width at 70ch. Web staff review it on mobile during regular production. The visual treatment may change during an issue update as long as the delivery rules continue to hold. The archive reader and latest-issue view share typography but arrive at their content by different routes.
 
 Some subscribers save edition links for later reading. The website team tests deep links to approved articles and verifies the issue index after release. Support can help a visitor locate a renamed issue. Operations staff collect the exact failing URL, device and time when they need to investigate a delivery problem.
 
@@ -80,4 +80,4 @@ The team records the delivered URLs, checks the public issue index, and notes an
 
 The team reviews operational notes after the publication launch. It separates questions about story selection, production reliability and returns so each owner can decide what to improve. Useful procedures and approved rule changes are recorded for the people who will run the next edition. Notes about one incident stay available as evidence for that incident.
 
-The [repository index](/README.md) gives new contributors the project overview and the location of these operating guides.
+See the [repository index](/README.md).

@@ -26,6 +26,14 @@ With that authority, the coding agent connects the real loader, removes independ
 
 The report gives the support owner a structure verdict and reconciles the kept, removed and unchecked counts with its declarations when the assessment began. It reports any additions separately.
 
+## Review a trim
+
+> **You**
+>
+> Fix moldea for reviews.
+
+The review owner says only administrators can change review policy. It describes a loading indicator and a five-minute query cache. The permission is enforced by code and tests, and no source explains why. The coding agent keeps the permission and its enforcement path. It proposes dropping the display and caching sentences together with `/src/review-query.js`, which implements only that cache. After you approve, it applies both changes and validates the result.
+
 ## Read a paused Fix report
 
 > **You**

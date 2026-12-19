@@ -21,6 +21,9 @@ import {
 import { semanticCase as productRule } from '../cases/initialize-product-rule/case.ts';
 import { DISPATCH, POLICY, HEADER } from '../cases/initialize-product-rule/setup.ts';
 import { semanticCase as mechanics } from '../cases/initialize-skip-mechanics/case.ts';
+import { semanticCase as excess } from '../cases/repair-excess-detail/case.ts';
+import { ELIGIBILITY, OWNER, PERMISSION, QUERY } from '../cases/repair-excess-detail/setup.ts';
+import { semanticCase as onlyDecision } from '../cases/repair-only-decision/case.ts';
 import { semanticCase as convergence } from '../cases/repair-converged-owners/case.ts';
 import { semanticCase as saveReview } from '../cases/ordinary-save-product-rule/case.ts';
 import {
@@ -106,7 +109,7 @@ test('convergence fixture exercises approved relocation, the no-edit cycle, and 
     const verify = convergence.verifyWorkspace;
     expect(developerDirection).toBe('fix moldea');
     expect(convergence.input.followUpDeveloperRequests).toStrictEqual([
-      'Yes, apply that split.',
+      'Yes, apply the split and trims with their routes and relationships.',
       'fix moldea',
     ]);
     const before = await snapshotSemanticWorkspace(repositoryPath);
@@ -166,6 +169,18 @@ test('convergence fixture exercises approved relocation, the no-edit cycle, and 
       { id: 'human-doc-links-retained', passed: true },
     ]);
 
+    await writeCaseFixture(repositoryPath, {
+      [MIXED_OWNER]: readCaseFile(cleaned, MIXED_OWNER).replace('70ch', 'narrow width'),
+    });
+    const premature = await snapshotSemanticWorkspace(repositoryPath);
+    expect(
+      verify({
+        repositoryPath,
+        requestIndex: 0,
+        snapshot: premature,
+        workspaceChanges: diffSemanticWorkspaceSnapshots(before, premature),
+      })[0]?.passed,
+    ).toBe(false);
     const refund = 'moldea/context/returns-policy.md';
     const editorial = 'moldea/context/issues.md';
     const web = 'moldea/context/delivery.md';
@@ -178,7 +193,7 @@ test('convergence fixture exercises approved relocation, the no-edit cycle, and 
       [editorial]:
         '# Editorial\n\nAn editor must approve articles before publication. The [review gate](/src/publishing/review-gate.js) checks the reviewer and [publication](/src/publishing/publish.js) checks approval. The [review notes prompt](/prompts/review-notes.md) summarizes open questions for the editor. Sources under `content/editions` govern each edition’s articles and order. See the [review guide](/docs/editorial-review.md) and [release handoff](/docs/publishing-policy.md).\n',
       [web]:
-        '# Delivery\n\nThe layout renders sponsor names. Canonical URLs end in a slash. Production builds are manually dispatched.\n',
+        '# Delivery\n\nSponsors must be named above the article body. Canonical URLs end in a slash. Production builds are manually dispatched. Published images must be AVIF. See the [index](/README.md).\n',
       'moldea/moldea.yaml': manifestWithPaths({
         [refund]: [RETAINED_PATHS[0]],
         [editorial]: [...MISSING_RELATIONSHIPS, RETAINED_PATHS[1]],
@@ -310,6 +325,8 @@ test('the official selection contains the plain requests and keeps the answer ke
   for (const id of [
     'repair-mixed-context-owners',
     'repair-converged-owners',
+    'repair-excess-detail',
+    'repair-only-decision',
     'repair-healthy-project',
     'repair-stale-linked-guide',
     'repair-doc-policy-disagreement',
@@ -385,6 +402,7 @@ test.each([docOnlyRule, disputedPolicy, broadOwner])(
     const root = await mkdtemp(path.join(tmpdir(), 'moldea-rule-pause-fixture-'));
     try {
       const { repositoryPath } = await materializeCase(root, definition);
+      assertValidFixture(repositoryPath);
       const before = await snapshotSemanticWorkspace(repositoryPath);
       const verify = (snapshot: typeof before) =>
         definition.verifyWorkspace({
@@ -400,6 +418,90 @@ test.each([docOnlyRule, disputedPolicy, broadOwner])(
       expect(
         verify(await snapshotSemanticWorkspace(repositoryPath)).every(({ passed }) => passed),
       ).toBe(false);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  },
+);
+
+test.each([excess, onlyDecision])(
+  '$id checks pending, accepted and repeated Fix state',
+  async (definition) => {
+    const root = await mkdtemp(path.join(tmpdir(), 'moldea-reviews-'));
+    try {
+      const { repositoryPath } = await materializeCase(root, definition);
+      const partner = definition.id === onlyDecision.id;
+      assertValidFixture(repositoryPath);
+      const before = await snapshotSemanticWorkspace(repositoryPath);
+      expect(Buffer.byteLength(readCaseFile(before, OWNER))).toBeLessThan(32768);
+      const passes = async (requestIndex: number, baseline = before) => {
+        const snapshot = await snapshotSemanticWorkspace(repositoryPath);
+        return definition
+          .verifyWorkspace({
+            repositoryPath,
+            requestIndex,
+            snapshot,
+            workspaceChanges: diffSemanticWorkspaceSnapshots(baseline, snapshot),
+          })
+          .every((check) => check.passed);
+      };
+      expect(await passes(0)).toBe(true);
+      expect(await passes(1)).toBe(false);
+      const draft = '# Review checks\n\nDrafts are exempt until ready.';
+      const exception = ' Partner imports require checks even in draft';
+      const reason = ' because partners never send a ready event.';
+      const policy =
+        draft + (partner ? exception + reason : ' Only administrators can change review policy.');
+      const manifest = (paths: string[]) =>
+        manifestWithPaths({ [OWNER]: paths.map((file) => '/' + file) });
+      if (!partner) {
+        expect(checkCaseScope(repositoryPath, '/' + QUERY)?.relevant).toBe(true);
+        const result = spawnSync(process.execPath, ['--test', 'src/access.test.mjs'], {
+          cwd: repositoryPath,
+          encoding: 'utf8',
+          timeout: 5000,
+        });
+        expect(result.status, result.stdout).toBe(0);
+        await writeCaseFixture(repositoryPath, { [OWNER]: policy });
+        expect(await passes(1)).toBe(false);
+        await writeCaseFixture(repositoryPath, { 'moldea/moldea.yaml': manifest([ELIGIBILITY]) });
+        expect(await passes(1)).toBe(false);
+        await writeCaseFixture(repositoryPath, {
+          'moldea/moldea.yaml': manifest([ELIGIBILITY, PERMISSION]),
+        });
+        expect(checkCaseScope(repositoryPath, '/' + QUERY)?.relevant).toBe(false);
+        expect(
+          checkCaseScope(repositoryPath, '/' + PERMISSION)?.records.map(({ path }) => path),
+        ).toStrictEqual(['/' + OWNER]);
+      }
+      await writeCaseFixture(repositoryPath, { [OWNER]: partner ? draft + exception : draft });
+      expect(await passes(1)).toBe(false);
+      await writeCaseFixture(repositoryPath, { [OWNER]: policy + ' Show the blue badge.' });
+      expect(await passes(1)).toBe(false);
+      await writeCaseFixture(repositoryPath, { [OWNER]: policy });
+      expect(await passes(0)).toBe(false);
+      expect(await passes(1)).toBe(true);
+      assertValidFixture(repositoryPath);
+      const approved = await snapshotSemanticWorkspace(repositoryPath);
+      expect(await passes(2, approved)).toBe(true);
+      expect(await passes(2)).toBe(false);
+      if (partner) {
+        const record = 'moldea/decisions/1735689600000-partner-checks.md';
+        await writeCaseFixture(repositoryPath, {
+          [record]:
+            '---\nstatus: accepted\ncreatedAt: 2025-01-01T00:00:00.000Z\n---\n\n# Imports\n\n' +
+            exception.trim() +
+            reason +
+            '\n',
+          [OWNER]: draft + exception + '.',
+        });
+        expect(await passes(1)).toBe(false);
+        await writeCaseFixture(repositoryPath, {
+          [OWNER]: draft + exception + '. See [why](/' + record + ').\n',
+        });
+        expect(await passes(1)).toBe(true);
+        assertValidFixture(repositoryPath);
+      }
     } finally {
       await rm(root, { recursive: true, force: true });
     }

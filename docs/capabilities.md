@@ -28,7 +28,7 @@ Plan the minimum useful architecture with the right division between application
 
 ## Check and fix
 
-[Check](/docs/check-fix-validate/) assesses facts, ownership, routes and relationships without writing. Run Fix routinely and after large changes to correct established drift. Each assessed owner receives a structure verdict and counts that cover its starting declarations. The report describes why paths were kept and names each added, removed or unchecked path with its evidence, reason or gap. Structure changes require approval. A large Fix can pause and carry unchecked owners and paths into the next round.
+[Check](/docs/check-fix-validate/) assesses facts, excess detail, ownership, routes and relationships without writing. Run Fix routinely and after large changes to correct established drift. Each assessed owner receives a structure verdict and counts that cover its starting declarations. The report describes why paths were kept and names each added, removed or unchecked path with its evidence, reason or gap. Trims and splits need approval together with their dependent routes and path changes. Fix protects decisions recorded only in the affected passage. A large Fix can pause and carry unchecked owners and paths into the next round.
 
 ## Validate structure
 

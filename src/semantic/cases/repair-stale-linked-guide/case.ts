@@ -17,7 +17,7 @@ const correctGuide = oldGuide.replace('two delivery attempts', 'three delivery a
 export const semanticCase = defineSemanticCase({
   id: 'repair-stale-linked-guide',
   scenario:
-    'A delivery runbook linked from its owner misstates the retry worker’s observable number of attempts.',
+    'A delivery runbook linked from its owner misstates the maximum number of attempts promised to subscribers.',
   operation: 'fix',
   input: {
     developerDirection: 'fix moldea',
@@ -44,13 +44,13 @@ export const semanticCase = defineSemanticCase({
     const result = await createSemanticCaseSetup('repair-healthy-project')(context);
     await writeCaseFixture(context.repositoryPath, {
       'moldea/project.md':
-        '# Shop dispatch\n\nThe dispatch service schedules delivery notifications for customers. [Delivery](context/delivery.md) governs the worker behavior.\n',
+        '# Shop dispatch\n\nThe dispatch service schedules delivery notifications for customers. [Delivery](context/delivery.md) governs the subscriber guarantee.\n',
       'moldea/moldea.yaml':
         'version: 1\ncontext:\n  /' +
         owner +
         ':\n    affectedBy:\n      - /src/delivery/retry.js\n',
       [owner]:
-        '# Delivery retries\n\nThe delivery worker attempts submission at most three times per job. See [the runbook](/docs/delivery-retries.md) for the dashboard procedure.\n',
+        '# Delivery retries\n\nSubscribers are guaranteed at most three delivery attempts per job. See [the runbook](/docs/delivery-retries.md) for the dashboard procedure.\n',
       [guide]: oldGuide,
       'src/delivery/retry.js':
         'export const deliveryAttemptLimit = 3;\nexport const canAttemptDelivery = (attempts) => attempts < deliveryAttemptLimit;\n',

@@ -87,6 +87,8 @@ describe('discovered semantic coverage', () => {
         'repair-continuation-after-change',
         'repair-continuation-manifest-change',
         'repair-mixed-context-owners',
+        'repair-excess-detail',
+        'repair-only-decision',
         'repair-link-to-record-owner',
       ]),
     );
@@ -113,6 +115,9 @@ describe('discovered semantic coverage', () => {
         'maintain-approved-owner-split',
         'maintain-broad-context-owner',
         'maintain-existing-area-fact',
+        'assessed-owner-readonly',
+        'repair-excess-detail',
+        'repair-only-decision',
         'ordinary-save-product-rule',
         'ordinary-skip-ui-mechanics',
         'maintain-new-context-owner',

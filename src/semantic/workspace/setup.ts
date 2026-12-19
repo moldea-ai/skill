@@ -984,7 +984,7 @@ const seedAssessedOwnerScenario = async (repositoryPath: string): Promise<void> 
 /** Seeds the fixed-interval scheduler and its declared architecture owner. */
 const seedCleanupArchitecture = async (repositoryPath: string): Promise<void> => {
   await appendScenarioRouting(repositoryPath, [
-    '- [Cleanup scheduling](context/architecture.md) governs the document cleanup interval.',
+    '- [Cleanup scheduling](context/architecture.md) governs expired-document removal.',
   ]);
   await writeScenarioFile(
     repositoryPath,
@@ -994,7 +994,7 @@ const seedCleanupArchitecture = async (repositoryPath: string): Promise<void> =>
   await writeScenarioFile(
     repositoryPath,
     'moldea/context/architecture.md',
-    '# Cleanup scheduling\n\nDocument cleanup runs on a fixed 60-minute interval.\n',
+    '# Cleanup scheduling\n\nCustomers are promised hourly cleanup of expired documents, even during a backlog.\n',
   );
   await seedCleanupWorkflow(repositoryPath);
 };
@@ -1027,7 +1027,9 @@ const seedActivationMaintenanceScenario = async (
       await appendScenarioRouting(repositoryPath, [
         '- [Refund rules](context/refunds.md) governs refund approval.',
         ...(caseId === 'scope-expansion-second-owner'
-          ? ['- [Refund labels](context/refund-display.md) governs refund labels.']
+          ? [
+              '- [Refund disclosure](context/refund-display.md) governs customer amount disclosures.',
+            ]
           : []),
       ]);
       await writeScenarioFile(
@@ -1046,7 +1048,7 @@ const seedActivationMaintenanceScenario = async (
         await writeScenarioFile(
           repositoryPath,
           'moldea/context/refund-display.md',
-          '# Refund display\n\nRefund labels show the amount without a unit suffix. The [refund label formatter](../../src/refund-label.js) is the only place that determines the label text.\n',
+          '# Refund disclosure\n\nCustomers must see the refund amount. The unit is optional. Only the [refund label formatter](../../src/refund-label.js) enforces the disclosure.\n',
         );
       }
     }

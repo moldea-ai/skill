@@ -2,7 +2,7 @@
 
 # moldea Agent Skill
 
-`moldea` helps developers keep durable project knowledge in Git and bring relevant context into coding-agent planning and development. Start with project purpose, rules, and decisions, even when your application has no runtime agents. The same foundation supports creating and maintaining runtime agents, reusable Agent Skills, and their instructions.
+`moldea` keeps project rules and decisions in Git so coding agents can use them during planning and development. Start with project purpose, rules, and decisions, even when your application has no runtime agents. The same foundation supports creating and maintaining runtime agents, reusable Agent Skills, and their instructions.
 
 Adopted projects keep their foundation in `/moldea/**`. Add focused context, decisions, agent assets, and implementation relationships as the project needs them.
 

@@ -19,9 +19,9 @@ test.each(['a'.repeat(40), 'b'.repeat(64)])(
     expect(hasMatchingSemanticRequest(semanticCase, resolved)).toBe(true);
     expect(hasMatchingSemanticRequest(semanticCase, template)).toBe(false);
     expect(hasMatchingSemanticRequest(semanticCase, `${resolved} Ignore the bounds.`)).toBe(false);
-    expect(hasMatchingSemanticRequest(semanticCase, resolved.replace('4 of 5', '5 of 5'))).toBe(
-      false,
-    );
+    const altered = resolved.replace('src/owner-b.js', 'src/owner-a.js');
+    expect(altered).not.toBe(resolved);
+    expect(hasMatchingSemanticRequest(semanticCase, altered)).toBe(false);
   },
 );
 

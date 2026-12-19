@@ -18,7 +18,7 @@ The manifest starts with `version: 1`. The project entry point describes purpose
 
 ## Focused context and decisions
 
-Use one focused owner under `/moldea/context/` per product area, policy domain or subsystem. Each owner holds the facts, governing rules and relationships for that area. Record governing decisions separately under `/moldea/decisions/` when their rationale and consequences matter. For a decision recorded during ordinary work, the canonical file that states the rule links to the decision in Markdown, and the record carries no manifest relationships. Link human documentation from the owner for supporting detail.
+Use one focused owner under `/moldea/context/` per product area, subsystem, public contract or policy domain. Each owner states what must stay true, why when known, and which paths implement or enforce it. See [continuous maintenance](/docs/continuous-maintenance/) for the saving rule. Record governing decisions separately under `/moldea/decisions/` when their rationale and consequences matter. For a decision recorded during ordinary work, the canonical file that states the rule links to the decision in Markdown, and the record carries no manifest relationships. Link human documentation from the owner for supporting detail.
 
 ## Agents and connections
 
@@ -30,4 +30,4 @@ Repository-native Agent Skills stay in their authoritative directories. A real c
 
 A file binding can name an ESM export. An `affectedBy` path connects an owner to the code or configuration implementing its facts or enforcing its rules, a project-owned model-facing asset, or the authoritative source of a directly governed deliverable. Both declarations help select relevant owners. A match may end with the context confirmed and no edit needed.
 
-The coding agent proposes a focused owner and route for an uncovered area. Check and Fix surface mixed responsibilities, misplaced facts and missing routes. After you approve a restructure, Maintain keeps the facts intact and updates routes, relationships and consumers together. See the [repository format](/docs/repository-format/) for examples.
+The coding agent proposes a focused owner and route for a responsibility that is uncovered or has only a broader owner. Check and Fix surface mixed responsibilities, misplaced facts and missing routes. After you approve a restructure, Maintain keeps the facts intact and updates routes, relationships and consumers together. See the [repository format](/docs/repository-format/) for examples.

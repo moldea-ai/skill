@@ -105,6 +105,9 @@ describe('discovered semantic coverage', () => {
       expect.arrayContaining([
         'maintain-approved-owner-split',
         'maintain-broad-context-owner',
+        'maintain-existing-area-fact',
+        'ordinary-save-product-rule',
+        'ordinary-skip-ui-mechanics',
         'maintain-new-context-owner',
         'maintain-rule-enforcement-paths',
       ]),

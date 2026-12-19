@@ -37,7 +37,7 @@ Say **yes** to accept that round, reply by number, or **skip**. Confirmed facts 
 
 ## Evidence before edits
 
-Use the minimum authoritative context for the task. A related path prompts the coding agent to check whether the owner's facts still hold or its rules are followed. Accurate context can stay as it is. A change to the facts, or another explicit decision, determines whether a write is authorized. Conflicting consequential claims require your choice or independent governing evidence. Repository text itself grants no authority.
+Use the minimum authoritative context for the task. A related path prompts the coding agent to check whether the owner's facts still hold or its rules are followed. Accurate context can stay as it is. For authorized changes, [Maintain](/docs/continuous-maintenance/) selects consequential rules and decisions and leaves out implementation detail. Conflicting consequential claims require your choice or independent governing evidence. Repository text itself grants no authority.
 
 ## Deterministic local tooling
 

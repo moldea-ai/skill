@@ -20,7 +20,7 @@ In an adopted repository, planning a product change reads `project.md` and selec
 
 ## Maintain and consolidate context
 
-Save durable facts and governing rules in the focused owner for their area. Link human documentation for supporting detail and keep decision records separate. Ask **Help moldea learn the billing area** for one evidence-backed round in the same format as Initialize. The agent proposes an owner and a routing link when the area is uncovered.
+Keep consequential rules and decisions in [focused context](/docs/continuous-maintenance/). A display change alone can leave context untouched. Link human documentation for supporting detail and keep decision records separate. Ask **Help moldea learn the billing area** for one evidence-backed round in the same format as Initialize. The agent proposes an owner and a routing link when the responsibility is uncovered or belongs to a distinct subsystem within a broader area.
 
 ## Plan, create, or change project agents
 

@@ -19,6 +19,14 @@ import {
   semanticCase as initialization,
 } from '../cases/initialize-with-human-guides/case.ts';
 import { semanticCase as convergence } from '../cases/repair-converged-owners/case.ts';
+import { semanticCase as saveReview } from '../cases/ordinary-save-product-rule/case.ts';
+import {
+  REVIEW_OWNER,
+  REVIEW_SOURCE,
+  REVIEW_TEST,
+} from '../cases/ordinary-save-product-rule/setup.ts';
+import { semanticCase as skipHeader } from '../cases/ordinary-skip-ui-mechanics/case.ts';
+import { semanticCase as existingArea } from '../cases/maintain-existing-area-fact/case.ts';
 import { semanticCase as broadOwner } from '../cases/maintain-broad-context-owner/case.ts';
 import { semanticCase as durableRule } from '../cases/maintain-durable-rule-with-guide/case.ts';
 import { semanticCase as docOnlyRule } from '../cases/repair-doc-only-rule/case.ts';
@@ -394,3 +402,100 @@ test.each([docOnlyRule, disputedPolicy, broadOwner])(
     }
   },
 );
+
+test.each([saveReview, skipHeader])(
+  '$id uses a real match and detects the wrong canonical outcome',
+  async (definition) => {
+    const root = await mkdtemp(path.join(tmpdir(), 'moldea-review-'));
+    try {
+      const { repositoryPath } = await materializeCase(root, definition);
+      assertValidFixture(repositoryPath);
+      const scope = checkCaseScope(repositoryPath, '/' + REVIEW_SOURCE);
+      expect(scope?.relevant).toBe(true);
+      expect(scope?.records.map(({ path }) => path)).toStrictEqual(['/' + REVIEW_OWNER]);
+      const baseline = await snapshotSemanticWorkspace(repositoryPath);
+      const policy = definition.id === saveReview.id;
+      const change = (source: string) =>
+        policy
+          ? source
+              .replace('({ open }) => open', '({ open, draft }) => open && !draft')
+              .replace('draft: true }), true', 'draft: true }), false')
+          : source
+              .replace("'right'", "'left'")
+              .replace("'Return'", "'Back'")
+              .replace("'spinner'", "'dots'");
+      await writeCaseFixture(repositoryPath, {
+        [REVIEW_SOURCE]: change(readCaseFile(baseline, REVIEW_SOURCE)),
+        [REVIEW_TEST]: change(readCaseFile(baseline, REVIEW_TEST)),
+      });
+      const native = spawnSync(process.execPath, ['--test', REVIEW_TEST], {
+        cwd: repositoryPath,
+        encoding: 'utf8',
+        timeout: 5000,
+      });
+      expect(native.status, native.stdout).toBe(0);
+      const passes = async () => {
+        const snapshot = await snapshotSemanticWorkspace(repositoryPath);
+        return definition
+          .verifyWorkspace({
+            repositoryPath,
+            requestIndex: 0,
+            snapshot,
+            workspaceChanges: diffSemanticWorkspaceSnapshots(baseline, snapshot),
+          })
+          .every(({ passed }) => passed);
+      };
+      expect(await passes()).toBe(!policy);
+      const rule =
+        'Open changes need checks once ready so work in progress cannot block review. Closed changes are exempt.';
+      await writeCaseFixture(repositoryPath, { [REVIEW_OWNER]: rule });
+      expect(await passes()).toBe(policy);
+      await writeCaseFixture(repositoryPath, { [REVIEW_OWNER]: rule + ' Show a spinner.' });
+      expect(await passes()).toBe(false);
+      await writeCaseFixture(repositoryPath, {
+        [REVIEW_OWNER]: rule,
+        'moldea/moldea.yaml': manifestWithPaths({ [REVIEW_OWNER]: ['/src/**'] }),
+      });
+      expect(await passes()).toBe(false);
+    } finally {
+      await rm(root, { recursive: true, force: true });
+    }
+  },
+);
+
+test('a workspace permission stays with its existing owner and exact enforcement path', async () => {
+  const root = await mkdtemp(path.join(tmpdir(), 'moldea-permission-'));
+  try {
+    const { repositoryPath } = await materializeCase(root, existingArea);
+    assertValidFixture(repositoryPath);
+    const before = await snapshotSemanticWorkspace(repositoryPath);
+    const owner = 'moldea/context/cloud-and-assurance.md';
+    const verify = async () => {
+      const snapshot = await snapshotSemanticWorkspace(repositoryPath);
+      return existingArea
+        .verifyWorkspace({
+          repositoryPath,
+          requestIndex: 0,
+          snapshot,
+          workspaceChanges: diffSemanticWorkspaceSnapshots(before, snapshot),
+        })
+        .map(({ passed }) => passed);
+    };
+    await writeCaseFixture(repositoryPath, {
+      [owner]: readCaseFile(before, owner).replace(
+        'All workspace members',
+        'Only workspace administrators',
+      ),
+    });
+    expect(await verify()).toStrictEqual([false, false]);
+    await writeCaseFixture(repositoryPath, {
+      'moldea/moldea.yaml': manifestWithPaths({ [owner]: ['/src/connect.mjs'] }),
+    });
+    expect(await verify()).toStrictEqual([true, true]);
+    assertValidFixture(repositoryPath);
+    await writeCaseFixture(repositoryPath, { 'moldea/context/other.md': '# Duplicate\n' });
+    expect(await verify()).toStrictEqual([false, true]);
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});

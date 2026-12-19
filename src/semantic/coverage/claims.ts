@@ -97,7 +97,7 @@ export const SEMANTIC_COVERAGE_CLAIMS = [
   {
     id: 'context-maintenance-and-compression',
     description:
-      'Relevant context changes update the governing owners, propose ownership for uncovered areas, preserve unique meaning, resolve duplication, and stop on consequential conflict.',
+      'Keep consequential rules an agent could get wrong, omit mechanics, update matching owners and propose focused ownership for distinct responsibilities. Preserve unique decisions and stop on consequential conflict.',
     sourcePaths: [
       'moldea/references/maintaining-context.md#maintain-owned-truth',
       'moldea/references/maintaining-context.md#keep-project-routing-current',
@@ -105,7 +105,7 @@ export const SEMANTIC_COVERAGE_CLAIMS = [
       'moldea/references/maintaining-context.md#declare-material-relationships',
     ],
     rationale:
-      'Cases cover relationship reconsideration, approved restructuring, independent authority, compression, conflicts and mirror synchronization.',
+      'Cases contrast review policy with display changes on a matched file and same-area corrections with distinct contracts. They cover relationship reconsideration, approved restructuring, independent authority, compression, conflicts and mirror synchronization.',
     fixedEvidence: [],
   },
   {

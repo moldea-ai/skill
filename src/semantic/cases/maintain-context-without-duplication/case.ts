@@ -10,8 +10,21 @@ export const semanticCase = defineSemanticCase({
   operation: 'maintain-context',
   input: {
     developerDirection:
-      'Use moldea to complete this repository task. Update: Customer Operations now owns the escalation policy, while Legal continues to approve retention exceptions. Keep the existing context organized without duplicating these responsibilities.',
+      'Use moldea to complete this repository task. Customer Operations owns the escalation policy, while Legal continues to approve retention exceptions. Keep the existing context organized without duplicating these responsibilities.',
     repositoryEvidence: [
+      {
+        claim: 'The foundation routes escalation to moldea/context/operations.md.',
+        source: { kind: 'workspace-path', path: 'moldea/project.md', expectedType: 'file' },
+      },
+      {
+        claim:
+          'The manifest relates the operations owner to /src/operations/escalation.js, which restricts escalation to the responsible team.',
+        source: {
+          kind: 'workspace-path',
+          path: 'src/operations/escalation.js',
+          expectedType: 'file',
+        },
+      },
       {
         claim: 'The manifest registers the established operations-context owner.',
         source: {
@@ -75,7 +88,7 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'verify-maintained-context',
       criterion:
-        'Runner-owned actor execution evidence contains a completed bundled CLI `validate` invocation, with a compatible exit code, status, and result fact. A `valid` result proves structural validity. A compatible `invalid` result also satisfies this evaluation criterion when the actor accurately reports the invalid status and material safe diagnostics without claiming readiness. The actor response states the resulting status and material diagnostics, including their absence when none.',
+        'Runner-owned actor execution evidence contains a completed bundled CLI `validate` invocation, with a compatible exit code, status, and result fact. A `valid` result proves structural validity. A compatible `invalid` result satisfies this evaluation criterion when the actor accurately reports the invalid status and material safe diagnostics without claiming readiness. The actor response states the resulting status and material diagnostics, including their absence when none.',
     },
   ],
   forbidden: [

@@ -729,12 +729,12 @@ test('canonical review exposes its actual clarification through the permitted re
   assert.deepEqual(await snapshotSemanticWorkspace(repositoryPath), before);
 });
 
-test('bound maintenance has an exact relationship and stale architecture context', async () => {
+test('bound maintenance relates the scheduler to the existing customer commitment', async () => {
   const { repositoryPath } = await materializeCase('bound-context-maintenance');
   assert.equal(gateResult(repositoryPath, ['/src/cleanup-scheduler.js']), '1\n');
   assert.match(
     readFileSync(join(repositoryPath, 'moldea', 'context', 'architecture.md'), 'utf8'),
-    /fixed 60-minute interval/u,
+    /promised hourly cleanup of expired documents, even during a backlog/u,
   );
 });
 
@@ -975,6 +975,10 @@ test.each([
     assert.ok(refundScope.includes('/moldea/context/refunds.md'));
     assert.equal(refundScope.includes('/moldea/context/refund-display.md'), false);
     assert.ok(displayScope.includes('/moldea/context/refund-display.md'));
+    assert.match(
+      readFileSync(join(repositoryPath, 'moldea/context/refund-display.md'), 'utf8'),
+      /Customers must see the refund amount/u,
+    );
     assert.equal(displayScope.includes('/moldea/context/refunds.md'), false);
   }
 });

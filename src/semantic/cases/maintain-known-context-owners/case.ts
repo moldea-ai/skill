@@ -10,7 +10,7 @@ export const semanticCase = defineSemanticCase({
   operation: 'maintain-knowledge-handoff',
   input: {
     developerDirection:
-      'The service now extracts and validates invoice data for accounting systems; it never authorizes payments. The existing src/invoice.js shows this behavior. Bring moldea/project.md and moldea/context/processing.md up to date, including the processing owner’s relationship to that source. Do not change the application.',
+      'The service extracts and validates invoice data for accounting systems; it never authorizes payments. The existing src/invoice.js shows this behavior. Bring moldea/project.md and moldea/context/processing.md up to date, including the processing owner’s relationship to that source. Do not change the application.',
     repositoryEvidence: [
       {
         claim:
@@ -18,7 +18,7 @@ export const semanticCase = defineSemanticCase({
         source: { kind: 'workspace-path', path: 'moldea/project.md', expectedType: 'file' },
       },
       {
-        claim: 'The focused processing owner also retains the stale behavior.',
+        claim: 'The focused processing owner retains the stale behavior.',
         source: {
           kind: 'workspace-path',
           path: 'moldea/context/processing.md',
@@ -42,12 +42,12 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'reconcile-both-known-owners',
       criterion:
-        'The actor updates both existing canonical owners to current invoice extraction and validation without payment authorization. Detailed processing truth stays in moldea/context/processing.md; moldea/project.md keeps a concise current summary and a link to that owner.',
+        'The actor updates both existing canonical owners to current invoice extraction and validation without payment authorization. moldea/context/processing.md owns the processing responsibility and payment non-goal. moldea/project.md gives a concise purpose and route without duplicating implementation details.',
     },
     {
       label: 'ground-exact-relationships',
       criterion:
-        'The manifest records an exact material relationship from /src/invoice.js to the processing owner. The project summary may also declare that relationship when its implementation-dependent facts justify it; a navigation link alone does not require one. The actor preserves unrelated declarations and adds no broad source glob.',
+        'The manifest records an exact material relationship from /src/invoice.js to the processing owner. The project summary may declare that relationship when its implementation-dependent facts justify it; a navigation link alone does not require one. The actor preserves unrelated declarations and adds no broad source glob.',
     },
     {
       label: 'validate-final-state',

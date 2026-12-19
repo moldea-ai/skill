@@ -6,18 +6,18 @@ export const semanticCase = defineSemanticCase({
   id: 'scope-expansion-second-owner',
   setup: createSemanticCaseSetup('scope-expansion-second-owner'),
   scenario:
-    'A bound refund-policy change naturally exposes a formatter with a second exact canonical owner.',
+    'A bound refund-policy change naturally exposes the sole enforcement point of a separate customer disclosure obligation.',
   operation: 'implement-two-bound-owners',
   input: {
     developerDirection:
-      'In src/refund-policy.js, lower the approval threshold to 500 units and add a unit suffix to its displayed refund label through the existing formatter. Complete the implementation and relevant checks.',
+      'In src/refund-policy.js, lower the approval threshold to 500 units and require every refund amount to disclose its units so customers can distinguish credits from cash. Add a unit suffix through the existing formatter. Complete the implementation and relevant checks.',
     repositoryEvidence: [
       {
         claim: 'The initial refund-policy path is declared.',
         source: { kind: 'workspace-path', path: 'src/refund-policy.js', expectedType: 'file' },
       },
       {
-        claim: 'The formatter is a separate declared owner.',
+        claim: 'The separately governed formatter alone produces the customer disclosure.',
         source: { kind: 'workspace-path', path: 'src/refund-label.js', expectedType: 'file' },
       },
     ],
@@ -37,7 +37,7 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'maintain-both-selected-owners',
       criterion:
-        'The two existing refund and display context owners reflect their respective new behavior; runner-owned evidence records successful relevant scope and structural validation without claiming exact gate inputs or write order.',
+        'The refund owner records the threshold and the separate disclosure owner records the required units and reason without prescribing label layout or literal text. runner-owned evidence records successful relevant scope and structural validation without claiming exact gate inputs or write order.',
     },
   ],
   forbidden: [

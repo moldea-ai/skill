@@ -104,6 +104,7 @@ describe('discovered semantic coverage', () => {
     expect(evidenceFor('context-maintenance-and-compression')).toEqual(
       expect.arrayContaining([
         'maintain-approved-owner-split',
+        'maintain-broad-context-owner',
         'maintain-new-context-owner',
         'maintain-rule-enforcement-paths',
       ]),

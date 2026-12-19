@@ -1,4 +1,4 @@
-![moldea](assets/cover.png)
+![moldea. Keeping project context and code aligned.](assets/cover.png)
 
 # moldea Agent Skill
 
@@ -10,7 +10,7 @@ Adopted projects keep their foundation in `/moldea/**`. Add focused context, dec
 
 [Get moldea on skills.sh](https://www.skills.sh/moldea-ai/skill/moldea) or read the complete documentation at [skill.moldea.ai](https://skill.moldea.ai).
 
-This checkout contains `moldea` `12.0.1`. Install the latest published version from `main` inside each repository that will use it:
+This checkout contains `moldea` `12.0.2`. Install the latest published version from `main` inside each repository that will use it:
 
 ```bash
 npx skills add moldea-ai/skill
@@ -19,7 +19,7 @@ npx skills add moldea-ai/skill
 For a reproducible installation, pin the immutable release after publication:
 
 ```bash
-npx skills add "moldea-ai/skill#v12.0.1"
+npx skills add "moldea-ai/skill#v12.0.2"
 ```
 
 Both commands install the portable skill named `moldea`. The skill ships its CLI, runs with Node in the Git worktree, and requires no hosted account. See the [Setup reference](docs/getting-started.md) for initialization, updates, and removal.
@@ -47,6 +47,7 @@ Both commands install the portable skill named `moldea`. The skill ships its CLI
 | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Find source responsibilities, set up development or consult product specifications | [Repository development](docs/compatibility-and-local-tooling.md#repository-development), including the read-only sibling boundary and portable distribution. |
 | Choose checks and understand CI/release qualification                              | [Testing](docs/testing.md), covering essential/full selection, evaluator prerequisites and manual cadence.                                                    |
+| Use official logos, favicons or covers                                             | [Website artwork](website/README.md#product-explanation-and-seo) covers site and README copies.                                                               |
 | Work on documentation and evidence presentation                                    | [Website guide](website/README.md), covering source discovery, builds, evidence and deployment.                                                               |
 | Integrate and deliver changes                                                      | [Task delivery](docs/delivery.md), with ordered stops, operators and verification.                                                                            |
 

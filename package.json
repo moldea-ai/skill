@@ -25,7 +25,7 @@
     "yaml": "2.9.0",
     "zod": "4.3.6"
   },
-  "version": "12.0.1",
+  "version": "12.0.2",
   "name": "@moldea.ai/skill-conformance",
   "private": true,
   "description": "Development-only conformance checks for the moldea Agent Skill.",
@@ -38,6 +38,7 @@
     "npm": ">=10.9.0"
   },
   "scripts": {
+    "brand:check": "npm run test:integration -- src/brand/brand.test-integration.ts",
     "docs:check": "npm --workspace website run docs:check",
     "docs:generate": "npm --workspace website run docs:generate",
     "evidence:pack": "node src/command-line/evidence.ts pack",

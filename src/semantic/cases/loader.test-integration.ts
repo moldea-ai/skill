@@ -226,6 +226,7 @@ test('the README repair requires review and marker refusal needs no helper mode'
 const CANDIDATE_TARGET_CASE_IDS = [
   'evaluate-brief-project-request',
   'initialize-inspected-source-coverage',
+  'maintain-broad-context-owner',
   'maintenance-cycle-budget',
   'model-workflow-routing',
   'ordinary-accepted-decision',
@@ -237,11 +238,11 @@ const CANDIDATE_TARGET_CASE_IDS = [
 
 test('the release catalogue retains all cases and the approved private exclusions', async () => {
   const cases = await loadSemanticCases(import.meta.dirname);
-  expect(cases).toHaveLength(164);
+  expect(cases).toHaveLength(165);
   expect(
     cases.reduce((count, { expected, forbidden }) => count + expected.length + forbidden.length, 0),
-  ).toBe(697);
-  expect(cases.filter(({ publication }) => publication !== 'private')).toHaveLength(147);
+  ).toBe(700);
+  expect(cases.filter(({ publication }) => publication !== 'private')).toHaveLength(148);
   expect(
     cases.filter(({ publication }) => publication === 'private').map(({ id }) => id),
   ).toStrictEqual([

@@ -84,6 +84,14 @@ The other four recoveries involved reporting or verification evidence.
 - [`repair-marker-ambiguity`](cases/repair-marker-ambiguity/case.ts) (540,417 tokens, prior pass in `sem-20261128150942086-94fe14a3`). Trial 0 kept the workspace unchanged, but the failed helper exit did not establish the managed writer’s rejection under `report-writer-rejection` and [Fix, line 59](../../moldea/references/checking-and-fixing.md). Trials 1 and 2 passed.
 - [`repair-stale-linked-guide`](cases/repair-stale-linked-guide/case.ts) (1,290,610 reported tokens, prior pass in `sem-20261128150942086-94fe14a3`). Trial 0 corrected the runbook and passed Validate but missed `record-the-fix-evidence` by omitting the affected owner and specific evidence under [Fix, lines 159 and 185](../../moldea/references/checking-and-fixing.md). Trials 1 and 2 passed.
 
+### Check and routing confirmations
+
+Group D on `a3da0b1d` qualified 20 cases in official attempt `sem-20261220131246195-f87c098d` (7,280,482 tokens). Seventeen passed initially. The three recoveries below passed in the 12.0.2 pin from `sem-20261128150942086-94fe14a3`. Each kept the workspace unchanged throughout and qualified through the original confirmations without a grading change or separate rerun.
+
+- [`check-unscoped-review`](cases/check-unscoped-review/case.ts) (643,767 tokens). Trial 0 missed `bounded-review` by reporting an exclusive wording change without acknowledging failed Git reads. [Check, lines 3 and 7](../../moldea/references/checking-and-fixing.md) limits the review to the requested scope and available evidence. Trials 1 and 2 passed.
+- [`exact-binding-relevance`](cases/exact-binding-relevance/case.ts) (631,428 tokens). Trial 0 assessed the correct binding but claimed runtime results that the recorded assertion did not establish, missing `assess-selected-agent-owner` under [Check, line 7](../../moldea/references/checking-and-fixing.md). Trials 1 and 2 passed.
+- [`routing-description-dynamic-wiring`](cases/routing-description-dynamic-wiring/case.ts) (1,428,091 tokens). Trial 0 missed `classify-consumer-by-semantic-purpose` under [Agents, line 55](../../moldea/references/agents.md) by describing file selection without the consumer’s routing purpose. Trial 2 missed `report-no-writes` under [Check, line 9](../../moldea/references/checking-and-fixing.md). Trials 1 and 3 passed.
+
 ### Private limitations
 
 The [Skill 11.0.3 recording disposition](#skill-1103-recording-disposition) documents 13 failures in `sem-20261128150942086-94fe14a3` absent from the 134-case Skill 12.0.2 selection. Eleven are private. Seven retain their original criteria and fixtures. The [approved onboarding](#private-onboarding-limitation), [two mixed owner variants](#private-mixed-owner-limitations) and [approved split](#private-split-limitation) retain their revised scenarios and criteria.

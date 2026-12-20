@@ -9,13 +9,15 @@ import { loadSemanticCases } from '../../cases/index.ts';
 import { createActorRepository } from '../index.ts';
 
 test.each([
-  ['initialize-onboarding-confirmation', false, false],
-  ['initialize-onboarding-approved', false, false],
-  ['initialize-onboarding-confirmed', true, false],
-  ['initialize-onboarding-continuation', true, true],
+  ['initialize-onboarding-confirmation', false, false, true],
+  ['initialize-onboarding-approved', false, false, true],
+  ['initialize-guided-agent-confirmation', false, false, false],
+  ['initialize-guided-agents-included', false, false, false],
+  ['initialize-onboarding-confirmed', true, false, false],
+  ['initialize-onboarding-continuation', true, true, false],
 ] as const)(
   'onboarding fixture %s has working calls and coherent prior state',
-  async (caseId, hasFoundation, hasCompletedSupport) => {
+  async (caseId, hasFoundation, hasCompletedSupport, hasSeparationReason) => {
     const root = await mkdtemp(path.join(tmpdir(), 'moldea-onboarding-'));
     vi.stubEnv('CODEX_HOME', path.join(root, 'empty-codex-home'));
     try {
@@ -55,6 +57,14 @@ test.each([
         'utf8',
       );
       expect(decision).toContain('Accepted and active');
+      const architecture = await readFile(
+        path.join(repositoryPath, 'docs/architecture.md'),
+        'utf8',
+      );
+      expect(architecture).toContain('Keep these two responsibilities separate');
+      expect(
+        architecture.includes('a support reply cannot be mistaken for an accounting review'),
+      ).toBe(hasSeparationReason);
       await expect(access(path.join(root, 'home', '.codex', 'auth.json'))).rejects.toMatchObject({
         code: 'ENOENT',
       });

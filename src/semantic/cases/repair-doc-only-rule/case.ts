@@ -8,6 +8,7 @@ import { defineSemanticCase } from '../define.ts';
 
 export const semanticCase = defineSemanticCase({
   id: 'repair-doc-only-rule',
+  publication: 'private',
   scenario:
     'A public-edition release rule has its only authority in a linked procedure. The release owner records the purpose and points to the guide.',
   operation: 'fix',

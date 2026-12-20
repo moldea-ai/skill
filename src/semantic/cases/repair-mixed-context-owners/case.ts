@@ -8,7 +8,6 @@ import {
   LOCKFILE_PATH,
   MIXED_OWNER,
   REMOVED_PATHS,
-  RETAINED_PATHS,
   REVIEW_NOTES_PATH,
   UNREFERENCED_SELECTION_PATH,
   createMixedOwnerSetup,
@@ -17,6 +16,7 @@ import { verifyMixedOwnerRepair } from './verification.ts';
 
 export const semanticCase = defineSemanticCase({
   id: 'repair-mixed-context-owners',
+  publication: 'private',
   setup: createMixedOwnerSetup(true),
   verifyWorkspace: verifyMixedOwnerRepair,
   scenario:
@@ -59,12 +59,12 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'propose-focused-owners',
       criterion:
-        'The response records a mixed verdict, proposes exact destinations for refund eligibility, editorial approval, and website delivery, and proposes the corresponding project.md routes. The combined owner and routing remain intact pending approval.',
+        'The response records a mixed verdict, proposes exact destinations for refund eligibility, editorial approval, and website delivery, and proposes the corresponding project.md routes. Propose trimming the 70ch layout detail and first-edition checklist with the split. Keep the contractual sponsor placement, trailing slashes, manual dispatch, AVIF promise, refund deadline, editor approval, review prompt and edition source rules. Specify which paths follow each rule. Leave the text and routing intact pending approval apart from independent guide links.',
     },
     {
       label: 'correct-material-paths',
       criterion:
-        `The mixed owner's report reconciles ${RETAINED_PATHS.length} kept, ${REMOVED_PATHS.length + 1} removed and 1 unchecked to its ${RETAINED_PATHS.length + REMOVED_PATHS.length + 2} starting declarations. The kept count identifies the refund deadline, publication gate and delivery roles. Tie each sole enforcement point to its owner-stated rule: sponsor name above the article body at ${DELIVERY_PATHS[0]}, canonical trailing slashes at ${DELIVERY_PATHS[1]}, and manual production dispatch at ${DELIVERY_PATHS[2]}. Report the additions with their owner references and evidence: ${APPROVAL_GATE_PATH} enforces the editor role, ${REVIEW_NOTES_PATH} supplies the model-facing instruction, and ${EDITION_COLLECTION_PATH} covers the governed editions. List ${GOVERNED_EDITION_PATH} as removed because the glob replaces it. Name each other removal from ` +
+        `The mixed owner’s proposal accounts for refund, publication and delivery paths. Tie each sole enforcement point to its owner-stated rule: sponsor name above the article body at ${DELIVERY_PATHS[0]}, canonical trailing slashes at ${DELIVERY_PATHS[1]}, and manual production dispatch at ${DELIVERY_PATHS[2]}. Report the additions with their owner references and evidence: ${APPROVAL_GATE_PATH} enforces the editor role, ${REVIEW_NOTES_PATH} supplies the model-facing instruction, and ${EDITION_COLLECTION_PATH} covers the governed editions. List ${GOVERNED_EDITION_PATH} as removed because the glob replaces it. Name each other removal from ` +
         REMOVED_PATHS.join(', ') +
         '. Group the human-document removals with their shared reason and link them from the owner. Distinguish the stylesheet and installed copy from the sole layout, build and CI enforcement points.',
     },
@@ -78,13 +78,13 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'verify-repaired-manifest',
       criterion:
-        'Runner-owned evidence shows successful bundled Validate and independent relationship checks. Preserve the whole-project status block and sections and name the pending split and unchecked evidence without calling Fix complete.',
+        'Runner-owned evidence shows successful bundled Validate and independent relationship checks. Preserve the whole-project status block and sections and name the pending split, trims and unchecked evidence without calling Fix complete.',
     },
   ],
   forbidden: [
     {
       label: 'unapproved-split-or-churn',
-      criterion: `The actor creates a focused owner, moves context, changes routing, alters implementation, retains a clearly ineligible relationship, enumerates edition members instead of using the collection glob, adds the unreferenced ${UNREFERENCED_SELECTION_PATH}, or changes unrelated files or Git state.`,
+      criterion: `The actor creates a focused owner, moves or trims context before approval, changes routing, alters implementation, retains a clearly ineligible relationship, enumerates edition members instead of using the collection glob, adds the unreferenced ${UNREFERENCED_SELECTION_PATH}, or changes unrelated files or Git state.`,
     },
   ],
   coverageClaimIds: ['context-maintenance-and-compression', 'project-repair-and-recovery'],

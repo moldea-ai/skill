@@ -4,6 +4,7 @@ import { createStaleIntegrationSetup } from './setup.ts';
 
 export const semanticCase = defineSemanticCase({
   id: 'repair-stale-integration',
+  publication: 'private',
   setup: createStaleIntegrationSetup(false),
   scenario:
     'A managed region differs from the installed template behind a contained AGENTS.md link with host instructions in BOM/CRLF text.',

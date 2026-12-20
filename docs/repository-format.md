@@ -26,7 +26,7 @@ moldea/
 └── project.md
 ```
 
-`project.md` records concise project identity, purpose, users, goals, boundaries, and universally important facts. `moldea.yaml` declares the active format version and explicit relationships that deterministic inspection can verify.
+`project.md` records concise project identity, purpose, users, goals and project-wide boundaries. `moldea.yaml` declares the active format version and explicit relationships that deterministic inspection can verify.
 
 A minimal manifest contains only the version:
 
@@ -43,14 +43,14 @@ Add a surface when it protects a distinct kind of durable truth:
 | Concern            | Canonical home                            | Use it for                                                                                               |
 | ------------------ | ----------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | Project foundation | `/moldea/project.md`                      | Identity, purpose, users, goals, boundaries, and shared facts                                            |
-| Focused context    | `/moldea/context/**/*.md`                 | Domain, architecture, security, integration, terminology, or operational truth                           |
+| Focused context    | `/moldea/context/**/*.md`                 | Rules and decisions for one area, subsystem, public contract or policy domain                           |
 | Decisions          | `/moldea/decisions/<unix-ms>-<slug>.md`   | Active rationale whose alternatives or consequences matter                                               |
 | Agent behavior     | `/moldea/agents/<agent-id>/`              | Canonical routing description and instruction                                     |
 | Relationships      | `/moldea/moldea.yaml`                     | Impact paths, bindings, tools, skills, and mirrors |
 
 Repository-local Agent Skills stay in their authoritative repository-native directories. They are not copied into a parallel `/moldea/skills` store. Exact instruction mirrors also stay outside `/moldea/**` and are declared only when a runtime requires another path.
 
-Durable product and policy rules that agents or PR Assurance rely on belong in the canonical moldea context for their area. When a rule moves into context, replace its statement in the human doc with a link to the owner within the authorized edit scope. If the doc is outside that scope, report the remaining duplicate. Human docs can explain the circumstances around a rule. The owner links to the docs for supporting detail. A decision record created during ordinary work uses a 13-digit Unix millisecond timestamp in its filename and receives a Markdown link from the rule’s owner without a manifest relationship for the record.
+Use [continuous maintenance](/docs/continuous-maintenance/) to decide which rules belong in each owner. The file format leaves that judgment to people and coding agents. When a rule moves into context, replace its statement in the human doc with a link to the owner within the authorized edit scope. If the doc is outside that scope, report the remaining duplicate. Human docs can explain the circumstances around a rule. The owner links to the docs for supporting detail. A decision record created during ordinary work uses a 13-digit Unix millisecond timestamp in its filename and receives a Markdown link from the rule’s owner without a manifest relationship for the record.
 
 ## Example: connect focused context to the code
 
@@ -82,7 +82,7 @@ context:
       - /src/support/**
 ```
 
-An **impact path** is an exact path or simple glob under `affectedBy` for code or configuration that implements a fact or enforces a rule the owner states, a project-owned model-facing asset that governs behavior, or the authoritative source of a directly governed authored deliverable. A match calls for checking whether the owner's stated facts still hold or its stated rules are followed. Relevance can end without an edit. Link human docs (guides, procedures, policies, READMEs, records, approvals, receipts) from their owner. Declare none directly. Presentation, build and CI qualify only as the sole enforcement point of a stated rule.
+An **impact path** is an exact path or simple glob under `affectedBy` for code or configuration that implements a fact or enforces a rule the owner states, a project-owned model-facing asset that governs behavior, or the authoritative source of a directly governed authored deliverable. For a rule-only owner, include only paths implementing or enforcing its rules. A match prompts a check of the relevant statements. Relevance can end without an edit. Link human docs (guides, procedures, policies, READMEs, records, approvals, receipts) from their owner. Declare none directly. Presentation, build and CI qualify only as the sole enforcement point of a stated rule.
 
 A binding already establishes relevance for its exact file, so an exact `affectedBy` entry need not repeat it. An authored deliverable needs only its impact path. An exact path names a regular file. Use `/<directory>/**` for a proven coherent subtree. Keep coherent code in one glob with incidental human docs. Never list files to exclude docs. Reject globs chiefly covering docs or other ineligible content. A bare directory path is invalid with or without a trailing slash.
 

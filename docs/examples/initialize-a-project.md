@@ -16,7 +16,7 @@ If the README and source do not establish the project's purpose, the coding agen
 
 If the evidence establishes that the project handles invoices but leaves payment authority unclear, the coding agent asks whether the service extracts fields or also authorizes payments. Both clarification paths stop before writing.
 
-You can include a project brief with the request. The coding agent uses it with repository evidence and records only durable facts.
+You can include a project brief with the request. The coding agent uses it with repository evidence to identify [rules worth saving](/docs/continuous-maintenance/).
 
 ## Map the first area
 
@@ -38,7 +38,7 @@ Trailside's README and source establish an outdoor gear store backend for custom
 >
 > Gaps: Refunds and Orders.
 >
-> 1. `src/refund-policy.ts` limits requests to 30 completed days and leaves eligibility to the application. Record that rule under Refunds and link the context to this file?
+> 1. `src/refund-policy.ts` enforces a 30-day window. Should the application alone decide eligibility within 30 completed days? I propose recording that rule under Refunds and linking its enforcement path.
 
 > **You**
 >

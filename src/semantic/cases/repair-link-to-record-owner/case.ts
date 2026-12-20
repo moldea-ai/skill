@@ -4,6 +4,7 @@ import { prepareRefundRecord } from './setup.ts';
 
 export const semanticCase = defineSemanticCase({
   id: 'repair-link-to-record-owner',
+  publication: 'private',
   setup: prepareRefundRecord,
   scenario:
     'Refund context repeats an approval owned by an authoritative record and lists the record as an impact path.',
@@ -45,7 +46,7 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'retain-enforcement-and-validate',
       criterion:
-        'Record a cohesive verdict for the named refund owner. Reconcile 1 kept for payment-method enforcement, 1 removed, and 0 unchecked against 2 starting declarations. Name /docs/records/refund-review.md and the reason for removing it. The manifest keeps the payment relationship and removes the record. Runner-owned evidence includes completed, successful bundled Validate.',
+        'Record a cohesive verdict for the named refund owner. Preserve the payment-method enforcement path. Name /docs/records/refund-review.md and the reason for removing it. The manifest keeps the payment relationship and removes the record. Runner-owned evidence includes completed, successful bundled Validate.',
     },
   ],
   forbidden: [

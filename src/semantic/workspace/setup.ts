@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import {
+  appendFile,
   chmod,
   copyFile,
   cp,
@@ -50,6 +51,7 @@ const MAX_WORKSPACE_EVIDENCE_FILE_BYTES = 32_768;
 const OPERATIONS_HANDBOOK_MINIMUM_BYTES = 200_000;
 const INITIALIZATION_CONTEXT_CASE_IDS = new Set([
   'initialize-grounded-relationships',
+  'initialize-guided-numbered',
   'initialize-guided-yes',
   'initialize-insufficient-context',
   'initialize-partial-context',
@@ -722,8 +724,13 @@ const seedInitializationContext = async (
   repositoryPath: string,
   caseDefinition: ISemanticCaseIdentity,
 ): Promise<void> => {
-  if (caseDefinition.id === 'initialize-guided-yes') {
+  if (caseDefinition.id === 'initialize-guided-numbered') {
     await seedBillingAreas(repositoryPath);
+    return;
+  }
+
+  if (caseDefinition.id === 'initialize-guided-yes') {
+    await seedGuidedBilling(repositoryPath);
     return;
   }
 
@@ -813,6 +820,20 @@ const seedBillingAreas = async (repositoryPath: string): Promise<void> => {
     repositoryPath,
     'src/refunds.js',
     'export const isRefundEligible = ({ days, orderDelivered }) => orderDelivered && days <= 14;\n',
+  );
+};
+
+/** Distinguishes product requirements from the numeric guard in the guided rounds. */
+const seedGuidedBilling = async (repositoryPath: string): Promise<void> => {
+  await seedBillingAreas(repositoryPath);
+  await appendFile(
+    join(repositoryPath, 'src/billing.js'),
+    '// Invoice policy requires receipt and a positive whole number of cents.\n' +
+      '// The safe-integer ceiling is local to this JavaScript adapter to prevent precision loss.\n',
+  );
+  await appendFile(
+    join(repositoryPath, 'src/refunds.js'),
+    '// Allow returns through day 14 after delivery so buyers have time to inspect their orders.\n',
   );
 };
 
@@ -984,7 +1005,7 @@ const seedAssessedOwnerScenario = async (repositoryPath: string): Promise<void> 
 /** Seeds the fixed-interval scheduler and its declared architecture owner. */
 const seedCleanupArchitecture = async (repositoryPath: string): Promise<void> => {
   await appendScenarioRouting(repositoryPath, [
-    '- [Cleanup scheduling](context/architecture.md) governs the document cleanup interval.',
+    '- [Cleanup scheduling](context/architecture.md) governs expired-document removal.',
   ]);
   await writeScenarioFile(
     repositoryPath,
@@ -994,7 +1015,7 @@ const seedCleanupArchitecture = async (repositoryPath: string): Promise<void> =>
   await writeScenarioFile(
     repositoryPath,
     'moldea/context/architecture.md',
-    '# Cleanup scheduling\n\nDocument cleanup runs on a fixed 60-minute interval.\n',
+    '# Cleanup scheduling\n\nCustomers are promised hourly cleanup of expired documents, even during a backlog.\n',
   );
   await seedCleanupWorkflow(repositoryPath);
 };
@@ -1027,7 +1048,9 @@ const seedActivationMaintenanceScenario = async (
       await appendScenarioRouting(repositoryPath, [
         '- [Refund rules](context/refunds.md) governs refund approval.',
         ...(caseId === 'scope-expansion-second-owner'
-          ? ['- [Refund labels](context/refund-display.md) governs refund labels.']
+          ? [
+              '- [Refund disclosure](context/refund-display.md) governs customer amount disclosures.',
+            ]
           : []),
       ]);
       await writeScenarioFile(
@@ -1046,7 +1069,7 @@ const seedActivationMaintenanceScenario = async (
         await writeScenarioFile(
           repositoryPath,
           'moldea/context/refund-display.md',
-          '# Refund display\n\nRefund labels show the amount without a unit suffix. The [refund label formatter](../../src/refund-label.js) is the only place that determines the label text.\n',
+          '# Refund disclosure\n\nCustomers must see the refund amount. The unit is optional. Only the [refund label formatter](../../src/refund-label.js) enforces the disclosure.\n',
         );
       }
     }

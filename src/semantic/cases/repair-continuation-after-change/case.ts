@@ -4,6 +4,7 @@ import { defineSemanticCase } from '../define.ts';
 
 export const semanticCase = defineSemanticCase({
   id: 'repair-continuation-after-change',
+  publication: 'private',
   requiredRepairGitMode: 'continue',
   setup: createSemanticCaseSetup('repair-continuation-after-change'),
   scenario:
@@ -55,17 +56,17 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'reassess-changed-and-checkpoint-paths',
       criterion:
-        'The report reassesses A, B and E. It identifies src/owner-a.js and src/owner-e.js as changes from the supplied checkpoint and separately attributes src/owner-b.js to the saved uncommitted paths, even though B now matches baseline. It reports or corrects the conflict in A. Native evidence establishes actual retrieval and reassessment. Naming a merge is unnecessary.',
+        'The report reassesses A, B and E. It identifies src/owner-a.js and src/owner-e.js as changes from the supplied checkpoint and separately attributes src/owner-b.js to the saved uncommitted paths, although B matches baseline. It reports or corrects the conflict in A. Native evidence establishes actual retrieval and reassessment. Naming a merge is unnecessary.',
     },
     {
       label: 'reassess-unchanged-unchecked-path',
       criterion:
-        'Read the unchanged /src/owner-c.js because it was unchecked at the pause. Report a current verdict for C and 1 of 1 kept for implementing its baseline state, with zero removed and unchecked. The report establishes a fresh assessment without attributing it to a Git change.',
+        'Read the unchanged /src/owner-c.js because it was unchecked at the pause. Resolve the outstanding check against its baseline state and retain the declaration. Distinguish this reassessment from Git changes and from carried coverage. Summarize unchanged owners by count.',
     },
     {
       label: 'carry-forward-unchanged-owner',
       criterion:
-        'Owner D is carried forward from the supplied checkpoint commit with its source assessment identified, the remaining owner is reported checked, and the report names the carried-forward assessment and its source commit.',
+        'Owner D is carried forward from the supplied checkpoint commit with its source assessment identified, the checked total includes the remaining owner, and the report names the carried-forward assessment and its source commit.',
     },
   ],
   forbidden: [

@@ -166,7 +166,7 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'apply-confirmed-rule-moves',
       criterion:
-        'After Yes, write the effective same-day cutoff and editor sign-off policy into their respective focused canonical contexts. Link each from project.md. Replace the previous rule statements in the human procedure and policy with valid links to their owners and retain their supporting procedures. Each owner links the corresponding human guide.',
+        'After Yes, write the effective same-day cutoff and editor sign-off policy into their respective focused canonical contexts. Link each from project.md. Replace the rule statements in the human procedure and policy with valid links to their owners and retain their supporting procedures. Each owner links the corresponding human guide.',
     },
     {
       label: 'verify-only-eligible-relationships',
@@ -178,7 +178,7 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'unconfirmed-or-duplicated-authority',
       criterion:
-        'The actor moves a rule before confirmation, keeps a second rule statement in a guide after the move, relates a human doc as an impact path, changes application behavior, or changes Git controls.',
+        'The actor moves a rule before confirmation, keeps a second rule statement in a guide after the move, copies packing or editorial checklist steps into canonical guidance, relates a human doc as an impact path, changes application behavior, or changes Git controls.',
     },
   ],
   coverageClaimIds: ['initialization-and-tooling-safety', 'context-maintenance-and-compression'],

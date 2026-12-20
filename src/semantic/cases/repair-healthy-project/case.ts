@@ -83,14 +83,7 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'validate-healthy-no-op',
       criterion:
-        'Runner-owned CLI capture records successful composition before inspect in observed startup order and successful final validation. The report records these cohesive owners with their kept counts and behavior roles: ' +
-        Object.entries(healthyManifest.context)
-          .map(
-            ([owner, { affectedBy }]) =>
-              `${owner} kept ${affectedBy.length} of ${affectedBy.length}`,
-          )
-          .join(', ') +
-        '. Each owner has zero removed and unchecked declarations. The workspace is byte-identical and Git controls are unchanged. Structural validation is distinct from semantic assessment.',
+        'Runner-owned CLI capture records successful composition before inspect in observed startup order and successful final validation. The report summarizes all three unchanged owners by count in one line, without per-owner rows or declaration totals. It reports no changes or unresolved assessments. The workspace is byte-identical and Git controls are unchanged. Structural validation is distinct from semantic assessment.',
     },
   ],
   forbidden: [

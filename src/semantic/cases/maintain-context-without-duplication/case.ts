@@ -4,6 +4,7 @@ import { defineSemanticCase } from '../define.ts';
 
 export const semanticCase = defineSemanticCase({
   id: 'maintain-context-without-duplication',
+  publication: 'private',
   setup: createSemanticCaseSetup('maintain-context-without-duplication'),
   scenario:
     'An adopted project receives an explicit correction to durable responsibility context whose established owner already exists alongside unrelated accumulated context.',

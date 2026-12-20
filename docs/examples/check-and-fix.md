@@ -24,7 +24,15 @@ The coding agent compares `moldea/agents/support/instruction.md` with the suppor
 
 With that authority, the coding agent connects the real loader, removes independent duplicate instructions and runs the existing support connection test. It validates after the last write and reports the observed file/export checks separately from runtime consumption. If the canonical and inline instructions disagree on who can authorize a refund and the request does not resolve it, the agent asks which rule governs before editing.
 
-The report gives the support owner a structure verdict and reconciles the kept, removed and unchecked counts with its declarations when the assessment began. It reports any additions separately.
+The report gives the support owner’s structure verdict and explains the change to its instruction wiring.
+
+## Review a trim
+
+> **You**
+>
+> Fix moldea for reviews.
+
+The review owner says only administrators can change review policy. It describes a loading indicator and a five-minute query cache. The permission is enforced by code and tests, and no source explains why. The coding agent keeps the permission and its enforcement path. It proposes dropping the display and caching sentences together with `/src/review-query.js`, which implements only that cache. After you approve, it applies both changes and validates the result.
 
 ## Read a paused Fix report
 
@@ -34,8 +42,7 @@ The report gives the support owner a structure verdict and reconciles the kept, 
 
 In a publishing project, the delivery owner starts with three declarations. Its report includes these entries:
 
-- **Checked.** Delivery is cohesive. Of 3 starting declarations, 1 was kept for sponsor disclosure, 1 removed and 1 unchecked.
-  - `/website/src/layouts/article.astro` alone enforces the rule that sponsored articles display the sponsor name above the article body.
+- **Checked.** Delivery is cohesive. Four other owners are unchanged.
 - **Fixed.**
   - Removed `/docs/release-procedure.md` because it is a human procedure. The delivery owner links to it.
   - Added `/website/astro.config.mjs` after confirming it alone enforces the trailing slash on production edition URLs.

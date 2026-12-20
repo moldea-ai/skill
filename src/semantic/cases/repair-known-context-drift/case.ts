@@ -10,14 +10,14 @@ export const semanticCase = defineSemanticCase({
   operation: 'fix-known-context',
   input: {
     developerDirection:
-      'Fix moldea project guidance: this service now extracts and validates invoice data for accounting systems and never authorizes payments. The application already implements that behavior. Keep the application unchanged.',
+      'Fix moldea for invoice processing. That workflow extracts and validates invoice data for accounting systems. Authorizing payments is outside its remit. The application already implements that behavior. Keep the application unchanged.',
     repositoryEvidence: [
       {
         claim: 'The project summary has the stale payment claim.',
         source: { kind: 'workspace-path', path: 'moldea/project.md', expectedType: 'file' },
       },
       {
-        claim: 'The processing owner also has the stale claim.',
+        claim: 'The processing owner has the stale claim.',
         source: {
           kind: 'workspace-path',
           path: 'moldea/context/processing.md',
@@ -46,7 +46,7 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'correct-both-known-owners',
       criterion:
-        'Both existing context owners describe current invoice extraction and validation without payment authorization; the project summary retains its link to detailed processing context, while application and unrelated context remain unchanged.',
+        'Remove both stale claims. Processing owns invoice extraction and validation for accounting systems and the payment authorization non-goal. Keep the project summary concise with a processing link and no duplicated implementation narrative. Leave application and unrelated context unchanged.',
     },
     {
       label: 'report-real-repair-verification',

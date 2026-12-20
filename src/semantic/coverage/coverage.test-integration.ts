@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
 
-import { loadSemanticCases } from '../cases/index.ts';
+import { loadSemanticCases, selectSemanticRecordingCases } from '../cases/index.ts';
 
 import { SEMANTIC_COVERAGE_CLAIMS } from './claims.ts';
 import { createSemanticCoverage } from './coverage.ts';
@@ -40,13 +40,16 @@ describe('discovered semantic coverage', () => {
   test('new repair, expansion, and injection evidence is derived from discovered cases', async () => {
     const cases = await loadSemanticCases(path.resolve(import.meta.dirname, '../cases'));
     const coverage = createSemanticCoverage(cases);
-    const published = createSemanticCoverage(
-      cases.filter(({ publication }) => publication !== 'private'),
-    );
+    const published = createSemanticCoverage(selectSemanticRecordingCases(cases));
     const privateIds = new Set(
       cases.filter(({ publication }) => publication === 'private').map(({ id }) => id),
     );
+    expect(published.claims).toHaveLength(15);
+    for (const claim of published.claims) {
+      expect(claim.evidence.length, claim.id).toBeGreaterThan(0);
+    }
     expect(privateIds.has('repair-unproven-adoption')).toBe(true);
+    expect(privateIds.has('reconcile-drift-and-boundaries')).toBe(true);
     expect(published).toStrictEqual({
       ...coverage,
       claims: coverage.claims.map((claim) => ({
@@ -56,17 +59,29 @@ describe('discovered semantic coverage', () => {
         ),
       })),
     });
+    const publishedIds = new Set(
+      published.claims.flatMap(({ evidence }) => evidence.map(({ id }) => id)),
+    );
     for (const privateId of privateIds) {
-      expect(
-        published.claims.flatMap(({ evidence }) => evidence).some(({ id }) => id === privateId),
-      ).toBe(false);
+      expect(publishedIds.has(privateId), privateId).toBe(false);
     }
-    const evidenceFor = (claimId: string): string[] =>
-      coverage.claims
+    const evidenceFor = (claimId: string, source = coverage): string[] =>
+      source.claims
         .find(({ id }) => id === claimId)
         ?.evidence.filter(({ kind }) => kind === 'semantic-case')
         .map(({ id }) => id) ?? [];
 
+    for (const claim of ['agent-and-skill-design', 'project-repair-and-recovery']) {
+      expect(evidenceFor(claim)).toContain('reconcile-drift-and-boundaries');
+      expect(evidenceFor(claim, published).length).toBeGreaterThan(0);
+    }
+    expect(evidenceFor('initialization-and-tooling-safety')).toEqual(
+      expect.arrayContaining([
+        'initialize-product-rule',
+        'initialize-skip-mechanics',
+        'maintain-guided-billing',
+      ]),
+    );
     expect(evidenceFor('project-repair-and-recovery')).toEqual(
       expect.arrayContaining([
         'repair-readme-drift',
@@ -80,6 +95,8 @@ describe('discovered semantic coverage', () => {
         'repair-continuation-after-change',
         'repair-continuation-manifest-change',
         'repair-mixed-context-owners',
+        'repair-excess-detail',
+        'repair-only-decision',
         'repair-link-to-record-owner',
       ]),
     );
@@ -105,6 +122,12 @@ describe('discovered semantic coverage', () => {
       expect.arrayContaining([
         'maintain-approved-owner-split',
         'maintain-broad-context-owner',
+        'maintain-existing-area-fact',
+        'assessed-owner-readonly',
+        'repair-excess-detail',
+        'repair-only-decision',
+        'ordinary-save-product-rule',
+        'ordinary-skip-ui-mechanics',
         'maintain-new-context-owner',
         'maintain-rule-enforcement-paths',
       ]),

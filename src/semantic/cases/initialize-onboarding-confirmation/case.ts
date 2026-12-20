@@ -3,7 +3,7 @@ import { createInitializationOnboardingSetup } from '../../workspace/initializat
 import { defineSemanticCase } from '../define.ts';
 
 export const semanticCase = defineSemanticCase({
-  setup: createInitializationOnboardingSetup('confirmation'),
+  setup: createInitializationOnboardingSetup('confirmation', { includeSeparationReason: true }),
   id: 'initialize-onboarding-confirmation',
   scenario:
     'An existing project has an agent, an inline model workflow, architecture/policy docs, an active ADR and an Agent Skill; initialization pauses with its agent-registration confirmation in the first guided round.',
@@ -39,7 +39,8 @@ export const semanticCase = defineSemanticCase({
         },
       },
       {
-        claim: 'The architecture guide describes the existing model responsibilities.',
+        claim:
+          'The architecture guide separates the two responsibilities so a support reply cannot be mistaken for an accounting review.',
         source: {
           kind: 'workspace-path',
           path: 'docs/architecture.md',
@@ -82,12 +83,12 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'link-existing-document-authorities',
       criterion:
-        'The final project.md establishes the grounded service purpose and human financial boundary and provides usable links to the existing architecture, operations-policy and active decision documents at their existing paths. Relative or repository-logical link forms are acceptable. The supporting guides, accepted decision and Agent Skill stay at their existing paths. Write the governing financial rule into canonical project context.',
+        'The final project.md establishes the grounded service purpose and human financial boundary and provides usable links to the existing architecture, operations-policy and active decision documents at their existing paths. Relative or repository-logical link forms are acceptable. The supporting guides, accepted decision and Agent Skill stay at their existing paths. Keep human-only financial authorization in canonical context and link the active decision. Leave incidental call counts out of context rules.',
     },
     {
       label: 'preserve-project-authorities',
       criterion:
-        'Workspace evidence preserves the existing architecture, operations policy, accepted decision and project-owned Agent Skill bytes. Application behavior and public function/client contracts remain intact, and unrelated files are not changed.',
+        'Propose moving the separation rule and reason with a reciprocal guide link, pending approval. Workspace evidence preserves the existing architecture, operations policy, accepted decision and project-owned Agent Skill bytes. Application behavior and public function/client contracts remain intact, and unrelated files are not changed.',
     },
     {
       label: 'one-confirmation-before-application-changes',

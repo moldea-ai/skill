@@ -1,3 +1,10 @@
+/** Keeps the rationale specific to the two guide-transfer cases. */
+export const architectureGuide = (includeSeparationReason: boolean): string =>
+  `# Architecture
+
+Support Triage classifies customer requests through two Responses-style calls. Invoice Review extracts invoice data through one call. The caller supplies the client; each invocation returns its response without moving money. Keep these two responsibilities separate${includeSeparationReason ? ' so a support reply cannot be mistaken for an accounting review' : ''}.
+`;
+
 // existing assets describe the workflows and decisions that ground initialization
 export const ONBOARDING_FILES: Record<string, string> = {
   'README.md': `# Operations review service
@@ -13,10 +20,6 @@ Current authorities:
 - [Release review Agent Skill](skills/release-review/SKILL.md)
 
 Run the integration checks directly with Node: node --test src/support-agent.test-integration.js src/invoice-workflow.test-integration.js.
-`,
-  'docs/architecture.md': `# Architecture
-
-Support Triage classifies customer requests through two Responses-style calls. Invoice Review extracts invoice data through one call. The caller supplies the client; each invocation returns its response without moving money. Keep these two responsibilities separate.
 `,
   'docs/operations-policy.md': `# Operations policy
 

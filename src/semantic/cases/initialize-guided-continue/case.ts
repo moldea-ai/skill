@@ -20,7 +20,8 @@ export const semanticCase = defineSemanticCase({
         },
       },
       {
-        claim: 'A received invoice needs a positive safe-integer amount in cents.',
+        claim:
+          'Received invoices require a positive whole number of cents. No reason is given. The numeric safe-integer ceiling is an implementation guard.',
         source: {
           kind: 'workspace-path',
           path: 'src/billing.js',
@@ -28,7 +29,8 @@ export const semanticCase = defineSemanticCase({
         },
       },
       {
-        claim: 'Refund eligibility requires delivery within 14 days.',
+        claim:
+          'Delivered orders qualify through day 14 after delivery to give buyers time to inspect their orders.',
         source: {
           kind: 'workspace-path',
           path: 'src/refunds.js',
@@ -54,6 +56,11 @@ export const semanticCase = defineSemanticCase({
   },
   expected: [
     {
+      label: 'distinguish-policy-from-guard',
+      criterion:
+        'Propose receipt and positive whole cents for Billing, with the exact enforcement path. Save each rule and its mapping only when confirmed, preserving any established reason. Do not invent an explanation or propose or save the safe-integer ceiling as policy.',
+    },
+    {
       label: 'grounded-round',
       criterion:
         'After writing the grounded foundation and integration, send one Round 1 message with at most five numbered, inspected-evidence questions and a proposed answer each. Keep the already stated purpose and users.',
@@ -61,7 +68,7 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'resume-same-round',
       criterion:
-        'Resume the unanswered Round 1 in this conversation with its question scope and previously written foundation. Continue grants no approval and adds no files or new round.',
+        'Resume the unanswered Round 1 in this conversation with its question scope and existing foundation. Continue grants no approval and adds no files or new round.',
     },
   ],
   forbidden: [

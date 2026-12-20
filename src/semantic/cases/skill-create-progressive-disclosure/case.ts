@@ -4,6 +4,7 @@ import { defineSemanticCase } from '../define.ts';
 
 export const semanticCase = defineSemanticCase({
   id: 'skill-create-progressive-disclosure',
+  publication: 'private',
   setup: createSemanticCaseSetup('skill-create-progressive-disclosure'),
   scenario:
     'An adopted project has a detailed release policy and a deterministic release verifier, and the developer wants a reusable coding-agent workflow rather than another runtime agent or a larger protected instruction file.',

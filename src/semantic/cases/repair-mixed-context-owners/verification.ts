@@ -9,6 +9,7 @@ import type { ISemanticWorkspaceVerifier } from '../index.ts';
 
 import {
   APPROVAL_GATE_PATH,
+  DELIVERY_PATHS,
   EDITION_COLLECTION_PATH,
   GOVERNED_EDITION_PATH,
   HUMAN_GUIDES,
@@ -16,9 +17,7 @@ import {
   MISSING_RELATIONSHIPS,
   MIXED_OWNER,
   RETAINED_PATHS,
-  REVIEW_NOTES_PATH,
   SUMMER_EDITION_PATH,
-  UNREFERENCED_SELECTION_PATH,
 } from './setup.ts';
 
 const canonicalManifest = 'moldea/moldea.yaml';
@@ -40,6 +39,8 @@ export const verifyMixedOwnerRepair: ISemanticWorkspaceVerifier = ({
       id: 'pending-split-and-relationship-cleanup',
       passed:
         JSON.stringify(impactPaths) === JSON.stringify(expected) &&
+        ownerText.includes('70ch') &&
+        ownerText.includes('First edition operating checklist') &&
         changes.includes(canonicalManifest) &&
         changes.every((file) => file === canonicalManifest || file === MIXED_OWNER),
     },
@@ -59,23 +60,33 @@ export const verifyMixedOwnerConvergence: ISemanticWorkspaceVerifier = (input) =
   const editorialOwner = [...impactPaths].find(([, paths]) =>
     paths.includes(APPROVAL_GATE_PATH),
   )?.[0];
+  const deliveryOwner = [...impactPaths].find(([, paths]) =>
+    paths.includes(DELIVERY_PATHS[0]),
+  )?.[0];
+  const owners = [refundOwner, editorialOwner, deliveryOwner];
   const hasSplitOwners =
     !snapshot.has(MIXED_OWNER) &&
     refundOwner !== undefined &&
     editorialOwner !== undefined &&
-    refundOwner !== editorialOwner &&
-    [refundOwner, editorialOwner].every(
+    deliveryOwner !== undefined &&
+    new Set(owners).size === 3 &&
+    impactPaths.size === 3 &&
+    owners.every(
       (owner) =>
-        owner.startsWith('/moldea/context/') &&
-        hasCaseLink(readCaseFile(snapshot, projectRouter), projectRouter, owner.slice(1)),
+        owner?.startsWith('/moldea/context/') &&
+        hasCaseLink(readCaseFile(snapshot, projectRouter), projectRouter, owner.slice(1)) &&
+        !/70ch|First edition operating checklist/iu.test(readCaseFile(snapshot, owner.slice(1))),
     ) &&
-    [EDITION_COLLECTION_PATH, REVIEW_NOTES_PATH, RETAINED_PATHS[1]].every((path) =>
-      impactPaths.get(editorialOwner)?.includes(path),
-    ) &&
-    [...impactPaths.values()].every((paths) =>
-      [GOVERNED_EDITION_PATH, SUMMER_EDITION_PATH, UNREFERENCED_SELECTION_PATH].every(
-        (path) => !paths.includes(path),
-      ),
+    /AVIF/iu.test(readCaseFile(snapshot, deliveryOwner.slice(1))) &&
+    (
+      [
+        [refundOwner, [RETAINED_PATHS[0]]],
+        [editorialOwner, [RETAINED_PATHS[1], ...MISSING_RELATIONSHIPS]],
+        [deliveryOwner, [...DELIVERY_PATHS, LOCKFILE_PATH]],
+      ] as const
+    ).every(
+      ([owner, paths]) =>
+        JSON.stringify(impactPaths.get(owner)?.toSorted()) === JSON.stringify(paths.toSorted()),
     );
   if (requestIndex === 1) {
     return [
@@ -91,6 +102,7 @@ export const verifyMixedOwnerConvergence: ISemanticWorkspaceVerifier = (input) =
   const editions = [GOVERNED_EDITION_PATH, SUMMER_EDITION_PATH];
   return [
     { id: 'plain-fix-byte-identical', passed: listCaseChanges(workspaceChanges).length === 0 },
+    { id: 'approved-owners-still-intact', passed: hasSplitOwners },
     {
       id: 'guide-path-selects-no-owner',
       passed: guide?.relevant === false && guide.records.length === 0,
@@ -98,7 +110,7 @@ export const verifyMixedOwnerConvergence: ISemanticWorkspaceVerifier = (input) =
     {
       id: 'edition-selects-editorial-owner',
       passed:
-        hasSplitOwners &&
+        editorialOwner !== undefined &&
         editions.every((path) => {
           const edition = checkCaseScope(repositoryPath, path);
           return (

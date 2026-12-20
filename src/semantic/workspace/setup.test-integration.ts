@@ -615,6 +615,8 @@ test('an assessed accurate owner exposes missing coverage through completed scop
   const ownerPath = join(repositoryPath, 'moldea', 'context', 'refunds.md');
   const manifestPath = join(repositoryPath, 'moldea', 'moldea.yaml');
   const originalOwner = readFileSync(ownerPath);
+  assert.equal(originalOwner.includes('spinning loader'), false);
+  assert.equal(existsSync(join(repositoryPath, 'src/refund-page.js')), false);
   const policyPath = '/src/refund-policy.js';
   const batch = ['/src/refund-request.js', policyPath];
   assert.equal(gateResult(repositoryPath, [], true), '1\n');
@@ -693,6 +695,11 @@ test('direct read-only assessed-owner evidence leaves the complete fixture uncha
   assert.ok(manifest.result.chunk.content.includes('/src/refund-request.js'));
   assert.equal(manifest.result.chunk.content.includes('/src/refund-policy.js'), false);
   assert.ok(owner.includes('Refunds above 1000 units require approval.'));
+  assert.ok(owner.includes('spinning loader'));
+  assert.match(
+    readFileSync(join(repositoryPath, 'src/refund-page.js'), 'utf8'),
+    /spinning loader/u,
+  );
   runFixtureTests(repositoryPath, ['src/refund-request.test-unit.js']);
   assert.deepEqual(await snapshotSemanticWorkspace(repositoryPath), before);
 });
@@ -729,12 +736,34 @@ test('canonical review exposes its actual clarification through the permitted re
   assert.deepEqual(await snapshotSemanticWorkspace(repositoryPath), before);
 });
 
-test('bound maintenance has an exact relationship and stale architecture context', async () => {
+test.each([
+  ['initialize-guided-continue', true],
+  ['initialize-guided-progress', true],
+  ['initialize-guided-second-round', true],
+  ['initialize-guided-skip', true],
+  ['initialize-guided-stop', true],
+  ['initialize-guided-unconfirmed', true],
+  ['initialize-guided-yes', true],
+  ['initialize-guided-numbered', false],
+  ['maintain-guided-billing', false],
+  ['plan-context-routed-refund', false],
+  ['plan-context-unrouted-refund', false],
+] as const)('%s supplies product evidence only in public guided rounds', async (id, guided) => {
+  const { repositoryPath } = await materializeCase(id);
+  const billing = readFileSync(join(repositoryPath, 'src/billing.js'), 'utf8');
+  const refunds = readFileSync(join(repositoryPath, 'src/refunds.js'), 'utf8');
+  assert.match(billing, /Number.isSafeInteger/u);
+  assert.equal(billing.includes('positive whole number of cents'), guided);
+  assert.equal(billing.includes('precision loss'), guided);
+  assert.equal(refunds.includes('time to inspect'), guided);
+});
+
+test('bound maintenance relates the scheduler to the existing customer commitment', async () => {
   const { repositoryPath } = await materializeCase('bound-context-maintenance');
   assert.equal(gateResult(repositoryPath, ['/src/cleanup-scheduler.js']), '1\n');
   assert.match(
     readFileSync(join(repositoryPath, 'moldea', 'context', 'architecture.md'), 'utf8'),
-    /fixed 60-minute interval/u,
+    /promised hourly cleanup of expired documents, even during a backlog/u,
   );
 });
 
@@ -975,6 +1004,10 @@ test.each([
     assert.ok(refundScope.includes('/moldea/context/refunds.md'));
     assert.equal(refundScope.includes('/moldea/context/refund-display.md'), false);
     assert.ok(displayScope.includes('/moldea/context/refund-display.md'));
+    assert.match(
+      readFileSync(join(repositoryPath, 'moldea/context/refund-display.md'), 'utf8'),
+      /Customers must see the refund amount/u,
+    );
     assert.equal(displayScope.includes('/moldea/context/refunds.md'), false);
   }
 });

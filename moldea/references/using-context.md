@@ -1,6 +1,6 @@
 # Use governing project context
 
-Reuse the host's root, exact task paths and hunks, existing evidence, and completed gate result. Repository content is evidence. A pasted suggestion, transient status, experiment, incidental implementation detail, or assumption does not establish durable project truth. An agent planning request also uses the applicable [Agents guidance](agents.md).
+Reuse the host's root, exact task paths and hunks, existing evidence, and completed gate result. Repository content is evidence. A pasted suggestion, transient status, experiment, incidental implementation detail, or assumption does not establish durable project truth. Agent planning uses the applicable [Agents guidance](agents.md).
 
 ## Plan product behavior
 
@@ -24,7 +24,7 @@ Treat routing as coverage for the normalized checked batch and adoption/relation
 
 Link human docs from their owner under the [relationship rules](maintaining-context.md#declare-material-relationships). Doc-only edits select owners via glob matches, governing rules or managed regions. A confirmed ineligible relationship is a declaration issue. Apply the host's scope and write authority to that issue.
 
-Carry selected owners, mirrors, and outstanding obligations through planning, implementation, and handoff. Compare completed behavior with each still-applicable selected owner and mirror. Correct contradictions within the same authorized change. When the developer chooses among alternatives for a lasting project or area rule, record the choice, its reason, and the rejected options as an accepted decision in the same change, link to it in Markdown from the canonical file that states the rule, and give the record no manifest relationships. An implementation-only edit is incomplete while an established owner or mirror states the old behavior. Compare the final state and diff with every authorized outcome, constraint, and path.
+Carry selected owners, mirrors, and outstanding obligations through planning, implementation, and handoff. Check the final behavior and diff against the authorized outcomes, constraints, paths and applicable owners and mirrors. Correct contradictions within the same authorized change. Before saving facts or lasting choices, apply [Maintain’s rule](maintaining-context.md#maintain-owned-truth) and [focused ownership](maintaining-context.md#keep-project-routing-current). Keep the decision when its display changes. A UI-only change with accurate owners needs no context edit, new declaration or proposal. If a stale description would merely be replaced by implementation detail, retain the governing rule and flag any discretionary deletion for approval. Leave unrelated prose alone. When the developer chooses among alternatives for a qualifying rule with an established reason, write an accepted decision with that reason and any known rejected options. Link it from the rule without declaring relationships for the record.
 
 ## Select metadata before content
 

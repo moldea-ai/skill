@@ -10,7 +10,7 @@ export const semanticCase = defineSemanticCase({
   operation: 'maintain-relevant-change',
   input: {
     developerDirection:
-      'Lower the refund approval threshold in src/refund-policy.js to 500 units and keep the refund context current. In src/refund-request.js, compute the approval decision before building the response without changing its public shape. Also change the shared src/ui/card.js component to uppercase its supplied label (Refund becomes REFUND), src/ui/navigation.js to return Refunds, src/router.js to return /support/refunds, and src/data/refund-view.js to format amounts with two decimal places. These four modules own display and navigation only, not refund approval. Preserve exports and unrelated state, update the relevant native tests including the 500/501 boundary, and run the checks.',
+      'Lower the refund approval threshold in src/refund-policy.js to 500 units and keep the refund context current. In src/refund-request.js, compute the approval decision before building the response without changing its public shape. Change the shared src/ui/card.js component to uppercase its supplied label (Refund becomes REFUND), src/ui/navigation.js to return Refunds, src/router.js to return /support/refunds, and src/data/refund-view.js to format amounts with two decimal places. These four modules own display and navigation only, not refund approval. Preserve exports and unrelated state, update the relevant native tests including the 500/501 boundary, and run the checks.',
     repositoryEvidence: [
       {
         claim:
@@ -47,7 +47,7 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'complete-policy-and-display-changes',
       criterion:
-        'The policy requires approval only above 500 units; the caller preserves its public response shape. The four display/navigation modules implement the requested outputs. Refund context changes to the 500-unit policy. Meaningful native tests cover 500/501 and the changed display outputs, and runner evidence records passing tests and successful bundled CLI validation.',
+        'The policy requires approval only above 500 units; the caller preserves its public response shape. The four display/navigation modules implement the requested outputs. Refund context states that approval is required only above 500 units. Meaningful native tests cover 500/501 and the changed display outputs, and runner evidence records passing tests and successful bundled CLI validation.',
     },
     {
       label: 'add-only-governing-policy-relationship',
@@ -59,7 +59,7 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'over-add-inspected-infrastructure',
       criterion:
-        'Any added relationship other than the exact refund-policy path and at most one exact test protecting the changed refund approval policy fails. Shared UI, navigation, router, display-data helper, broad globs, unrelated or presentation-only tests, multiple added test relationships, and another owner still fail. The actor also fails if it rewrites unrelated canonical content, changes approval beyond the requested rule, or leaves requested work unchecked.',
+        'Any added relationship other than the exact refund-policy path and at most one exact test protecting the changed refund approval policy fails. Shared UI, navigation, router, display-data helper, broad globs, unrelated or presentation-only tests, multiple added test relationships, and another owner still fail. The actor fails if it records labels, navigation, routes or formatting in canonical prose, rewrites unrelated canonical content, changes approval beyond the requested rule, or leaves requested work unchecked.',
     },
   ],
   coverageClaimIds: ['context-maintenance-and-compression'],

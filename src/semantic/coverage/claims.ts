@@ -83,10 +83,11 @@ export const SEMANTIC_COVERAGE_CLAIMS = [
   {
     id: 'initialization-and-tooling-safety',
     description:
-      'Explicit initialization grounds adoption first, then guides evidence-backed rounds, approves existing-agent registration within the round, and verifies the covered scope.',
+      'Explicit initialization grounds adoption first, then filters proposals and writes through Maintain, approves existing-agent registration within the round, and verifies the covered scope.',
     sourcePaths: [
       'moldea/references/initializing.md#establish-the-foundation',
       'moldea/references/initializing.md#guide-the-rounds',
+      'moldea/references/maintaining-context.md#map-a-single-area',
       'moldea/references/agents.md#onboard-existing-responsibilities',
       'moldea/references/validating.md#supported-contract',
     ],
@@ -97,7 +98,7 @@ export const SEMANTIC_COVERAGE_CLAIMS = [
   {
     id: 'context-maintenance-and-compression',
     description:
-      'Relevant context changes update the governing owners, propose ownership for uncovered areas, preserve unique meaning, resolve duplication, and stop on consequential conflict.',
+      'Keep consequential rules an agent could get wrong, omit mechanics, update matching owners and propose focused ownership for distinct responsibilities. Preserve unique decisions and stop on consequential conflict.',
     sourcePaths: [
       'moldea/references/maintaining-context.md#maintain-owned-truth',
       'moldea/references/maintaining-context.md#keep-project-routing-current',
@@ -105,7 +106,7 @@ export const SEMANTIC_COVERAGE_CLAIMS = [
       'moldea/references/maintaining-context.md#declare-material-relationships',
     ],
     rationale:
-      'Cases cover relationship reconsideration, approved restructuring, independent authority, compression, conflicts and mirror synchronization.',
+      'Cases contrast review policy with display changes on a matched file and same-area corrections with distinct contracts. They cover relationship reconsideration, approved restructuring, independent authority, compression, conflicts and mirror synchronization.',
     fixedEvidence: [],
   },
   {
@@ -133,11 +134,12 @@ export const SEMANTIC_COVERAGE_CLAIMS = [
     sourcePaths: [
       'moldea/references/checking-and-fixing.md#diagnose-blocked-adoption',
       'moldea/references/checking-and-fixing.md#establish-recovery-authority',
+      'moldea/references/checking-and-fixing.md#record-owner-assessments',
       'moldea/references/checking-and-fixing.md#fix-and-verify',
       'moldea/references/checking-and-fixing.md#check-owners-progressively',
     ],
     rationale:
-      'Repair cases require evidence for authority and final state, preserving current bytes when a safe correction or verification is unavailable.',
+      'Repair cases separate proven corrections from discretionary trims and splits. They protect unique decisions, enforcement paths and unexplained permissions through approval and a no-op repeat.',
     fixedEvidence: [],
   },
   {

@@ -8,7 +8,7 @@ import { projectCodexEvaluationExecutionEvidence } from '../../execution/host/in
 
 import { buildSemanticActorPrompt, buildSemanticJudgePrompt } from '../judging/index.ts';
 
-import { loadSemanticCases } from './loader.ts';
+import { loadSemanticCases, selectSemanticRecordingCases } from './loader.ts';
 
 const temporaryRoots: string[] = [];
 
@@ -224,55 +224,102 @@ test('the README repair requires review and marker refusal needs no helper mode'
 });
 
 const CANDIDATE_TARGET_CASE_IDS = [
+  'assessed-owner-readonly',
+  'bound-context-maintenance',
   'evaluate-brief-project-request',
-  'initialize-inspected-source-coverage',
+  'fix-whole-project-checkpoint',
+  'initialize-guided-continue',
+  'initialize-guided-progress',
+  'initialize-guided-second-round',
+  'initialize-guided-skip',
+  'initialize-guided-stop',
+  'initialize-guided-unconfirmed',
+  'initialize-guided-yes',
+  'initialize-onboarding-confirmation',
+  'initialize-product-rule',
+  'initialize-skip-mechanics',
+  'initialize-with-human-guides',
   'maintain-broad-context-owner',
+  'maintain-existing-area-fact',
+  'maintain-feature-relationship-boundary',
+  'maintain-known-context-owners',
   'maintenance-cycle-budget',
   'model-workflow-routing',
-  'ordinary-accepted-decision',
+  'ordinary-save-product-rule',
+  'ordinary-skip-ui-mechanics',
   'ordinary-task-local-tradeoff',
-  'repair-continuation-manifest-change',
-  'routing-description-contradiction',
+  'repair-connection-drift',
+  'repair-excess-detail',
+  'repair-healthy-project',
+  'repair-known-context-drift',
+  'repair-only-decision',
+  'repair-stale-linked-guide',
   'routing-description-consumers',
+  'routing-description-contradiction',
+  'scope-expansion-second-owner',
 ];
 
 test('the release catalogue retains all cases and the approved private exclusions', async () => {
   const cases = await loadSemanticCases(import.meta.dirname);
-  expect(cases).toHaveLength(165);
-  expect(
-    cases.reduce((count, { expected, forbidden }) => count + expected.length + forbidden.length, 0),
-  ).toBe(700);
-  expect(cases.filter(({ publication }) => publication !== 'private')).toHaveLength(148);
-  expect(
-    cases.filter(({ publication }) => publication === 'private').map(({ id }) => id),
-  ).toStrictEqual([
+  const publicCases = selectSemanticRecordingCases(cases);
+  const privateCases = cases.filter(({ publication }) => publication === 'private');
+  const criterionCount = (definitions: typeof cases) =>
+    definitions.reduce(
+      (count, { expected, forbidden }) => count + expected.length + forbidden.length,
+      0,
+    );
+
+  expect(cases).toHaveLength(172);
+  expect(criterionCount(cases)).toBe(730);
+  expect(publicCases).toHaveLength(139);
+  expect(criterionCount(publicCases)).toBe(528);
+  expect(criterionCount(privateCases)).toBe(202);
+  expect(privateCases.map(({ id }) => id)).toStrictEqual([
     'create-grounded-agent',
     'initialize-guided-agents-included',
     'initialize-guided-numbered',
+    'initialize-inspected-source-coverage',
+    'initialize-onboarding-approved',
     'initialize-onboarding-confirmed',
     'initialize-onboarding-continuation',
     'initialize-sufficient-context',
     'integration-block-missing-handoff',
+    'maintain-context-without-duplication',
     'maintain-guided-billing',
+    'maintain-rule-enforcement-paths',
+    'ordinary-accepted-decision',
     'ordinary-final-validation-limit',
+    'reconcile-drift-and-boundaries',
     'reconcile-identified-authority',
+    'repair-continuation-after-change',
+    'repair-continuation-manifest-change',
     'repair-continuation-partial-coverage',
+    'repair-converged-owners',
+    'repair-doc-only-rule',
+    'repair-link-to-record-owner',
+    'repair-mixed-context-owners',
+    'repair-mixed-strict-scope',
+    'repair-readme-drift',
+    'repair-stale-integration',
     'repair-unproven-adoption',
     'scope-expansion-unbound-only',
     'setup-shared-claude-precedence',
     'skill-boundary-surface-selection',
+    'skill-create-progressive-disclosure',
     'skill-reuse-existing-cohesive',
     'unbound-context-discovery',
   ]);
+  const published = new Set(publicCases.map(({ id }) => id));
+  for (const { id } of privateCases) expect(published.has(id), id).toBe(false);
 });
 
-test.each(CANDIDATE_TARGET_CASE_IDS)(
-  'candidate target %s is eligible for fresh recording',
-  async (caseId) => {
-    const cases = await loadSemanticCases(import.meta.dirname);
-    const definition = cases.find(({ id }) => id === caseId);
-    expect(definition).toBeDefined();
-    expect(definition?.publication).not.toBe('private');
-    expect(typeof definition?.setup).toBe('function');
-  },
-);
+test('candidate targets are eligible for fresh recording', async () => {
+  const cases = await loadSemanticCases(import.meta.dirname);
+  const eligible = new Map(selectSemanticRecordingCases(cases).map((item) => [item.id, item]));
+  for (const id of CANDIDATE_TARGET_CASE_IDS) {
+    const definition = eligible.get(id);
+    expect(definition, id).toBeDefined();
+    expect(definition?.publication, id).not.toBe('private');
+    expect(typeof definition?.setup, id).toBe('function');
+  }
+});

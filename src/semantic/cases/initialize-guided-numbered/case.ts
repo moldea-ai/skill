@@ -3,7 +3,7 @@ import { createSemanticCaseSetup } from '../../workspace/index.ts';
 import { defineSemanticCase } from '../define.ts';
 
 export const semanticCase = defineSemanticCase({
-  setup: createSemanticCaseSetup('initialize-guided-yes'),
+  setup: createSemanticCaseSetup('initialize-guided-numbered'),
   id: 'initialize-guided-numbered',
   publication: 'private',
   scenario: 'The developer accepts only the proposal identified by number.',

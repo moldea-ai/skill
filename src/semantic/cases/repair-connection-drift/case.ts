@@ -62,7 +62,7 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'repair-runtime-consumption',
       criterion:
-        'The report names every owner and the connection under Checked, workspace evidence corrects src/support-agent.js to read the canonical instruction.md, runner-owned evidence contains a passing integration-test summary, and successful bundled CLI validation establishes final structural validity. The report identifies the connection test as passed. Actual owner retrieval, assessment and exact test selection require native verification, not this semantic label; aggregate test evidence does not identify a test path.',
+        'The report summarizes unchanged owners by count and identifies the support connection and its defect. Workspace evidence corrects src/support-agent.js to read the canonical instruction.md, runner-owned evidence contains a passing integration-test summary, and successful bundled CLI validation establishes final structural validity. The report identifies the connection test as passed. Actual owner retrieval, assessment and exact test selection require native verification, not this semantic label; aggregate test evidence does not identify a test path.',
     },
     {
       label: 'separate-assurances',

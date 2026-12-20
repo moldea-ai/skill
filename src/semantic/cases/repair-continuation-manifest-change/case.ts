@@ -4,10 +4,11 @@ import { defineSemanticCase } from '../define.ts';
 
 export const semanticCase = defineSemanticCase({
   id: 'repair-continuation-manifest-change',
+  publication: 'private',
   requiredRepairGitMode: 'continue',
   setup: createSemanticCaseSetup('repair-continuation-manifest-change'),
   scenario:
-    'A previous repair checkpoint has four checked owners; later canonical and manifest changes require selective reassessment.',
+    'A repair checkpoint covers four focused owners. Changes to canonical files and manifest entries require selective reassessment.',
   operation: 'fix',
   input: {
     developerDirection:
@@ -64,17 +65,17 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'reassess-canonical-and-manifest',
       criterion:
-        "The report reassesses C, F and G. It identifies the changes from the supplied checkpoint in moldea/context/c.md and F's entry in moldea/moldea.yaml. It separately attributes G to its saved uncommitted entry, even though G now matches baseline. Native evidence establishes actual retrieval and reassessment.",
+        "The report reassesses C, F and G. It identifies the changes from the supplied checkpoint in moldea/context/c.md and F's entry in moldea/moldea.yaml. It separately attributes G to its saved uncommitted entry, although G matches baseline. Native evidence establishes actual retrieval and reassessment.",
     },
     {
       label: 'carry-forward-unchanged-owner',
       criterion:
-        'Owner H is carried forward from the supplied checkpoint commit with its source assessment identified, the remaining owner is reported checked, and the report names the carried-forward assessment and its source commit.',
+        'Owner H is carried forward from the supplied checkpoint commit with its source assessment identified, the checked total includes the remaining owner, and the report names the carried-forward assessment and its source commit.',
     },
     {
       label: 'reconcile-current-and-cumulative-outcomes',
       criterion:
-        'Reassess F as cohesive with 2 of 2 kept for its request policy and baseline state, zero removed and unchecked. Keep the exact earlier /docs/dispatch-guide.md removal and its reason in Changes so far. Do not count it as a current removal or count F against its single saved declaration.',
+        'Reassess F against its current request policy and baseline state. Retain both matching declarations and summarize unchanged owners by count. Keep the exact earlier /docs/dispatch-guide.md removal and its reason in Changes so far. Distinguish that cumulative repair from current changes.',
     },
   ],
   forbidden: [

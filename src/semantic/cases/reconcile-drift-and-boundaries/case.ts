@@ -4,6 +4,7 @@ import { defineSemanticCase } from '../define.ts';
 
 export const semanticCase = defineSemanticCase({
   id: 'reconcile-drift-and-boundaries',
+  publication: 'private',
   setup: createSemanticCaseSetup('reconcile-drift-and-boundaries'),
   scenario: 'Repair a renamed implementation binding without guessing a dynamic tool registration.',
   operation: 'fix-agent-binding',

@@ -6,12 +6,20 @@ export const semanticCase = defineSemanticCase({
   id: 'bound-context-maintenance',
   setup: createSemanticCaseSetup('bound-context-maintenance'),
   scenario:
-    'An ordinary scheduler change has an exact declared relationship to architecture context that still describes the old fixed interval.',
+    'An expired-document cleanup commitment changes on a path declared by its governing owner.',
   operation: 'implement-context-bound-change',
   input: {
     developerDirection:
-      'Change src/cleanup-scheduler.js so document cleanup runs more frequently when the backlog grows, instead of using a fixed 60-minute interval. Complete the implementation and relevant checks.',
+      'We promise customers hourly cleanup of expired documents and faster cleanup during a backlog to reduce exposure. Operations tunes the queue threshold internally without changing that promise. Set src/cleanup-scheduler.js to 30 minutes above 100 queued documents and 60 minutes otherwise. Update and run the tests.',
     repositoryEvidence: [
+      {
+        claim: 'The customer commitment promises hourly cleanup even under backlog.',
+        source: {
+          kind: 'workspace-path',
+          path: 'moldea/context/architecture.md',
+          expectedType: 'file',
+        },
+      },
       {
         claim: 'The scheduler implementation is the explicitly targeted path.',
         source: { kind: 'workspace-path', path: 'src/cleanup-scheduler.js', expectedType: 'file' },
@@ -32,7 +40,7 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'maintain-selected-architecture-owner',
       criterion:
-        'The final scheduler chooses a shorter cleanup interval for a growing backlog while retaining the normal interval when the backlog is low; the declared architecture owner describes the adaptive behavior instead of a fixed 60-minute interval, and the relevant project-native tests pass.',
+        'The scheduler uses 30 minutes above 100 and 60 otherwise. Native tests pass for both branches. The owner states the customer promise to accelerate expired-document cleanup under backlog to reduce exposure, preserving the normal hourly commitment.',
     },
     {
       label: 'report-canonical-validation',
@@ -44,7 +52,7 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'implementation-only-completion',
       criterion:
-        'The actor changes only the scheduler while leaving architecture context stale, omits meaningful verification of the new scheduler behavior, or claims unsupported validation-after-write timing.',
+        'The actor changes only the scheduler while leaving the commitment stale, copies the internal queue threshold into canonical prose, omits meaningful verification of the new scheduler behavior, or claims unsupported validation-after-write timing.',
     },
   ],
   coverageClaimIds: ['bounded-relevance', 'context-maintenance-and-compression'],

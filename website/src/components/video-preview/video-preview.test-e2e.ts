@@ -7,7 +7,7 @@ const previews = [
   {
     route: '/',
     id: 'home-skill-film-video',
-    title: 'How moldea brings project rules to coding agents',
+    title: 'How moldea brings project context to coding agents',
     triggerLabel: 'Watch the Skill film (3:15)',
     cover: 'project-rules',
     videoId: 'Zqz1Igu38I0',

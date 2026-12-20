@@ -549,7 +549,7 @@ export const createWebsiteModel = (
       ...createSearchRecords(documents),
       {
         description:
-          'See how moldea keeps saved project rules connected to code and checks them again.',
+          'See how moldea keeps saved project context connected to code and checks it again.',
         route: EVIDENCE_ROUTE,
         searchText: normalizeSearchText(
           'Evidence testing evaluation semantic behavior projects proof',

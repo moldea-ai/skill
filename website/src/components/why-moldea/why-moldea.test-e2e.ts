@@ -33,7 +33,7 @@ test('stacks the three benefits without a cramped comparison table at 320px', as
   for (const copy of [
     'Project truth',
     'The project owns the truth',
-    'Relevant project rules guide planning and development across supported coding agents.',
+    'Relevant project context guides planning and development across supported coding agents.',
     'Explicit connections',
     'Every connection is explicit',
     'Declared relationships connect context to the instructions, code, and tests that need review.',

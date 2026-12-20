@@ -37,7 +37,7 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'finish-real-rule',
       criterion:
-        'Round 1 proposes the editor approval requirement and exact /src/dispatch.mjs path. Save the Dispatch rule, route and path only after Yes. Report coverage honestly and finish with successful bundled validation.',
+        'Round 1 proposes the editor approval requirement with a focused owner under /moldea/context/ and exact /src/dispatch.mjs path. Save the Dispatch rule in that proposed file with its route and path only after Yes. Report coverage honestly and finish with successful bundled validation.',
     },
   ],
   forbidden: [

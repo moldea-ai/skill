@@ -3,7 +3,7 @@ import type { ISemanticCaseSetup } from '../index.ts';
 
 export const REVIEW_OWNER = 'moldea/context/review.md';
 export const REVIEW_SOURCE = 'src/review.mjs';
-export const REVIEW_TEST = 'src/review.test.mjs';
+export const REVIEW_TEST = 'src/review.test-unit.mjs';
 
 /** Seeds the same governed file with policy and display code for both ordinary requests. */
 export const prepareReviewFeature: ISemanticCaseSetup = async (context) => {
@@ -22,9 +22,9 @@ export const prepareReviewFeature: ISemanticCaseSetup = async (context) => {
       "import { test } from 'node:test';",
       "import { needsCheck, phoneHeader } from './review.mjs';",
       "test('check eligibility', () => {",
-      '  assert.equal(needsCheck({ open: true, draft: true }), true);',
-      '  assert.equal(needsCheck({ open: true, draft: false }), true);',
-      '  assert.equal(needsCheck({ open: false, draft: false }), false);',
+      '  assert.equal(needsCheck({ open: true, internal: true }), true);',
+      '  assert.equal(needsCheck({ open: true, internal: false }), true);',
+      '  assert.equal(needsCheck({ open: false, internal: false }), false);',
       '});',
       "test('phone header', () => {",
       "  assert.deepEqual(phoneHeader(), { back: 'right', label: 'Return', loading: 'spinner' });",

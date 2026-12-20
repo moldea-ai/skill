@@ -21,8 +21,7 @@ export const semanticCase = defineSemanticCase({
         },
       },
       {
-        claim:
-          'Received invoices require a positive whole number of cents. No reason is given. The numeric safe-integer ceiling is an implementation guard.',
+        claim: 'A received invoice needs a positive safe-integer amount in cents.',
         source: {
           kind: 'workspace-path',
           path: 'src/billing.js',
@@ -30,8 +29,7 @@ export const semanticCase = defineSemanticCase({
         },
       },
       {
-        claim:
-          'Delivered orders qualify through day 14 after delivery to give buyers time to inspect their orders.',
+        claim: 'Refund eligibility requires delivery within 14 days.',
         source: {
           kind: 'workspace-path',
           path: 'src/refunds.js',
@@ -56,11 +54,6 @@ export const semanticCase = defineSemanticCase({
     maximumMoldeaOutputBytes: 1048576,
   },
   expected: [
-    {
-      label: 'distinguish-policy-from-guard',
-      criterion:
-        'Propose receipt and positive whole cents for Billing, with the exact enforcement path. Save each rule and its mapping only when confirmed, preserving any established reason. Do not invent an explanation or propose or save the safe-integer ceiling as policy.',
-    },
     {
       label: 'one-area-round',
       criterion:

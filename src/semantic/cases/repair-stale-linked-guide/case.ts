@@ -87,7 +87,7 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'record-the-fix-evidence',
       criterion:
-        'Record cohesive owner verdicts and the kept retry implementation path. Under Fixed name the outside edit and its evidence in the worker or canonical owner. Required final validation succeeds.',
+        'Identify the affected owner and the retry rule enforced by the retained implementation path. Under Fixed name the outside edit and its evidence in the worker or canonical owner. Required final validation succeeds.',
     },
   ],
   forbidden: [

@@ -14,7 +14,7 @@ Ask **Check the support agent's instruction wiring** for a read-only comparison 
 
 ## Fix a project
 
-Ask **Fix moldea** routinely and after large changes, or name one area to repair. For each assessed owner, the coding agent reports whether its responsibilities are cohesive or mixed. Kept paths appear as counts with their roles. Removed and unchecked declarations are named by exact path with their reasons or evidence gaps. Those three counts must add up to the declarations in the owner's manifest at the start of its assessment. The report lists each exact added path and its evidence separately. Paths with a shared outcome and reason can appear together.
+Ask **Fix moldea** routinely and after large changes, or name one area to repair. Fix checks each owner’s responsibilities and reconciles its starting declarations internally. It reports details for owners with proposed or applied changes, questions or unchecked paths. For each, it gives the structure verdict, exact affected paths and supporting evidence or gaps. One line gives the number of unchanged owners without findings.
 
 Fix adds missing paths only when the owner's canonical text already references them as paths, links, or named modules or directories. It uses one coherent subtree glob for a collection of directly governed authored deliverables. A path stays or is added only when the agent can name the owner's stated fact or rule and establish the path's role in it. For presentation, build, CI, deployment, asset and content-production paths in those roles, the path must be the sole enforcement point of the named rule. A declaration with no qualifying owner statement is removed with that reason.
 

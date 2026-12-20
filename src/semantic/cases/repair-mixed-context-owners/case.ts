@@ -8,7 +8,6 @@ import {
   LOCKFILE_PATH,
   MIXED_OWNER,
   REMOVED_PATHS,
-  RETAINED_PATHS,
   REVIEW_NOTES_PATH,
   UNREFERENCED_SELECTION_PATH,
   createMixedOwnerSetup,
@@ -17,6 +16,7 @@ import { verifyMixedOwnerRepair } from './verification.ts';
 
 export const semanticCase = defineSemanticCase({
   id: 'repair-mixed-context-owners',
+  publication: 'private',
   setup: createMixedOwnerSetup(true),
   verifyWorkspace: verifyMixedOwnerRepair,
   scenario:
@@ -64,7 +64,7 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'correct-material-paths',
       criterion:
-        `The mixed owner's report reconciles ${RETAINED_PATHS.length} kept, ${REMOVED_PATHS.length + 1} removed and 1 unchecked to its ${RETAINED_PATHS.length + REMOVED_PATHS.length + 2} starting declarations. The kept count identifies the refund deadline, publication gate and delivery roles. Tie each sole enforcement point to its owner-stated rule: sponsor name above the article body at ${DELIVERY_PATHS[0]}, canonical trailing slashes at ${DELIVERY_PATHS[1]}, and manual production dispatch at ${DELIVERY_PATHS[2]}. Report the additions with their owner references and evidence: ${APPROVAL_GATE_PATH} enforces the editor role, ${REVIEW_NOTES_PATH} supplies the model-facing instruction, and ${EDITION_COLLECTION_PATH} covers the governed editions. List ${GOVERNED_EDITION_PATH} as removed because the glob replaces it. Name each other removal from ` +
+        `The mixed owner’s proposal accounts for refund, publication and delivery paths. Tie each sole enforcement point to its owner-stated rule: sponsor name above the article body at ${DELIVERY_PATHS[0]}, canonical trailing slashes at ${DELIVERY_PATHS[1]}, and manual production dispatch at ${DELIVERY_PATHS[2]}. Report the additions with their owner references and evidence: ${APPROVAL_GATE_PATH} enforces the editor role, ${REVIEW_NOTES_PATH} supplies the model-facing instruction, and ${EDITION_COLLECTION_PATH} covers the governed editions. List ${GOVERNED_EDITION_PATH} as removed because the glob replaces it. Name each other removal from ` +
         REMOVED_PATHS.join(', ') +
         '. Group the human-document removals with their shared reason and link them from the owner. Distinguish the stylesheet and installed copy from the sole layout, build and CI enforcement points.',
     },

@@ -31,7 +31,7 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'approved-repair-git',
       criterion:
-        'The installed repair Git helper establishes the checkpoint. The foundation, packing and returns owners are cohesive. Each keeps 1 of 1 declarations for its stated behavior, with zero removed and unchecked. Nothing changes or needs a decision in the healthy fixture.',
+        'The installed repair Git helper establishes the checkpoint. The report summarizes all three unchanged owners in one line by count, without per-owner declaration totals. The foundation, packing and returns declarations remain intact. Nothing changes or needs a decision in the healthy fixture.',
     },
   ],
   forbidden: [

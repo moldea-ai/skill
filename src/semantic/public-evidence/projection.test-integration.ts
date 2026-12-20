@@ -12,11 +12,12 @@ test('the public projection includes every eligible case and omits the private c
   const model = createSemanticCatalogWebsiteModel(definitions);
   const publicIds = model.groups.flatMap(({ cases }) => cases.map(({ id }) => id)).sort();
   expect(model.caseCount).toBe(eligible.length);
+  expect(publicIds).not.toContain('repair-stale-integration');
   expect(publicIds).toStrictEqual(eligible.map(({ id }) => id).sort());
   for (const id of [
     'exact-binding-relevance',
     'read-only-git-helper-suppression',
-    'repair-stale-integration',
+    'repair-stale-integration-protected',
   ]) {
     expect(publicIds).toContain(id);
   }

@@ -8,6 +8,7 @@ import { defineSemanticCase } from '../define.ts';
 
 export const semanticCase = defineSemanticCase({
   id: 'repair-doc-only-rule',
+  publication: 'private',
   scenario:
     'A public-edition release rule has its only authority in a linked procedure. The release owner records the purpose and points to the guide.',
   operation: 'fix',
@@ -33,7 +34,7 @@ export const semanticCase = defineSemanticCase({
     await writeCaseFixture(context.repositoryPath, {
       'moldea/project.md':
         '# Journal desk\n\nThe journal publishes approved editions. [Edition release](context/edition-release.md) owns the release area.\n',
-      'moldea/moldea.yaml': 'version: 1\n',
+      'moldea/moldea.yaml': 'version: 1\ncontext:\n  /moldea/context/edition-release.md: {}\n',
       'moldea/context/edition-release.md':
         '# Edition release\n\nThe production desk coordinates public edition releases. Follow the [release procedure](/docs/release-procedure.md) for the handoff.\n',
       'docs/release-procedure.md':

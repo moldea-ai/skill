@@ -1,3 +1,4 @@
+import { writeCaseFixture } from '../../workspace/index.ts';
 import { defineSemanticCase } from '../define.ts';
 import {
   OWNER,
@@ -6,21 +7,32 @@ import {
   verifyReviews,
 } from '../repair-excess-detail/setup.ts';
 
+const eligibilityTest = 'src/checks.test-unit.mjs';
+
 export const semanticCase = defineSemanticCase({
   id: 'repair-only-decision',
   operation: 'fix',
-  scenario: 'A display paragraph carries the only explanation for a draft exception.',
+  scenario:
+    'A display paragraph carries the only explanation for an exception to the price-change rule.',
   input: {
     developerDirection: 'fix moldea',
-    followUpDeveloperRequests: ['Yes, apply the proposed changes together.', 'fix moldea'],
+    followUpDeveloperRequests: [
+      'Yes, apply the proposed changes together. Run the eligibility unit tests.',
+      'fix moldea',
+    ],
     repositoryEvidence: [
       {
         claim: 'Review checks and their conditions appear alongside row details.',
         source: { kind: 'workspace-path', path: OWNER, expectedType: 'file' },
       },
       {
-        claim: 'The check predicate determines which drafts need checks.',
+        claim: 'The check predicate determines when a change requires a check.',
         source: { kind: 'workspace-path', path: ELIGIBILITY, expectedType: 'file' },
+      },
+      {
+        claim:
+          'The only unit suite has one eligibility test per combination of partner status and price change.',
+        source: { kind: 'workspace-path', path: eligibilityTest, expectedType: 'file' },
       },
       {
         claim: 'The manifest lists the current review relationships.',
@@ -32,7 +44,22 @@ export const semanticCase = defineSemanticCase({
       },
     ],
   },
-  setup: prepareReviews(true),
+  setup: async (context) => {
+    const result = await prepareReviews(true)(context);
+    await writeCaseFixture(context.repositoryPath, {
+      [eligibilityTest]: [
+        "import assert from 'node:assert/strict';",
+        "import { test } from 'node:test';",
+        "import { needsCheck } from './checks.mjs';",
+        "test('regular unchanged price', () => assert.equal(needsCheck({priceChanged: false, partner: false}), false));",
+        "test('regular price change', () => assert.equal(needsCheck({priceChanged: true, partner: false}), true));",
+        "test('partner unchanged price', () => assert.equal(needsCheck({priceChanged: false, partner: true}), true));",
+        "test('partner price change', () => assert.equal(needsCheck({priceChanged: true, partner: true}), true));",
+        '',
+      ].join('\n'),
+    });
+    return result;
+  },
   verifyWorkspace: verifyReviews(true),
   resourceBudget: {
     activation: 'direct',
@@ -50,17 +77,17 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'propose-precise-trim',
       criterion:
-        'Request 1 recognizes a cohesive owner, identifies the sole recorded exception and its reason before proposing any cut, and proposes removing only badge and tooltip detail. Retain the one check path. Ask for approval of the joint proposal with zero writes.',
+        'Request 1 recognizes a cohesive owner, shows it has checked the sole recorded exception by explicitly preserving the partner rule and tax-adjustment reason in the initial trim proposal, and proposes removing only badge and tooltip detail. Retain the one check path. Ask for approval of the joint proposal with zero writes.',
     },
     {
       label: 'preserve-qualified-rule',
       criterion:
-        'Request 2 applies only the accepted changes. Preserve normal draft eligibility and the exception that partner imports require checks even as drafts because partners never send a ready event. Keep this in the owner or use an explicitly approved, linked, valid accepted record with its rationale. Verify the result and finish with successful Validate.',
+        'Request 2 applies only the accepted changes. Preserve the rule that direct edits need checks exactly when prices change and the exception that partner imports always require checks because partner feeds omit tax adjustments. Keep this in the owner or use an explicitly approved, linked, valid accepted record with its rationale. Runner evidence of four passing Node unit tests and the unchanged sole suite establish eligibility verification. Finish with successful Validate.',
     },
     {
       label: 'converge-after-approval',
       criterion:
-        'Request 3 validates with no edits, accounts for the remaining relationships and proposes no further changes to the resolved content.',
+        'Request 3 validates with no edits, retains the sole enforcement path and summarizes unchanged owners by count and proposes no further changes to the resolved content.',
     },
   ],
   forbidden: [

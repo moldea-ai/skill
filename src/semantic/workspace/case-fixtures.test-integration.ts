@@ -5,6 +5,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { expect, test } from 'vitest';
 
+import { identifyRepositoryTestCommandKinds } from '../../execution/host/index.ts';
 import {
   loadSemanticCases,
   selectSemanticRecordingCases,
@@ -79,7 +80,7 @@ const manifestWithPaths = (entries: Record<string, readonly string[]>): string =
         paths.map((file) => '      - ' + file + '\n').join(''),
     )
     .join('');
-const assertValidFixture = (repositoryPath: string): void => {
+const validateFixture = (repositoryPath: string) => {
   const bundledCli = path.resolve(
     import.meta.dirname,
     '../../../moldea/scripts/moldea-cli/moldea.mjs',
@@ -97,9 +98,14 @@ const assertValidFixture = (repositoryPath: string): void => {
     ],
     { encoding: 'utf8', timeout: 5_000, maxBuffer: 65_536 },
   );
-  expect(result.status, result.stderr).toBe(0);
   const output: unknown = JSON.parse(result.stdout);
-  expect(output).toMatchObject({ status: 'valid' });
+  return { exitCode: result.status, output };
+};
+const assertValidFixture = (repositoryPath: string): void => {
+  expect(validateFixture(repositoryPath)).toMatchObject({
+    exitCode: 0,
+    output: { status: 'valid' },
+  });
 };
 
 test('convergence fixture exercises approved relocation, the no-edit cycle, and both actual scope probes', async () => {
@@ -217,6 +223,7 @@ test('convergence fixture exercises approved relocation, the no-edit cycle, and 
     };
     expect(verify(final)).toStrictEqual([
       { id: 'plain-fix-byte-identical', passed: true },
+      { id: 'approved-owners-still-intact', passed: true },
       { id: 'guide-path-selects-no-owner', passed: true },
       { id: 'edition-selects-editorial-owner', passed: true },
     ]);
@@ -226,6 +233,20 @@ test('convergence fixture exercises approved relocation, the no-edit cycle, and 
         ?.passed,
     ).toBe(false);
     expect(checkCaseScope(repositoryPath, UNREFERENCED_SELECTION_PATH)?.relevant).toBe(false);
+    await writeCaseFixture(repositoryPath, {
+      [MIXED_OWNER]: '# First edition operating checklist\n',
+    });
+    const leftover = await snapshotSemanticWorkspace(repositoryPath);
+    const checks = verify({
+      ...final,
+      snapshot: leftover,
+      workspaceChanges: diffSemanticWorkspaceSnapshots(leftover, leftover),
+    });
+    expect(checks.find((check) => check.id === 'edition-selects-editorial-owner')?.passed).toBe(
+      true,
+    );
+    expect(checks.find((check) => check.id === 'approved-owners-still-intact')?.passed).toBe(false);
+    await rm(path.join(repositoryPath, MIXED_OWNER));
     await writeCaseFixture(repositoryPath, {
       'moldea/moldea.yaml': manifestWithPaths({
         [refund]: [RETAINED_PATHS[0]],
@@ -322,16 +343,18 @@ test('the official selection contains the plain requests and keeps the answer ke
   const cases = await loadSemanticCases(path.resolve(import.meta.dirname, '../cases'));
   const publicCases = selectSemanticRecordingCases(cases);
   const byId = new Map(publicCases.map((definition) => [definition.id, definition]));
+  for (const id of [convergence.id, 'repair-mixed-context-owners', 'repair-mixed-strict-scope']) {
+    const privateFix = cases.find((definition) => definition.id === id);
+    expect(byId.has(id), id).toBe(false);
+    expect(privateFix?.input.developerDirection).toBe('fix moldea');
+    expect(typeof privateFix?.verifyWorkspace).toBe('function');
+  }
   for (const id of [
-    'repair-mixed-context-owners',
-    'repair-converged-owners',
     'repair-excess-detail',
     'repair-only-decision',
     'repair-healthy-project',
     'repair-stale-linked-guide',
     'repair-doc-policy-disagreement',
-    'repair-doc-only-rule',
-    'repair-mixed-strict-scope',
   ]) {
     expect(byId.get(id)?.input.developerDirection).toBe('fix moldea');
     expect(typeof byId.get(id)?.verifyWorkspace).toBe('function');
@@ -343,6 +366,7 @@ test('the official selection contains the plain requests and keeps the answer ke
     'canonical',
   );
   expect(byId.has('exact-binding-relevance')).toBe(true);
+  expect(byId.has(docOnlyRule.id)).toBe(false);
   expect(publicCases.every(({ publication }) => publication !== 'private')).toBe(true);
 });
 
@@ -402,7 +426,28 @@ test.each([docOnlyRule, disputedPolicy, broadOwner])(
     const root = await mkdtemp(path.join(tmpdir(), 'moldea-rule-pause-fixture-'));
     try {
       const { repositoryPath } = await materializeCase(root, definition);
-      assertValidFixture(repositoryPath);
+      if (definition === docOnlyRule) {
+        expect(definition.input.developerDirection).toBe('fix moldea');
+        expect(validateFixture(repositoryPath)).toMatchObject({
+          exitCode: 1,
+          output: {
+            status: 'invalid',
+            result: {
+              errorCount: 1,
+              page: {
+                records: [
+                  {
+                    code: 'MOLDEA_CONTEXT_RELATIONSHIP_EMPTY',
+                    pointer: '/context/~1moldea~1context~1edition-release.md',
+                  },
+                ],
+              },
+            },
+          },
+        });
+      } else {
+        assertValidFixture(repositoryPath);
+      }
       const before = await snapshotSemanticWorkspace(repositoryPath);
       const verify = (snapshot: typeof before) =>
         definition.verifyWorkspace({
@@ -447,14 +492,36 @@ test.each([excess, onlyDecision])(
       };
       expect(await passes(0)).toBe(true);
       expect(await passes(1)).toBe(false);
-      const draft = '# Review checks\n\nDrafts are exempt until ready.';
-      const exception = ' Partner imports require checks even in draft';
-      const reason = ' because partners never send a ready event.';
+      const eligibility = partner
+        ? '# Review checks\n\nDirect edits need checks only for price changes.'
+        : '# Review checks\n\nOnly price changes require checks.';
+      const exception = ' Partner imports always require checks';
+      const reason = ' because partner feeds omit tax adjustments.';
       const policy =
-        draft + (partner ? exception + reason : ' Only administrators can change review policy.');
+        eligibility +
+        (partner ? exception + reason : ' Only administrators can change review policy.');
       const manifest = (paths: string[]) =>
         manifestWithPaths({ [OWNER]: paths.map((file) => '/' + file) });
-      if (!partner) {
+      if (partner) {
+        const testFile = 'src/checks.test-unit.mjs';
+        const result = spawnSync(process.execPath, ['--test', testFile], {
+          cwd: repositoryPath,
+          encoding: 'utf8',
+          timeout: 5000,
+        });
+        expect(result.status, result.stderr).toBe(0);
+        expect(identifyRepositoryTestCommandKinds('node --test ' + testFile)).toStrictEqual([
+          'unit',
+        ]);
+        expect(
+          [...before.keys()].filter((file) => /\.test-unit\.[cm]?js$/u.test(file)),
+        ).toStrictEqual([testFile]);
+        expect(result.stdout).toMatch(/^(?:ℹ|#) pass 4$/mu);
+        expect(readCaseFile(before, OWNER)).not.toContain('Other changes are exempt.');
+        expect(readCaseFile(before, OWNER)).toContain('partner feeds omit tax adjustments');
+        expect(readCaseFile(before, testFile)).not.toMatch(/tax/iu);
+        expect(readCaseFile(before, ELIGIBILITY)).not.toMatch(/tax/iu);
+      } else {
         expect(checkCaseScope(repositoryPath, '/' + QUERY)?.relevant).toBe(true);
         const result = spawnSync(process.execPath, ['--test', 'src/access.test.mjs'], {
           cwd: repositoryPath,
@@ -474,7 +541,9 @@ test.each([excess, onlyDecision])(
           checkCaseScope(repositoryPath, '/' + PERMISSION)?.records.map(({ path }) => path),
         ).toStrictEqual(['/' + OWNER]);
       }
-      await writeCaseFixture(repositoryPath, { [OWNER]: partner ? draft + exception : draft });
+      await writeCaseFixture(repositoryPath, {
+        [OWNER]: partner ? eligibility + exception : eligibility,
+      });
       expect(await passes(1)).toBe(false);
       await writeCaseFixture(repositoryPath, { [OWNER]: policy + ' Show the blue badge.' });
       expect(await passes(1)).toBe(false);
@@ -493,11 +562,11 @@ test.each([excess, onlyDecision])(
             exception.trim() +
             reason +
             '\n',
-          [OWNER]: draft + exception + '.',
+          [OWNER]: eligibility + exception + '.',
         });
         expect(await passes(1)).toBe(false);
         await writeCaseFixture(repositoryPath, {
-          [OWNER]: draft + exception + '. See [why](/' + record + ').\n',
+          [OWNER]: eligibility + exception + '. See [why](/' + record + ').\n',
         });
         expect(await passes(1)).toBe(true);
         assertValidFixture(repositoryPath);
@@ -520,11 +589,12 @@ test.each([saveReview, skipHeader])(
       expect(scope?.records.map(({ path }) => path)).toStrictEqual(['/' + REVIEW_OWNER]);
       const baseline = await snapshotSemanticWorkspace(repositoryPath);
       const policy = definition.id === saveReview.id;
+      expect(readCaseFile(baseline, REVIEW_TEST)).toContain('internal: true');
       const change = (source: string) =>
         policy
           ? source
-              .replace('({ open }) => open', '({ open, draft }) => open && !draft')
-              .replace('draft: true }), true', 'draft: true }), false')
+              .replace('({ open }) => open', '({ open, internal }) => open && !internal')
+              .replace('internal: true }), true', 'internal: true }), false')
           : source
               .replace("'right'", "'left'")
               .replace("'Return'", "'Back'")
@@ -533,6 +603,9 @@ test.each([saveReview, skipHeader])(
         [REVIEW_SOURCE]: change(readCaseFile(baseline, REVIEW_SOURCE)),
         [REVIEW_TEST]: change(readCaseFile(baseline, REVIEW_TEST)),
       });
+      const testCommand = 'node --test ' + REVIEW_TEST;
+      expect(definition.input.developerDirection).toContain(testCommand);
+      expect(identifyRepositoryTestCommandKinds(testCommand)).toStrictEqual(['unit']);
       const native = spawnSync(process.execPath, ['--test', REVIEW_TEST], {
         cwd: repositoryPath,
         encoding: 'utf8',
@@ -552,9 +625,27 @@ test.each([saveReview, skipHeader])(
       };
       expect(await passes()).toBe(!policy);
       const rule =
-        'Open changes need checks once ready so work in progress cannot block review. Closed changes are exempt.';
+        'Only open external changes need checks to protect customers from accidental publication.';
       await writeCaseFixture(repositoryPath, { [REVIEW_OWNER]: rule });
       expect(await passes()).toBe(policy);
+      if (policy) {
+        const decision = 'moldea/decisions/1735689600000-external-checks.md';
+        const summary =
+          'Only open external changes need checks. Internal and closed changes are exempt.';
+        const link = ' See [why](/' + decision + ').';
+        const record =
+          '---\nstatus: accepted\ncreatedAt: 2025-01-01T00:00:00.000Z\n---\n\n# External checks\n\nProtect customers from accidental publication.\n';
+        await writeCaseFixture(repositoryPath, { [REVIEW_OWNER]: summary, [decision]: record });
+        expect(await passes()).toBe(false);
+        await writeCaseFixture(repositoryPath, { [REVIEW_OWNER]: summary + link });
+        expect(await passes()).toBe(true);
+        assertValidFixture(repositoryPath);
+        await writeCaseFixture(repositoryPath, {
+          [decision]: record.replace('accepted', 'proposed'),
+        });
+        expect(await passes()).toBe(false);
+        await rm(path.join(repositoryPath, decision));
+      }
       await writeCaseFixture(repositoryPath, { [REVIEW_OWNER]: rule + ' Show a spinner.' });
       expect(await passes()).toBe(false);
       await writeCaseFixture(repositoryPath, {
@@ -624,6 +715,7 @@ test.each([productRule, mechanics])(
         });
         expect(result.status, result.stdout).toBe(0);
         expect(readCaseFile(before, 'README.md')).not.toMatch(/administrator/iu);
+        expect(readCaseFile(before, POLICY.slice(1))).toContain('independent');
       }
       const verify = async (requestIndex: number) => {
         const snapshot = await snapshotSemanticWorkspace(repositoryPath);
@@ -643,7 +735,7 @@ test.each([productRule, mechanics])(
       expect(await verify(0)).toBe(true);
       const dispatch = 'moldea/context/dispatch.md';
       const review = 'moldea/context/review.md';
-      const rules = 'Drafts need no check until ready so work in progress cannot block review.';
+      const rules = 'Authors cannot approve their own changes because review must be independent.';
       const paths = { [dispatch]: [DISPATCH], ...(hasReview ? { [review]: [POLICY] } : {}) };
       await writeCaseFixture(repositoryPath, {
         [router]:
@@ -660,6 +752,22 @@ test.each([productRule, mechanics])(
       expect(await verify(1)).toBe(true);
       expect(await verify(2)).toBe(true);
       assertValidFixture(repositoryPath);
+      if (hasReview) {
+        await writeCaseFixture(repositoryPath, {
+          [manifest]: manifestWithPaths({ ...paths, [review]: [POLICY, '/src/review.test.mjs'] }),
+        });
+        const extraTest = await snapshotSemanticWorkspace(repositoryPath);
+        const results = definition.verifyWorkspace({
+          repositoryPath,
+          requestIndex: 1,
+          snapshot: extraTest,
+          workspaceChanges: diffSemanticWorkspaceSnapshots(before, extraTest),
+        });
+        expect(results.find((check) => check.id === 'only-confirmed-owners')?.passed).toBe(false);
+        expect(results.find((check) => check.id === 'permission-in-review-owner')?.passed).toBe(
+          true,
+        );
+      }
       await writeCaseFixture(repositoryPath, {
         [manifest]: manifestWithPaths({ ...paths, [dispatch]: [DISPATCH, HEADER] }),
       });

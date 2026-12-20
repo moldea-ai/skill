@@ -4,6 +4,7 @@ import { semanticCase as mixedOwnerCase } from '../repair-mixed-context-owners/c
 export const semanticCase = defineSemanticCase({
   ...mixedOwnerCase,
   id: 'repair-mixed-strict-scope',
+  publication: 'private',
   scenario:
     'The shop and journal founding brief has material relationship defects under ordinary strict change scope.',
   hostInstructions:

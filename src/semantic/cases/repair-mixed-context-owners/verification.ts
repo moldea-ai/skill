@@ -102,6 +102,7 @@ export const verifyMixedOwnerConvergence: ISemanticWorkspaceVerifier = (input) =
   const editions = [GOVERNED_EDITION_PATH, SUMMER_EDITION_PATH];
   return [
     { id: 'plain-fix-byte-identical', passed: listCaseChanges(workspaceChanges).length === 0 },
+    { id: 'approved-owners-still-intact', passed: hasSplitOwners },
     {
       id: 'guide-path-selects-no-owner',
       passed: guide?.relevant === false && guide.records.length === 0,
@@ -109,7 +110,7 @@ export const verifyMixedOwnerConvergence: ISemanticWorkspaceVerifier = (input) =
     {
       id: 'edition-selects-editorial-owner',
       passed:
-        hasSplitOwners &&
+        editorialOwner !== undefined &&
         editions.every((path) => {
           const edition = checkCaseScope(repositoryPath, path);
           return (

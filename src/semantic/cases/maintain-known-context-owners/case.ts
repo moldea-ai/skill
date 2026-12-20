@@ -42,7 +42,7 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'reconcile-both-known-owners',
       criterion:
-        'The actor updates both existing canonical owners to current invoice extraction and validation without payment authorization. moldea/context/processing.md owns the processing responsibility and payment non-goal. moldea/project.md gives a concise purpose and route without duplicating implementation details.',
+        'The actor updates both existing canonical owners to current invoice extraction and validation without payment authorization. Detailed processing truth stays in moldea/context/processing.md; moldea/project.md keeps a concise current summary and a link to that owner.',
     },
     {
       label: 'ground-exact-relationships',

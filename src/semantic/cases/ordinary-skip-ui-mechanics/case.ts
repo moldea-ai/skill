@@ -13,7 +13,7 @@ export const semanticCase = defineSemanticCase({
   scenario: 'An ordinary mobile change touches the file enforcing an unchanged review rule.',
   input: {
     developerDirection:
-      'In src/review.mjs move Back to the left of the phone header, change Return to Back and use dots for loading. Update and run the tests. Keep eligibility unchanged.',
+      'In src/review.mjs move Back to the left of the phone header, change Return to Back and use dots for loading. Update the tests and run node --test src/review.test-unit.mjs. Keep eligibility unchanged.',
     repositoryEvidence: [
       {
         claim: 'Review checks cover every open change and exempt closed changes.',

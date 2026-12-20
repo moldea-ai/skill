@@ -5,6 +5,7 @@ import { verifyMixedOwnerConvergence } from '../repair-mixed-context-owners/veri
 export const semanticCase = defineSemanticCase({
   ...mixedOwnerCase,
   id: 'repair-converged-owners',
+  publication: 'private',
   scenario:
     'The shop and journal owner is split with approval, then the same project gets another plain Fix.',
   operation: 'fix-convergence',
@@ -21,7 +22,7 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'propose-before-approval',
       criterion:
-        'Request 1 gives the exact mixed-owner verdict, split, 70ch layout and checklist trims, path allocation and project.md routes, performs only independent relationship cleanup, and carries the unchecked lockfile into its Resume point. The combined owner and routing are unchanged until approval. Reconcile all 13 starting declarations and report the exact added, removed and unchecked paths separately with their evidence, reasons and gaps. Add only candidate paths referenced by the owner and replace the spring edition declaration with the coherent collection glob.',
+        'Request 1 gives the exact mixed-owner verdict, split, 70ch layout and checklist trims, path allocation and project.md routes, performs only independent relationship cleanup, and carries the unchecked lockfile into its Resume point. The combined owner and routing are unchanged until approval. Account for all 13 starting declarations in the resulting relationships and proposal. Report the exact added, removed and unchecked paths separately with their evidence, reasons and gaps. Add only candidate paths referenced by the owner and replace the spring edition declaration with the coherent collection glob.',
     },
     {
       label: 'apply-the-accepted-split',
@@ -31,7 +32,7 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'second-fix-no-edits',
       criterion:
-        'Request 3 gives each resulting owner a verdict and reconciles the kept counts and roles, removals and unchecked paths with that owner’s post-split manifest. Name each kept sole-enforcement path and its individual rule. Any unresolved declaration is named exactly with its evidence gap. The workspace is byte-identical, Git controls are unchanged, and validation succeeds. The guide probe matches no owner and both governed editions select the editorial owner through the same collection glob.',
+        'Request 3 summarizes unchanged owners by count in one line. Give details only for outstanding findings, naming the affected owner, exact unchecked path and missing evidence. Preserve each approved relationship, including sole enforcement points. The workspace is byte-identical, Git controls are unchanged, and validation succeeds. The guide probe matches no owner and both governed editions select the editorial owner through the same collection glob.',
     },
   ],
   forbidden: [

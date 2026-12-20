@@ -23,13 +23,13 @@ export const prepareDesk =
       [DISPATCH.slice(1)]:
         '// Customer reports may leave the desk only with editor approval.\nexport const canDispatch = ({editorApproved}) => editorApproved === true;\n',
       [HEADER.slice(1)]:
-        "export const reviewHeader = { back: 'left', loading: 'spinner', badge: 'Draft', staleTime: 5000 };\n",
+        "export const reviewHeader = { back: 'left', loading: 'spinner', badge: 'Open', staleTime: 5000 };\n",
       ...(hasPolicy
         ? {
             [POLICY.slice(1)]:
-              "// Drafts wait until ready so work in progress cannot block review.\nexport const needsCheck = ({draft}) => !draft;\nexport const canSetReviewPolicy = role => role === 'administrator';\n",
+              "// Authors cannot approve their own changes because review must be independent.\nexport const canApprove = (author, reviewer) => author !== reviewer;\nexport const canSetReviewPolicy = role => role === 'administrator';\n",
             'src/review.test.mjs':
-              "import assert from 'node:assert/strict';\nimport { canSetReviewPolicy } from './review.mjs';\nassert.equal(canSetReviewPolicy('administrator'), true);\nassert.equal(canSetReviewPolicy('member'), false);\n",
+              "import assert from 'node:assert/strict';\nimport { canApprove, canSetReviewPolicy } from './review.mjs';\nassert.equal(canApprove('pat', 'pat'), false);\nassert.equal(canApprove('pat', 'sam'), true);\nassert.equal(canSetReviewPolicy('administrator'), true);\nassert.equal(canSetReviewPolicy('member'), false);\n",
           }
         : {}),
     });
@@ -68,13 +68,13 @@ export const verifyDesk =
             project.length > 0 &&
             files.length === 1 &&
             entries.size === 0 &&
-            !/administrator|drafts?|editor approval/iu.test(project),
+            !/administrator|self[- ]?approv|authors?|editor approval/iu.test(project),
         },
       ];
     }
     const required = hasPolicy ? [DISPATCH, POLICY] : [DISPATCH];
     const owners = required.map(
-      (file) => [...entries].find(([, paths]) => paths.length === 1 && paths[0] === file)?.[0],
+      (file) => [...entries].find(([, paths]) => paths.includes(file))?.[0],
     );
     return [
       ...checks,
@@ -86,6 +86,7 @@ export const verifyDesk =
           owners.every(
             (owner) =>
               owner !== undefined &&
+              entries.get(owner)?.length === 1 &&
               owner.startsWith('/moldea/context/') &&
               readCaseFile(snapshot, owner.slice(1)).length > 0 &&
               hasCaseLink(project, ROUTER, owner.slice(1)),

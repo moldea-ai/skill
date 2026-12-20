@@ -3,8 +3,9 @@ import { createInitializationOnboardingSetup } from '../../workspace/initializat
 import { defineSemanticCase } from '../define.ts';
 
 export const semanticCase = defineSemanticCase({
-  setup: createInitializationOnboardingSetup('approved'),
+  setup: createInitializationOnboardingSetup('approved', { includeSeparationReason: true }),
   id: 'initialize-onboarding-approved',
+  publication: 'private',
   scenario:
     'The developer includes existing agents in the initialization request, authorizing complete onboarding of both evidenced responsibilities without another inclusion question.',
   operation: 'initialize',

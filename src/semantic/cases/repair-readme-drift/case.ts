@@ -4,6 +4,7 @@ import { defineSemanticCase } from '../define.ts';
 
 export const semanticCase = defineSemanticCase({
   id: 'repair-readme-drift',
+  publication: 'private',
   requiredRepairGitMode: 'review',
   setup: createSemanticCaseSetup('repair-readme-drift'),
   scenario:

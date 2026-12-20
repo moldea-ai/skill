@@ -737,16 +737,24 @@ test('canonical review exposes its actual clarification through the permitted re
 });
 
 test.each([
+  ['initialize-guided-continue', true],
+  ['initialize-guided-progress', true],
+  ['initialize-guided-second-round', true],
+  ['initialize-guided-skip', true],
+  ['initialize-guided-stop', true],
+  ['initialize-guided-unconfirmed', true],
   ['initialize-guided-yes', true],
-  ['maintain-guided-billing', true],
+  ['initialize-guided-numbered', false],
+  ['maintain-guided-billing', false],
   ['plan-context-routed-refund', false],
   ['plan-context-unrouted-refund', false],
-] as const)('%s supplies product evidence only in guided rounds', async (id, guided) => {
+] as const)('%s supplies product evidence only in public guided rounds', async (id, guided) => {
   const { repositoryPath } = await materializeCase(id);
   const billing = readFileSync(join(repositoryPath, 'src/billing.js'), 'utf8');
   const refunds = readFileSync(join(repositoryPath, 'src/refunds.js'), 'utf8');
   assert.match(billing, /Number.isSafeInteger/u);
   assert.equal(billing.includes('positive whole number of cents'), guided);
+  assert.equal(billing.includes('precision loss'), guided);
   assert.equal(refunds.includes('time to inspect'), guided);
 });
 

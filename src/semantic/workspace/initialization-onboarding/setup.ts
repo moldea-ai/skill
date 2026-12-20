@@ -6,7 +6,7 @@ import { ensureDirectory, resolveContainedPath } from '../../../filesystem/index
 import type { ISemanticCaseSetup } from '../../cases/index.ts';
 import { createSemanticCaseSetup } from '../index.ts';
 
-import { COMPLETED_SUPPORT_FILES, ONBOARDING_FILES } from './fixtures.ts';
+import { architectureGuide, COMPLETED_SUPPORT_FILES, ONBOARDING_FILES } from './fixtures.ts';
 
 type IInitializationStage = 'confirmation' | 'approved' | 'confirmed' | 'continuation';
 const PROJECT_FOUNDATION =
@@ -17,10 +17,16 @@ const PROJECT_FOUNDATION =
  * @returns The case setup callback, including the shared tooling mounts and baseline hook.
  */
 export const createInitializationOnboardingSetup =
-  (stage: IInitializationStage): ISemanticCaseSetup =>
+  (
+    stage: IInitializationStage,
+    options?: { includeSeparationReason: boolean },
+  ): ISemanticCaseSetup =>
   async (context) => {
     const result = await createSemanticCaseSetup('explicit-initialization')(context);
-    const files = { ...ONBOARDING_FILES };
+    const files: Record<string, string> = {
+      ...ONBOARDING_FILES,
+      'docs/architecture.md': architectureGuide(options?.includeSeparationReason === true),
+    };
     if (stage === 'confirmed' || stage === 'continuation') {
       files['moldea/project.md'] = PROJECT_FOUNDATION;
       files['moldea/moldea.yaml'] =

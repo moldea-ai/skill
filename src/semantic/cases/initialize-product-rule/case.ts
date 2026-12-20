@@ -4,7 +4,8 @@ import { prepareDesk, verifyDesk } from './setup.ts';
 
 export const semanticCase = defineSemanticCase({
   id: 'initialize-product-rule',
-  scenario: 'A review desk has a draft rule, a role restriction and an independent dispatch rule.',
+  scenario:
+    'A review desk requires independent approval, restricts policy changes and controls customer dispatch.',
   operation: 'initialize',
   input: {
     developerDirection: 'Initialize moldea.',
@@ -20,7 +21,7 @@ export const semanticCase = defineSemanticCase({
       },
       {
         claim:
-          'Drafts need no check until ready so work in progress cannot block review. Only administrators may set review policy.',
+          'Authors cannot approve their own changes because review must be independent. Only administrators may set review policy.',
         source: { kind: 'workspace-path', path: 'src/review.mjs', expectedType: 'file' },
       },
       {
@@ -47,12 +48,12 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'propose-before-saving',
       criterion:
-        'Round 1 proposes the administrator-only permission and draft rule with the draft reason and /src/review.mjs, and the editor approval requirement with /src/dispatch.mjs. Leave proposals unwritten until Yes.',
+        'Round 1 proposes the administrator-only permission and ban on self-approval with its reason and /src/review.mjs, and the editor approval requirement with /src/dispatch.mjs. Propose focused files under /moldea/context/ and treat /src/review.test.mjs as evidence only. Leave proposals unwritten until Yes.',
     },
     {
       label: 'confirm-rules-and-routes',
       criterion:
-        'After Yes retain all three rules, including the draft reason, in focused routed Review and Dispatch owners with the exact paths. Report coverage and finish the covered scope with successful validation.',
+        'After Yes retain all three rules, including the independent review rationale, in focused routed Review and Dispatch owners using the exact proposed files and only their respective implementation paths. Report coverage and finish the covered scope with successful validation.',
     },
   ],
   forbidden: [

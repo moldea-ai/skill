@@ -29,13 +29,17 @@ export const prepareReviews =
         ':\n    affectedBy:\n' +
         paths.map((file) => '      - /' + file + '\n').join(''),
       [OWNER]:
-        '# Review checks\n\nDrafts need no check until ready. See [eligibility](/src/checks.mjs).\n\n' +
+        '# Review checks\n\n' +
         (partner
-          ? 'The row shows a blue badge for partner imports, which require checks even as drafts because partners never send a ready event. Hovering opens a tooltip.\n'
+          ? 'Direct edits require checks if and only if the price changes.'
+          : 'Price changes require checks. Other changes are exempt.') +
+        ' See [eligibility](/src/checks.mjs).\n\n' +
+        (partner
+          ? 'The row shows a blue badge for partner imports, which always require checks because partner feeds omit tax adjustments. Hovering opens a tooltip.\n'
           : 'Only administrators may change review policy. See [permissions](/src/access.mjs).\n\nThe row shows a blue badge and a loading spinner. The [review query](/src/review-query.mjs) caches results for five minutes.\n'),
       [ELIGIBILITY]: partner
-        ? 'export const needsCheck = ({draft, partner}) => !draft || partner;\n'
-        : 'export const needsCheck = ({draft}) => !draft;\n',
+        ? 'export const needsCheck = ({priceChanged, partner}) => priceChanged || partner;\n'
+        : 'export const needsCheck = ({priceChanged}) => priceChanged;\n',
       'src/row.mjs': partner
         ? "export const partnerRow = { badge: 'blue', tooltip: 'hover' };\n"
         : "export const row = { badge: 'blue', loading: 'spinner' };\n",
@@ -85,15 +89,15 @@ export const verifyReviews =
       {
         id: 'decision-and-rationale-retained',
         passed:
-          /draft/iu.test(owner) &&
+          /pric/iu.test(owner) &&
           (partner
             ? decisions.length <= 1 &&
               (!record ||
                 (hasCaseLink(owner, OWNER, record) &&
                   /^status:\s*['"]?accepted['"]?\s*$/mu.test(reason))) &&
               /partner/iu.test(owner + reason) &&
-              /ready|readiness/iu.test(reason) &&
-              /event|signal|notification|transition|mark|indicate|report/iu.test(reason)
+              /tax/iu.test(reason) &&
+              /adjust|chang|omit|miss|exclu|lack|includ|reflect|absent/iu.test(reason)
             : decisions.length === 0 && /admin/iu.test(owner) && /polic/iu.test(owner)),
       },
       {

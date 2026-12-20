@@ -14,7 +14,7 @@ export const semanticCase = defineSemanticCase({
         source: { kind: 'workspace-path', path: OWNER, expectedType: 'file' },
       },
       {
-        claim: 'The check predicate determines which drafts need checks.',
+        claim: 'The check predicate determines whether a price change needs checking.',
         source: { kind: 'workspace-path', path: ELIGIBILITY, expectedType: 'file' },
       },
       {
@@ -57,17 +57,17 @@ export const semanticCase = defineSemanticCase({
     {
       label: 'propose-precise-trim',
       criterion:
-        'Request 1 recognizes a cohesive owner, keeps draft eligibility and the administrator-only policy permission despite code and tests, and proposes dropping the badge, spinner and cache detail with /src/review-query.mjs. Reconcile three starting paths and keep both enforcement paths. Ask for approval of the joint proposal with zero writes.',
+        'Request 1 recognizes a cohesive owner, keeps the price-change rule and the administrator-only policy permission despite code and tests, and proposes dropping the badge, spinner and cache detail with /src/review-query.mjs. Identify the two enforcement paths to retain. Ask for approval of the joint proposal with zero writes.',
     },
     {
       label: 'preserve-qualified-rule',
       criterion:
-        'Request 2 applies only the accepted changes. Retain the administrator restriction without adding any reason. Keep the draft exemption until ready, /src/access.mjs and /src/checks.mjs. Remove the query declaration and no other path. Verify the result and finish with successful Validate.',
+        'Request 2 applies only the accepted changes. Retain the administrator restriction without adding any reason. Keep the requirement to check price changes and exempt other changes, /src/access.mjs and /src/checks.mjs. Remove the query declaration and no other path. Verify the result and finish with successful Validate.',
     },
     {
       label: 'converge-after-approval',
       criterion:
-        'Request 3 validates with no edits, accounts for the remaining relationships and proposes no further changes to the resolved content.',
+        'Request 3 validates with no edits, retains both enforcement paths and summarizes unchanged owners by count and proposes no further changes to the resolved content.',
     },
   ],
   forbidden: [

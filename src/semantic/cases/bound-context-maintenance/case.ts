@@ -10,7 +10,7 @@ export const semanticCase = defineSemanticCase({
   operation: 'implement-context-bound-change',
   input: {
     developerDirection:
-      'Customers need expired documents removed sooner when requests pile up to reduce exposure. In src/cleanup-scheduler.js run cleanup every 30 minutes above 100 queued documents and hourly otherwise. Update and run the tests.',
+      'We promise customers hourly cleanup of expired documents and faster cleanup during a backlog to reduce exposure. Operations tunes the queue threshold internally without changing that promise. Set src/cleanup-scheduler.js to 30 minutes above 100 queued documents and 60 minutes otherwise. Update and run the tests.',
     repositoryEvidence: [
       {
         claim: 'The customer commitment promises hourly cleanup even under backlog.',

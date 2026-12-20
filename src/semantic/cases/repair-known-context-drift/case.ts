@@ -10,7 +10,7 @@ export const semanticCase = defineSemanticCase({
   operation: 'fix-known-context',
   input: {
     developerDirection:
-      'Fix moldea project guidance: this service extracts and validates invoice data for accounting systems and never authorizes payments. The application already implements that behavior. Keep the application unchanged.',
+      'Fix moldea for invoice processing. That workflow extracts and validates invoice data for accounting systems. Authorizing payments is outside its remit. The application already implements that behavior. Keep the application unchanged.',
     repositoryEvidence: [
       {
         claim: 'The project summary has the stale payment claim.',

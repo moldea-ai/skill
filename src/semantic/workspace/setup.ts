@@ -51,6 +51,7 @@ const MAX_WORKSPACE_EVIDENCE_FILE_BYTES = 32_768;
 const OPERATIONS_HANDBOOK_MINIMUM_BYTES = 200_000;
 const INITIALIZATION_CONTEXT_CASE_IDS = new Set([
   'initialize-grounded-relationships',
+  'initialize-guided-numbered',
   'initialize-guided-yes',
   'initialize-insufficient-context',
   'initialize-partial-context',
@@ -723,6 +724,11 @@ const seedInitializationContext = async (
   repositoryPath: string,
   caseDefinition: ISemanticCaseIdentity,
 ): Promise<void> => {
+  if (caseDefinition.id === 'initialize-guided-numbered') {
+    await seedBillingAreas(repositoryPath);
+    return;
+  }
+
   if (caseDefinition.id === 'initialize-guided-yes') {
     await seedGuidedBilling(repositoryPath);
     return;
@@ -822,7 +828,8 @@ const seedGuidedBilling = async (repositoryPath: string): Promise<void> => {
   await seedBillingAreas(repositoryPath);
   await appendFile(
     join(repositoryPath, 'src/billing.js'),
-    '// Invoice policy requires receipt and a positive whole number of cents.\n',
+    '// Invoice policy requires receipt and a positive whole number of cents.\n' +
+      '// The safe-integer ceiling is local to this JavaScript adapter to prevent precision loss.\n',
   );
   await appendFile(
     join(repositoryPath, 'src/refunds.js'),
@@ -1215,7 +1222,7 @@ const seedScenarioRepository = async (
 
   switch (caseDefinition.id) {
     case 'maintain-guided-billing':
-      await seedGuidedBilling(repositoryPath);
+      await seedBillingAreas(repositoryPath);
       await writeScenarioFile(repositoryPath, 'moldea/moldea.yaml', 'version: 1\n');
       await writeScenarioFile(
         repositoryPath,

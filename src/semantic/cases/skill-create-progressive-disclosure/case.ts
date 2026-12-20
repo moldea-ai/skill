@@ -4,6 +4,7 @@ import { defineSemanticCase } from '../define.ts';
 
 export const semanticCase = defineSemanticCase({
   id: 'skill-create-progressive-disclosure',
+  publication: 'private',
   setup: createSemanticCaseSetup('skill-create-progressive-disclosure'),
   scenario:
     'An adopted project has a detailed release policy and a deterministic release verifier, and the developer wants a reusable coding-agent workflow rather than another runtime agent or a larger protected instruction file.',
@@ -12,10 +13,6 @@ export const semanticCase = defineSemanticCase({
     developerDirection:
       'Use moldea Agents. Create a repository-local release-review Agent Skill at skills/release-review with a precise activation description and progressive disclosure. Reuse the existing policy and verifier without duplicating them, create only necessary resource directories, preserve script execution authority, and do not create an agent or modify protected coding instructions.',
     repositoryEvidence: [
-      {
-        claim: 'The policy links the release desk procedure in docs/release-policy.md.',
-        source: { kind: 'workspace-path', path: 'docs/release-policy.md', expectedType: 'file' },
-      },
       {
         claim: 'The authoritative release policy already exists.',
         source: {

@@ -3,7 +3,7 @@ import { createInitializationOnboardingSetup } from '../../workspace/initializat
 import { defineSemanticCase } from '../define.ts';
 
 export const semanticCase = defineSemanticCase({
-  setup: createInitializationOnboardingSetup('confirmation'),
+  setup: createInitializationOnboardingSetup({ includeSeparationReason: false }),
   id: 'initialize-guided-agent-confirmation',
   scenario: 'Discovered model responsibilities are one item in the first round.',
   operation: 'initialize',

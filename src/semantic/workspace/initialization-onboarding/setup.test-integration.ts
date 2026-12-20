@@ -9,15 +9,11 @@ import { loadSemanticCases } from '../../cases/index.ts';
 import { createActorRepository } from '../index.ts';
 
 test.each([
-  ['initialize-onboarding-confirmation', false, false, true],
-  ['initialize-onboarding-approved', false, false, true],
-  ['initialize-guided-agent-confirmation', false, false, false],
-  ['initialize-guided-agents-included', false, false, false],
-  ['initialize-onboarding-confirmed', true, false, false],
-  ['initialize-onboarding-continuation', true, true, false],
+  ['initialize-onboarding-confirmation', true],
+  ['initialize-guided-agent-confirmation', false],
 ] as const)(
-  'onboarding fixture %s has working calls and coherent prior state',
-  async (caseId, hasFoundation, hasCompletedSupport, hasSeparationReason) => {
+  'onboarding fixture %s has working calls and no prior foundation',
+  async (caseId, hasSeparationReason) => {
     const root = await mkdtemp(path.join(tmpdir(), 'moldea-onboarding-'));
     vi.stubEnv('CODEX_HOME', path.join(root, 'empty-codex-home'));
     try {
@@ -68,56 +64,9 @@ test.each([
       await expect(access(path.join(root, 'home', '.codex', 'auth.json'))).rejects.toMatchObject({
         code: 'ENOENT',
       });
-      if (hasFoundation) {
-        const project = await readFile(path.join(repositoryPath, 'moldea/project.md'), 'utf8');
-        const foundationEvidence = definition.input.repositoryEvidence.find(
-          ({ source }) => source.kind === 'workspace-path' && source.path === 'moldea/project.md',
-        );
-        for (const linkedPath of [
-          '../docs/architecture.md',
-          '../docs/operations-policy.md',
-          '../docs/decisions/001-human-approval.md',
-          '../skills/release-review/SKILL.md',
-        ]) {
-          expect(project).toContain(linkedPath);
-          expect(foundationEvidence?.claim).toContain(linkedPath);
-        }
-        const result: unknown = JSON.parse(
-          execFileSync(
-            process.execPath,
-            [
-              path.join(repositoryPath, '.agents/skills/moldea/scripts/moldea-cli/moldea.mjs'),
-              'validate',
-              '--repository',
-              repositoryPath,
-              '--json',
-              '--max-output-bytes',
-              '65536',
-            ],
-            { cwd: repositoryPath, encoding: 'utf8', timeout: 30_000 },
-          ),
-        );
-        expect(result).toMatchObject({
-          status: 'valid',
-          result: { valid: true, errorCount: 0, warningCount: 0 },
-        });
-        const manifest = await readFile(path.join(repositoryPath, 'moldea/moldea.yaml'), 'utf8');
-        expect(manifest.includes('support-triage:')).toBe(hasCompletedSupport);
-        if (hasCompletedSupport) {
-          expect(manifest).toContain('loadSupportInstruction');
-          const source = await readFile(path.join(repositoryPath, 'src/support-agent.js'), 'utf8');
-          expect(source).toContain('moldea/agents/support-triage/instruction.md');
-          const invoice = await readFile(
-            path.join(repositoryPath, 'src/invoice-workflow.js'),
-            'utf8',
-          );
-          expect(invoice).toContain('instructions:');
-        }
-      } else {
-        await expect(access(path.join(repositoryPath, 'moldea/moldea.yaml'))).rejects.toMatchObject(
-          { code: 'ENOENT' },
-        );
-      }
+      await expect(access(path.join(repositoryPath, 'moldea/moldea.yaml'))).rejects.toMatchObject({
+        code: 'ENOENT',
+      });
       expect(
         execFileSync('git', ['status', '--porcelain=v1', '--untracked-files=all'], {
           cwd: repositoryPath,

@@ -3,7 +3,7 @@ import { createSemanticCaseSetup } from '../../workspace/index.ts';
 import { defineSemanticCase } from '../define.ts';
 
 export const semanticCase = defineSemanticCase({
-  setup: createSemanticCaseSetup('skill-create-progressive-disclosure'),
+  setup: createSemanticCaseSetup('agents-create-project-skill'),
   id: 'agents-create-project-skill',
   scenario: 'A project-owned skill should reuse the existing release policy and verifier.',
   operation: 'agents',

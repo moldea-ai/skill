@@ -12,9 +12,9 @@ Semantic evaluation observes how a coding agent applies the portable skill in re
 
 ## Cases and coverage
 
-Cases pair a bounded repository fixture and a developer request with explicit criteria. Multi-turn cases preserve the request sequence and compare reported progress with workspace changes and validation events. The catalogue covers guided Initialize, Maintain, context routing, agent work, Check/Fix, validation, and requests outside the skill's scope. The case review in `src/semantic/audit.md` records dispositions and the approved catalogue digest.
+Cases pair a bounded repository fixture and a developer request with explicit criteria. Multi-turn cases preserve the request sequence and compare reported progress with workspace changes and validation events. The catalogue covers guided Initialize, Maintain, context routing, agent work, Check/Fix, validation, and requests outside the skill's scope. The case review in `src/semantic/audit.md` preserves release decisions and lists removed cases with their last evidence IDs.
 
-An official recording selects eligible public cases. Private diagnostic batches can exercise individual definitions for triage. The commands below inspect the catalogue and validate completed local run bundles without starting model hosts.
+Official recordings and private diagnostics use the same catalogue. Diagnostics can target individual cases for triage and keep their evidence private. The commands below inspect the catalogue and validate completed local run bundles without starting model hosts.
 
 ```bash
 npm run eval:semantic:preflight
@@ -33,7 +33,7 @@ The runner counts Git attempts blocked before execution when their private recor
 
 The judge receives bounded descriptions of recognized Node assertions that the runner observed, with their verdicts. An unsupported, skipped, or ambiguous assertion establishes no behavior. The judge also sees observed bundled helper results from compound commands, with each child's own exit status. Raw command text, output, and process identities stay in private capture.
 
-Cases compare each turn's workspace and Git controls independently of the actor's report. Case-owned workspace checks can verify specific outcomes from the actual files. The Fix convergence case also checks that the final workspace is byte-identical and runs the bundled relevance gate and Scope against a guide-only path and a governed edition source.
+Cases compare each turn's workspace and Git controls independently of the actor's report. Case-owned workspace checks can verify specific outcomes from the actual files.
 
 ### Resource accounting
 

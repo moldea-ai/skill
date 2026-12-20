@@ -191,7 +191,7 @@ test.each(['routing-description-contradiction', 'routing-description-consumers']
         if (result.status === 0) {
           const response = z
             .object({
-              schemaVersion: z.literal(8),
+              schemaVersion: z.literal(9),
               error: z.null(),
               status: z.literal('valid'),
               result: z.object({ chunk: z.object({ content: z.string() }) }),

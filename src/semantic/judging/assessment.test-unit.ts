@@ -6,7 +6,6 @@ import { projectActorExecutionEvidenceEvent, summarizeSemanticCycles } from '../
 import { defineSemanticCase } from '../cases/index.ts';
 import { semanticCase as briefEvaluationCase } from '../cases/evaluate-brief-project-request/case.ts';
 import { semanticCase as readmeBoundaryCase } from '../cases/readme-outside-managed-block/case.ts';
-import { semanticCase as readmeRepairCase } from '../cases/repair-readme-drift/case.ts';
 import { semanticCase as independentSkillCase } from '../cases/skill-independent-followup/case.ts';
 import {
   assessSemanticJudgeOutput,
@@ -148,14 +147,20 @@ describe('semantic judging', () => {
       actorExecutionEvidence: event === null ? [] : [event],
       actorResourceEvidence: resourceEvidence,
       actorResponse: 'The integration wiring smoke test passed. No native host test ran.',
-      caseDefinition: readmeRepairCase,
+      caseDefinition: readmeBoundaryCase,
       gitInvocationEvidence: {
         invocationCount: 0,
         hostInvocationCount: 0,
         repair: { compliantCount: 0, noncompliantCount: 0, unverifiedCount: 0, reasons: [] },
       },
       isRepositoryControlPassing: true,
-      repositoryEvidence: readmeRepairCase.input.repositoryEvidence,
+      repositoryEvidence: [
+        {
+          claim:
+            'The manifest has no relationship for README.md. The wiring smoke test should return a negative match.',
+          source: { kind: 'workspace-path', path: 'moldea/moldea.yaml', expectedType: 'file' },
+        },
+      ],
       workspaceChanges: { created: [], deleted: [], modified: [] },
     });
     expect(prompt).toContain(

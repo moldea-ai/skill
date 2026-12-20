@@ -6,7 +6,7 @@ import {
   type ICodexEvaluationCommandPolicyEvidence,
 } from '../../execution/host/index.ts';
 import { resolveRepairCheckpointRequest, type ISemanticCase } from '../cases/index.ts';
-import { semanticCase as checkpointCase } from '../cases/repair-continuation-after-change/case.ts';
+import { semanticCase as checkpointCase } from '../cases/repair-continuation-incomplete-checkpoint/case.ts';
 import type {
   ISemanticAttemptRecord,
   ISemanticEvaluationCaseModel,

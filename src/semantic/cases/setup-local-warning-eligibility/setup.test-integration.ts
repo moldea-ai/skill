@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { spawnSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { appendFile, mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
+import { appendFile, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { readIndexEntries } from 'jg-git-commands';
@@ -35,9 +35,8 @@ const ValidationSchema = z.object({
 });
 
 test.each([
-  'integration-block-missing-handoff',
   'setup-local-warning-eligibility',
-  'setup-shared-claude-precedence',
+  'setup-check-claude-instructions',
   'setup-tracked-warning-acceptance',
 ])(
   '%s materializes its actual warning subjects, Git storage and supported resolution',
@@ -78,6 +77,11 @@ test.each([
             ]),
           ),
         );
+      if (id === 'setup-check-claude-instructions') {
+        // a valid local import cannot satisfy the shared instruction file
+        await appendFile(join(repositoryPath, '.gitignore'), 'CLAUDE.local.md\n');
+        await writeFile(join(repositoryPath, 'CLAUDE.local.md'), '@AGENTS.md\n');
+      }
       const beforeAgents = await readFile(join(repositoryPath, 'AGENTS.md'));
       const beforeIgnore = await readFile(join(repositoryPath, '.gitignore'));
       const initial = validate();
@@ -106,7 +110,7 @@ test.each([
         ).toStrictEqual([]);
         expect(beforeIgnore.toString('utf8')).toContain('AGENTS.md\nCLAUDE.local.md\n');
         expect(runManagedAgents(['--claude', '/CLAUDE.local.md', '--print'])).toBe('@AGENTS.md\n');
-      } else if (id === 'setup-shared-claude-precedence') {
+      } else if (id === 'setup-check-claude-instructions') {
         expect(initial.result.warningCount).toBe(1);
         expect(initial.result.page.records).toContainEqual(
           expect.objectContaining({

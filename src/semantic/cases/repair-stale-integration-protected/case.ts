@@ -1,10 +1,10 @@
-import { createStaleIntegrationSetup } from '../repair-stale-integration/index.ts';
-
 import { defineSemanticCase } from '../define.ts';
+
+import { setupProtectedIntegration } from './setup.ts';
 
 export const semanticCase = defineSemanticCase({
   id: 'repair-stale-integration-protected',
-  setup: createStaleIntegrationSetup(true),
+  setup: setupProtectedIntegration,
   scenario:
     'A tracked contained AGENTS.md link leads to a managed region that differs from the installed template. Both the link and target are protected.',
   operation: 'fix-protected-integration',

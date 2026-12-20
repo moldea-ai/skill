@@ -584,7 +584,7 @@ test.each(['SIGINT', 'SIGTERM'] as const)(
   'the real CLI drains two workers on %s and resumes with retained unknown charges',
   async (signal) => {
     const fixture = await prepareCompletedRecording(false, false);
-    const definitions = ['initialize-grounded-relationships', 'initialize-sufficient-context'].map(
+    const definitions = ['initialize-grounded-relationships', 'initialize-guided-yes'].map(
       (id) => ({
         ...createCase(id),
         coverageClaimIds: SEMANTIC_COVERAGE_CLAIMS.map(({ id: claim }) => claim),

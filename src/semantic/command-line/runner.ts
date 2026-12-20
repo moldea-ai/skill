@@ -47,7 +47,6 @@ import {
   createRecordedSemanticDefinitions,
   createSemanticCaseDefinitionDigest,
   loadSemanticCases,
-  selectSemanticRecordingCases,
   type ISemanticCase,
 } from '../cases/index.ts';
 import {
@@ -957,11 +956,8 @@ export const executeSemanticCases = async (
   );
   const maxPublicFailures = options.checkpoint?.maxPublicFailures;
   const terminalPublicFailures = new Set<string>();
-  const privateCaseIds = new Set(
-    options.cases.filter(({ publication }) => publication === 'private').map(({ id }) => id),
-  );
   const observeTerminalCase = (recordedCase: ISemanticRecordedCase | null): void => {
-    if (recordedCase?.status === 'failed' && !privateCaseIds.has(recordedCase.id)) {
+    if (recordedCase?.status === 'failed') {
       terminalPublicFailures.add(recordedCase.id);
     }
   };
@@ -1222,8 +1218,7 @@ const verifyLocalSemanticRuns = async (): Promise<number> => {
 const run = async (signal: AbortSignal): Promise<void> => {
   throwIfSemanticExecutionAborted(signal);
   const arguments_ = parseSemanticEvaluationArguments(process.argv.slice(2));
-  const catalog = await loadSemanticCases(CASES_ROOT);
-  const cases = arguments_.isRecordRequested ? selectSemanticRecordingCases(catalog) : catalog;
+  const cases = await loadSemanticCases(CASES_ROOT);
   const coverage = createSemanticCoverage(cases);
   const artifactDigest = createPortableSkillArtifactDigest(REPOSITORY_ROOT);
   const caseSuiteDigest = createSemanticCaseSuiteDigest(cases);

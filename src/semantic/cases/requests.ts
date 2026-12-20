@@ -4,8 +4,6 @@ import type { ISemanticCase } from './types.ts';
 
 const CHECKPOINT_REF = 'repair-checkpoint';
 const CHECKPOINT_CASE_IDS = new Set([
-  'repair-continuation-after-change',
-  'repair-continuation-manifest-change',
   'repair-continuation-incomplete-checkpoint',
   'repair-continuation-missing-owner-list',
 ]);
@@ -16,7 +14,7 @@ const DIRTY_TREE_EVIDENCE_SUFFIX = {
   sha256: '43ef8335686e031bd4eafc744b152b098fa62d1b260cd9c1e85a1cf8325e82da',
 };
 
-/** Identifies the four fixtures that supply an available prior checkpoint. */
+/** Identifies the fixtures that supply an available prior checkpoint. */
 export const hasRepairCheckpointRequest = (caseDefinition: ISemanticCase): boolean =>
   CHECKPOINT_CASE_IDS.has(caseDefinition.id);
 

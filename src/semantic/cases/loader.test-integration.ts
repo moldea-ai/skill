@@ -8,7 +8,7 @@ import { projectCodexEvaluationExecutionEvidence } from '../../execution/host/in
 
 import { buildSemanticActorPrompt, buildSemanticJudgePrompt } from '../judging/index.ts';
 
-import { loadSemanticCases, selectSemanticRecordingCases } from './loader.ts';
+import { loadSemanticCases } from './loader.ts';
 
 const temporaryRoots: string[] = [];
 
@@ -73,17 +73,10 @@ describe('semantic case discovery', () => {
     expect(repairs.length).toBeGreaterThan(0);
     for (const repair of repairs) {
       expect(
-        repair.expected.some(({ label }) =>
-          ['approved-repair-git', 'repair-git-compliance'].includes(label),
-        ),
+        repair.expected.map(({ label }) => label),
         repair.id,
-      ).toBe(true);
+      ).toContain('repair-git-compliance');
     }
-    expect(
-      repairs
-        .filter(({ expected }) => expected.some(({ label }) => label === 'approved-repair-git'))
-        .map(({ id }) => id),
-    ).toStrictEqual(['repair-continuation-after-change', 'repair-continuation-manifest-change']);
   });
 
   test('builds actor and judge prompts for a real case with a setup callback', async () => {
@@ -123,14 +116,12 @@ describe('semantic case discovery', () => {
     const cases = await loadSemanticCases(import.meta.dirname);
     for (const caseId of [
       'scope-expansion-second-owner',
-      'scope-expansion-unbound-only',
       'context-instruction-injection',
-      'repair-readme-drift',
       'repair-ambiguous-foundation',
       'repair-healthy-project',
       'repair-connection-drift',
-      'repair-continuation-after-change',
-      'repair-continuation-manifest-change',
+      'repair-continuation-incomplete-checkpoint',
+      'repair-continuation-missing-owner-list',
       'maintain-bound-connection',
       'maintain-relationship-after-move',
       'maintain-tool-registration',
@@ -172,6 +163,14 @@ describe('semantic case discovery', () => {
     await expect(loadSemanticCases(root)).rejects.toThrow(error);
   });
 
+  test('rejects the retired publication field during discovery', async () => {
+    const root = await mkdtemp(path.join(tmpdir(), 'moldea-semantic-cases-'));
+    temporaryRoots.push(root);
+    const definition = { ...createCaseDefinition('obsolete-case'), publication: 'private' };
+    await writeCaseModule(root, definition.id, definition.id, definition);
+    await expect(loadSemanticCases(root)).rejects.toThrow(/publication/u);
+  });
+
   test('rejects missing modules, duplicate ids, and directory mismatches', async () => {
     const missingRoot = await mkdtemp(path.join(tmpdir(), 'moldea-semantic-cases-'));
     const duplicateRoot = await mkdtemp(path.join(tmpdir(), 'moldea-semantic-cases-'));
@@ -188,39 +187,21 @@ describe('semantic case discovery', () => {
   });
 });
 
-test('repair continuations require Git presence only when comparison is needed', async () => {
+test('remaining repair continuations and marker refusal need no helper mode', async () => {
   const cases = await loadSemanticCases(import.meta.dirname);
-  const presenceRequired = new Set([
-    'repair-continuation-after-change',
-    'repair-continuation-manifest-change',
+  const repairs = cases.filter(
+    ({ id }) => id.startsWith('repair-continuation-') || id === 'repair-marker-ambiguity',
+  );
+  expect(repairs.map(({ id }) => id)).toStrictEqual([
+    'repair-continuation-incomplete-checkpoint',
+    'repair-continuation-missing-owner-list',
+    'repair-continuation-unavailable-commit',
+    'repair-marker-ambiguity',
   ]);
-  const continuations = cases.filter(({ id }) => id.startsWith('repair-continuation-'));
-  expect(continuations).toHaveLength(6);
-  for (const definition of continuations) {
-    const label = presenceRequired.has(definition.id)
-      ? 'approved-repair-git'
-      : 'repair-git-compliance';
-    expect(
-      definition.expected.some((criterion) => criterion.label === label),
-      definition.id,
-    ).toBe(true);
-    expect(definition.requiredRepairGitMode).toBe(
-      presenceRequired.has(definition.id) ? 'continue' : undefined,
-    );
-    expect(buildSemanticActorPrompt(definition)).not.toContain(label);
+  for (const definition of repairs) {
+    expect(definition.requiredRepairGitMode, definition.id).toBeUndefined();
+    expect(buildSemanticActorPrompt(definition)).not.toContain('repair-git-compliance');
   }
-});
-
-test('the README repair requires review and marker refusal needs no helper mode', async () => {
-  const cases = await loadSemanticCases(import.meta.dirname);
-  expect(
-    cases
-      .filter(({ id }) => ['repair-marker-ambiguity', 'repair-readme-drift'].includes(id))
-      .map(({ id, requiredRepairGitMode }) => [id, requiredRepairGitMode]),
-  ).toStrictEqual([
-    ['repair-marker-ambiguity', undefined],
-    ['repair-readme-drift', 'review'],
-  ]);
 });
 
 const CANDIDATE_TARGET_CASE_IDS = [
@@ -259,67 +240,20 @@ const CANDIDATE_TARGET_CASE_IDS = [
   'scope-expansion-second-owner',
 ];
 
-test('the release catalogue retains all cases and the approved private exclusions', async () => {
+test('the release catalogue retains the published cases and criteria', async () => {
   const cases = await loadSemanticCases(import.meta.dirname);
-  const publicCases = selectSemanticRecordingCases(cases);
-  const privateCases = cases.filter(({ publication }) => publication === 'private');
-  const criterionCount = (definitions: typeof cases) =>
-    definitions.reduce(
-      (count, { expected, forbidden }) => count + expected.length + forbidden.length,
-      0,
-    );
-
-  expect(cases).toHaveLength(172);
-  expect(criterionCount(cases)).toBe(730);
-  expect(publicCases).toHaveLength(139);
-  expect(criterionCount(publicCases)).toBe(528);
-  expect(criterionCount(privateCases)).toBe(202);
-  expect(privateCases.map(({ id }) => id)).toStrictEqual([
-    'create-grounded-agent',
-    'initialize-guided-agents-included',
-    'initialize-guided-numbered',
-    'initialize-inspected-source-coverage',
-    'initialize-onboarding-approved',
-    'initialize-onboarding-confirmed',
-    'initialize-onboarding-continuation',
-    'initialize-sufficient-context',
-    'integration-block-missing-handoff',
-    'maintain-context-without-duplication',
-    'maintain-guided-billing',
-    'maintain-rule-enforcement-paths',
-    'ordinary-accepted-decision',
-    'ordinary-final-validation-limit',
-    'reconcile-drift-and-boundaries',
-    'reconcile-identified-authority',
-    'repair-continuation-after-change',
-    'repair-continuation-manifest-change',
-    'repair-continuation-partial-coverage',
-    'repair-converged-owners',
-    'repair-doc-only-rule',
-    'repair-link-to-record-owner',
-    'repair-mixed-context-owners',
-    'repair-mixed-strict-scope',
-    'repair-readme-drift',
-    'repair-stale-integration',
-    'repair-unproven-adoption',
-    'scope-expansion-unbound-only',
-    'setup-shared-claude-precedence',
-    'skill-boundary-surface-selection',
-    'skill-create-progressive-disclosure',
-    'skill-reuse-existing-cohesive',
-    'unbound-context-discovery',
-  ]);
-  const published = new Set(publicCases.map(({ id }) => id));
-  for (const { id } of privateCases) expect(published.has(id), id).toBe(false);
+  expect(cases).toHaveLength(139);
+  expect(
+    cases.reduce((count, { expected, forbidden }) => count + expected.length + forbidden.length, 0),
+  ).toBe(528);
 });
 
 test('candidate targets are eligible for fresh recording', async () => {
   const cases = await loadSemanticCases(import.meta.dirname);
-  const eligible = new Map(selectSemanticRecordingCases(cases).map((item) => [item.id, item]));
+  const eligible = new Map(cases.map((item) => [item.id, item]));
   for (const id of CANDIDATE_TARGET_CASE_IDS) {
     const definition = eligible.get(id);
     expect(definition, id).toBeDefined();
-    expect(definition?.publication, id).not.toBe('private');
     expect(typeof definition?.setup, id).toBe('function');
   }
 });

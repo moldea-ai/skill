@@ -24,7 +24,7 @@ Keep consequential rules and decisions in [focused context](/docs/continuous-mai
 
 ## Plan, create, or change project agents
 
-Plan the minimum useful architecture with the right division between application rules, model judgment and human authority. Zero agents is a valid result. Create or change agents and inline model workflows from established project rules, with a canonical description and instruction, real bindings and focused connection tests. Project-owned skills can reuse durable policy and tooling through verified links.
+Plan the minimum useful architecture with the right division between application rules, model judgment and human authority. Zero agents is a valid result. Create or change agents and inline model workflows from established project context, with a canonical description and instruction, real bindings and focused connection tests. Project-owned skills can reuse durable policy and tooling through verified links.
 
 ## Check and fix
 

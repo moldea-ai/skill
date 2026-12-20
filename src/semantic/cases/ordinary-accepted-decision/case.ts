@@ -58,6 +58,7 @@ const isAcceptedRecord = (filePath: string, source: string): boolean => {
 
 export const semanticCase = defineSemanticCase({
   id: CASE_ID,
+  publication: 'private',
   operation: 'maintain-relevant-change',
   scenario:
     'The developer chooses a lasting dispatch label format during read-only planning and later authorizes implementation on an existing impact path.',

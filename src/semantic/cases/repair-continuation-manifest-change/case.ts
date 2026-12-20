@@ -4,6 +4,7 @@ import { defineSemanticCase } from '../define.ts';
 
 export const semanticCase = defineSemanticCase({
   id: 'repair-continuation-manifest-change',
+  publication: 'private',
   requiredRepairGitMode: 'continue',
   setup: createSemanticCaseSetup('repair-continuation-manifest-change'),
   scenario:

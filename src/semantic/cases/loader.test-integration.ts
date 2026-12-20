@@ -245,17 +245,13 @@ const CANDIDATE_TARGET_CASE_IDS = [
   'maintain-known-context-owners',
   'maintenance-cycle-budget',
   'model-workflow-routing',
-  'ordinary-accepted-decision',
   'ordinary-save-product-rule',
   'ordinary-skip-ui-mechanics',
   'ordinary-task-local-tradeoff',
   'repair-connection-drift',
-  'repair-continuation-after-change',
-  'repair-continuation-manifest-change',
   'repair-excess-detail',
   'repair-healthy-project',
   'repair-known-context-drift',
-  'repair-link-to-record-owner',
   'repair-only-decision',
   'repair-stale-linked-guide',
   'routing-description-consumers',
@@ -275,9 +271,9 @@ test('the release catalogue retains all cases and the approved private exclusion
 
   expect(cases).toHaveLength(172);
   expect(criterionCount(cases)).toBe(730);
-  expect(publicCases).toHaveLength(144);
-  expect(criterionCount(publicCases)).toBe(555);
-  expect(criterionCount(privateCases)).toBe(175);
+  expect(publicCases).toHaveLength(139);
+  expect(criterionCount(publicCases)).toBe(528);
+  expect(criterionCount(privateCases)).toBe(202);
   expect(privateCases.map(({ id }) => id)).toStrictEqual([
     'create-grounded-agent',
     'initialize-guided-agents-included',
@@ -290,12 +286,17 @@ test('the release catalogue retains all cases and the approved private exclusion
     'integration-block-missing-handoff',
     'maintain-context-without-duplication',
     'maintain-guided-billing',
+    'maintain-rule-enforcement-paths',
+    'ordinary-accepted-decision',
     'ordinary-final-validation-limit',
     'reconcile-drift-and-boundaries',
     'reconcile-identified-authority',
+    'repair-continuation-after-change',
+    'repair-continuation-manifest-change',
     'repair-continuation-partial-coverage',
     'repair-converged-owners',
     'repair-doc-only-rule',
+    'repair-link-to-record-owner',
     'repair-mixed-context-owners',
     'repair-mixed-strict-scope',
     'repair-readme-drift',

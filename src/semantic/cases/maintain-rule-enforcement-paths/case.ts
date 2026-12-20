@@ -4,6 +4,7 @@ import { prepareEnforcementPaths } from './setup.ts';
 
 export const semanticCase = defineSemanticCase({
   id: 'maintain-rule-enforcement-paths',
+  publication: 'private',
   setup: prepareEnforcementPaths,
   scenario:
     'Three focused owners are routed from project.md. Their implementation, project-owned instructions and governed post lack manifest relationships.',

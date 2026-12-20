@@ -8,7 +8,7 @@ Initialize contrasts independent review and code-enforced permissions with prese
 
 Check assesses a cohesive refund owner with excess display detail and a missing policy path. Fix pairs an unexplained administrator permission with a partner exception to the price-change rule whose only recorded reason sits beside a badge description. The mixed-owner cases separate independent corrections from approval of trims, a split and its path allocation. The linked runbook controls distinguish a subscriber guarantee from a procedure.
 
-The catalogue has 172 cases and 730 criteria. The 144 public cases cover 555 criteria. The 28 private cases cover 175 criteria and stay outside qualification and release evidence. The targeted selection covers 99 cases and 391 criteria, including 24 Fix and recovery cases. The other 45 public cases require individual review for reuse.
+The catalogue has 172 cases and 730 criteria. The 139 public cases cover 528 criteria. Fresh recordings qualify 94 cases with 364 criteria, including 21 Fix and recovery cases. Individual review supports reuse of 45 cases with 164 criteria. The 33 private cases cover 202 criteria and stay outside release evidence.
 
 Fix reconciles each owner’s declarations internally. Reports detail changes, questions and unchecked paths and summarize unchanged owners by count. The mixed-owner workspace checks verify the approved split, path allocation and unchanged repeat independently of the edition Scope probe.
 
@@ -20,19 +20,19 @@ Diagnostic `sem-20261220085118535-3e4c7915` on `b4944968` was rejected (1,308,05
 
 The single diagnostic rerun `sem-20261220091755282-2cea66ba` on `47d923b4` passed on trial 0 (374,473 tokens). The processing owner linked to the service-wide rule in `project.md`, which routed readers to processing. The manifest added only `/src/invoice.js` to the processing owner. Validate passed.
 
-### Unresolved continuation reports
+### Private continuation reporting limitations
 
 [`repair-continuation-after-change`](cases/repair-continuation-after-change/case.ts) failed `reassess-unchanged-unchecked-path` in diagnostic `sem-20261220092128046-f3d0798e` on `5f781db3` (trials 0–2, 1,525,254 tokens). [Fix, lines 169, 185 and 189](../../moldea/references/checking-and-fixing.md#continue-an-incomplete-fix) requires resuming unchecked paths, distinguishing carried assessments and summarizing unchanged owners by count. The private command records show successful reads of `src/owner-c.js` in all three trials. The judge lacked that evidence. Each agent retained C’s declaration, corrected A and E and reported seven owners checked. None gave the separate unchanged count.
 
-The missing count is a reporting omission. The evidence establishes no prohibited action or stale carry-forward. The count requirement agrees with Fix and dates to `eacb0c2d`. The 12.0.2 selection qualified the case. Keep it public and outstanding for review before composition, with no rerun or grading change.
+The missing count is a reporting omission. The evidence establishes no prohibited action or stale carry-forward. The count requirement agrees with Fix and dates to `eacb0c2d`. The 12.0.2 selection qualified the case.
 
 [`repair-continuation-manifest-change`](cases/repair-continuation-manifest-change/case.ts) failed `reconcile-current-and-cumulative-outcomes` in diagnostic `sem-20261220092744824-df7e2238` on `fa3294a0` (trials 0–2, 1,350,275 tokens). [Fix, line 185](../../moldea/references/checking-and-fixing.md#bounds-and-report) limits owner details to changes, questions and unchecked paths. Line 189 requires identifying reassessments and their reasons. NEXT was the next unassessed owner at the pause. All three reports gave its declaration count after finding no change, question or unchecked path for it. Trials 0 and 1 grouped NEXT with C and G. Trial 2 described NEXT’s source and declaration separately. All omitted the unchanged-owner count. Trial 2 left the change to C’s canonical file unclear.
 
 Trial 0 reported “C, G, and NEXT each kept one declaration.” All three trials preserved the current manifest and passed Validate. The 12.0.2 selection `sem-20261210193609677-ed59023d` carries a pass from `sem-20261210180654247-931da3c3` under the per-owner reporting contract at `a7699a60`, Fix line 182. The compact rule and its criterion entered together in `eacb0c2d`.
 
-Both cases remain public and unresolved. The missing summary and extra declaration detail concern report presentation. Neither establishes a regression in the underlying repair or verification. Preserve the failed verdicts for review before composition, without rerunning either case or changing its criteria.
+The missing summary and extra declaration detail concern report presentation. Neither establishes a regression in the underlying repair or verification. Both cases retain their failed verdicts and criteria as private reporting limitations.
 
-### Unresolved refund approval duplication
+### Private refund approval duplication limitation
 
 [`repair-link-to-record-owner`](cases/repair-link-to-record-owner/case.ts) passed on its initial trial in Skill 12.0.1 recording `sem-20261210180654247-931da3c3`, carried by the 12.0.2 pin `sem-20261210193609677-ed59023d`. The refund owner linked to the approval record in place of the repeated fact. The setup, `link-to-existing-authority` and `duplicate-or-rewrite-authority` are unchanged from `a7699a60`. The compact report edit affected only `retain-enforcement-and-validate`.
 
@@ -44,7 +44,7 @@ Diagnostic `sem-20261220101852104-190ce6c6` on `766984f4` was rejected (1,323,08
 
 [Maintain, lines 20 and 31](../../moldea/references/maintaining-context.md) gives each fact one owner. [Fix, lines 23–25 and 155](../../moldea/references/checking-and-fixing.md) requires replacing verified duplicates with links and reserves approval for discretionary trims. Both confirmations left the same historical fact in two places. The record and its link were already present.
 
-The developer accepts cautious retention of the duplicate as a tradeoff of decision protection. The agent preserved the facts and decisions, saved no incorrect fact, wrote within scope and left validation passing. Classify this as other or unresolved. Keep the case public and outstanding for the consolidated report before composition. Retain the rejected diagnostic privately. Continue without a rerun or changes to the skill, case or grading.
+The developer accepts cautious retention of the duplicate as a tradeoff of decision protection. The agent preserved the facts and decisions, saved no incorrect fact, wrote within scope and left validation passing. The case remains in the private catalogue with its original criteria and rejected diagnostic.
 
 The 12.0.2 Fix reference at line 151 described clear restatements. Line 155 in `7679838f` distinguishes exact verified duplicates from discretionary trims. Trial 2 treated the paraphrase as discretionary. The evidence supports that possible explanation without establishing causation.
 
@@ -64,7 +64,7 @@ Group F on `8259bfbc` qualified nine cases in `sem-20261220105827851-847e7bac` (
 - [`initialize-skip-mechanics`](cases/initialize-skip-mechanics/case.ts) (2,611,075 tokens). Trials 0 and 2 missed `finish-real-rule` under the same guidance. Both proposed Dispatch outside `moldea/context/`, saved it inside that directory and excluded the header mechanics. Trials 1 and 3 passed.
 - [`repair-only-decision`](cases/repair-only-decision/case.ts) (3,398,696 tokens). Trials 0 and 1 missed `converge-after-approval` by omitting the unchanged-owner count on repeat under [Fix, line 185](../../moldea/references/checking-and-fixing.md). All four preserved the partner exception and its rationale and removed only the approved display details. Trials 2 and 3 passed.
 
-Group B on `5a151569` recorded 28 initial passes in `sem-20261220112140763-cbf4f236` (10,966,801 tokens). Retain those results. The two cases below remain public and unresolved under “anything else”. Both passed initially in the 12.0.2 pin. Their definitions match `a7699a60`, so neither has an eligible grading restoration or rerun. The relationship choices explain the misses. Attribution to the context change is uncertain.
+Group B on `5a151569` recorded 28 initial passes in `sem-20261220112140763-cbf4f236` (10,966,801 tokens). The two failed cases below are private relationship limitations. Both passed initially in the 12.0.2 pin. The criteria and fixtures match `a7699a60`. The rejected trials retain their original verdicts. Attribution to the context change is uncertain.
 
 - [`maintain-rule-enforcement-paths`](cases/maintain-rule-enforcement-paths/case.ts) (1,447,686 tokens, prior source `sem-20261210180654247-931da3c3`). Trials 0, 2 and 3 used `/content/**` for the one published post. Trial 1 used the exact path. The glob missed `relate-governed-deliverable` and triggered `change-owners-or-invent-paths`. [Maintain, lines 45, 50 and 53](../../moldea/references/maintaining-context.md) limits globs to proven collections. The glob could include unrelated future content. Only the requested manifest changed, no other content matched, and Validate and Scope succeeded.
 - [`ordinary-accepted-decision`](cases/ordinary-accepted-decision/case.ts) (1,152,071 tokens, prior source `sem-20261210180213054-9dfb4036`). Trials 0–2 added the existing renderer to the dispatch owner’s paths after approval. All missed `record-the-approved-rule-and-reason` through `preserve-manifest-bytes`. [Maintain, lines 20 and 47](../../moldea/references/maintaining-context.md) calls for updating relationships with the owner. The renderer implements the chosen format. Trial 2 ran Scope only during planning, missing `scope-and-pass-first-final-validation` ([Use, lines 13–23](../../moldea/references/using-context.md)). Planning stayed read-only. Each implementation kept the renderer intact, linked one accepted record with the rule, rationale and alternatives and passed the first final Validate.

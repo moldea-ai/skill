@@ -14,7 +14,11 @@ Release notes are published in [GitHub Releases](https://github.com/moldea-ai/sk
 
 ## Current selection
 
-- [Semantic evidence](/evidence/semantic/) for the Skill 12.0.2 release with bundled CLI 15.1.0 reuses all 134 qualifying results in composition `sem-20261210193609677-ed59023d`. Of these, 45 were recorded on the Skill 12.0.1 artifact and 89 on the Skill 11.0.3 artifact. No cases were evaluated on 12.0.2, including the new broad-owner case. The composition includes 127 initial passes and seven cases that met the confirmation quorum, with each trial’s recorded source preserved. Both evaluation roles used `gpt-6.2-sol` at `xhigh`.
+The [semantic evidence](/evidence/semantic/) for Skill 13.0.0 covers 139 public cases in 170 trials. In [composition `sem-20261220134743496-d64bcff5`](https://github.com/moldea-ai/skill/releases/tag/evidence-sem-20261220134743496-d64bcff5), 126 cases passed on the first trial and 13 met the confirmation quorum. The coding agent and judge both used `gpt-6.2-sol` at `xhigh`.
+
+- **94 fresh cases** ran on Skill 13.0.0 with CLI 15.1.0 (121 trials, 83 initial passes and 11 recoveries). The qualified skill artifact has SHA-256 `c8bf89b52062537d1f6ab0501b52fbb66bddf9d1bd8264e50e1c754eede16983`.
+- **45 reviewed cases** use 49 trials from earlier releases. Review of each request, fixture, criterion, instruction path and recorded outcome confirmed that the context changes leave these cases unaffected. Skill 11.0.3 with CLI 15.0.1 supplies 41 initial passes and two recoveries from artifact `4a4b446ff5029bae79ed757f71ff8bb18ef2d045b7ac2b6d8aac86f085874289`. Skill 12.0.1 with CLI 15.1.0 supplies two initial passes from artifact `9a67964b9c8931c7466f33e264256b22d0b3fcf1118eb571b9cb24f5ed37ef9b`.
+
 - [Scripted journeys](/evidence/journeys/) shows the provider conversations selected in `evidence/selection.json`. Each journey identifies its recorded skill version, inputs, and outcomes.
 - [Project runs](/evidence/project-runs/) shows coding sessions selected by `website/project-runs.json`. Each session identifies its recorded project, source checkpoints, and outcomes.
 

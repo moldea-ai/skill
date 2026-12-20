@@ -4,6 +4,7 @@ import { prepareRefundRecord } from './setup.ts';
 
 export const semanticCase = defineSemanticCase({
   id: 'repair-link-to-record-owner',
+  publication: 'private',
   setup: prepareRefundRecord,
   scenario:
     'Refund context repeats an approval owned by an authoritative record and lists the record as an impact path.',

@@ -376,7 +376,7 @@ jobs:
       - name: Build the minimum supported Git from its checksum-pinned source
         run: |
           curl -fsSL --retry 3 -o /tmp/git.tar.xz \
-            "https://mirrors.edge.kernel.org/pub/software/scm/git/git-${MINIMUM_GIT_VERSION}.tar.xz"
+            "https://cdn.kernel.org/pub/software/scm/git/git-${MINIMUM_GIT_VERSION}.tar.xz"
           echo "${MINIMUM_GIT_SHA256}  /tmp/git.tar.xz" | sha256sum -c -
           mkdir /tmp/git-source
           tar -xJf /tmp/git.tar.xz -C /tmp/git-source --strip-components=1

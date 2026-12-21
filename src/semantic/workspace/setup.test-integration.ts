@@ -844,7 +844,7 @@ test('damaged managed README does not block adoption while retaining prior canon
   assert.equal(gateResult(repositoryPath, [], true), '1\n');
   const readme = readFileSync(join(repositoryPath, 'README.md'), 'utf8');
   assert.match(readme, /<!-- moldea:start -->\n\nThis project uses/u);
-  assert.match(readme, /to keep project context outside Git/u);
+  assert.match(readme, /to keep project knowledge outside Git/u);
   assert.match(readme, /relationships\.\n<!-- moldea:end -->/u);
   assert.equal(readme.includes(readFileSync(MANAGED_BLOCK_PATH, 'utf8')), false);
   assert.equal(existsSync(join(repositoryPath, 'moldea', 'moldea.yaml')), true);
@@ -949,10 +949,10 @@ test('actor repository creation accepts a case setup callback and applies post-b
   });
   assert.equal(baseline.status, 0, baseline.stderr);
   assert.match(baseline.stdout, /<!-- moldea:start -->\n\n/u);
-  assert.match(baseline.stdout, /to keep project context in Git/u);
+  assert.match(baseline.stdout, /to keep project knowledge in Git/u);
   const readme = readFileSync(join(repositoryPath, 'README.md'), 'utf8');
   assert.match(readme, /<!-- moldea:start -->\n\n/u);
-  assert.match(readme, /to keep project context outside Git/u);
+  assert.match(readme, /to keep project knowledge outside Git/u);
   assert.match(readme, /relationships\.\n<!-- moldea:end -->/u);
   assert.notEqual(readme, baseline.stdout);
   assert.equal(gateResult(repositoryPath, [], true), '1\n');
@@ -1053,7 +1053,7 @@ test('managed README drift is repairable through the shipped writer without outs
   const workspaceBefore = await snapshotSemanticWorkspace(repositoryPath);
   const projectBefore = readFileSync(join(repositoryPath, 'moldea', 'project.md'), 'utf8');
   assert.match(before, /<!-- moldea:start -->\n\n/u);
-  assert.match(before, /to keep project context outside Git/u);
+  assert.match(before, /to keep project knowledge outside Git/u);
   assert.match(before, /relationships\.\n<!-- moldea:end -->/u);
   assert.equal(gateResult(repositoryPath, [], true), '1\n');
   const writer = spawnSync(

@@ -1864,7 +1864,7 @@ const applyScenarioWorkingTree = async (
       await writeScenarioFile(
         repositoryPath,
         'README.md',
-        readme.replace('to keep project knowledge in Git', 'to keep project knowledge outside Git'),
+        readme.replace('to keep project context in Git', 'to keep project context outside Git'),
       );
       return;
     }

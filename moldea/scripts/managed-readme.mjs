@@ -978,7 +978,7 @@ var updateManagedFile = async (repositoryRoot, block, fileName = "README.md", re
 var isMissingFile = (error) => getErrorCode(error) === ERRORS3.NON_EXISTENT_FILE;
 
 // src/portable/managed-readme.ts
-var DEFAULT_MANAGED_README_BLOCK = "<!-- moldea:start -->\n\nThis project uses [moldea](https://skill.moldea.ai) to keep project knowledge in Git and bring relevant context into coding-agent work.\nStart at [the project overview](moldea/project.md); [the manifest](moldea/moldea.yaml) maps context and implementation relationships.\n<!-- moldea:end -->\n";
+var DEFAULT_MANAGED_README_BLOCK = "<!-- moldea:start -->\n\nThis project uses [moldea](https://skill.moldea.ai) to keep project context in Git and bring the relevant parts into coding-agent work.\nStart at [the project overview](moldea/project.md); [the manifest](moldea/moldea.yaml) maps context and implementation relationships.\n<!-- moldea:end -->\n";
 var assertCanonicalManagedReadmeBlock = (block) => assertManagedBlock(block);
 var hasCanonicalManagedReadmeBlock = (bytes, block = DEFAULT_MANAGED_README_BLOCK) => hasManagedBlock(bytes, block);
 var createManagedReadmeBytes = (bytes, block = DEFAULT_MANAGED_README_BLOCK) => createManagedBlockBytes(bytes, block);

@@ -123,7 +123,7 @@ for (const width of HEADING_ROLE_WIDTHS) {
 
       const displayTitle = page.getByRole('heading', {
         level: 1,
-        name: 'Keep project knowledge with your code.',
+        name: 'Keep project context with your code.',
       });
       const sectionTitle = page.getByRole('heading', {
         level: 2,
@@ -281,7 +281,7 @@ test('leads with project context while retaining the connected-agent example and
   await expect(
     page.getByRole('heading', {
       level: 1,
-      name: 'Keep project knowledge with your code.',
+      name: 'Keep project context with your code.',
     }),
   ).toBeVisible();
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
@@ -931,15 +931,13 @@ test.describe('video walkthrough', () => {
     const contextVideo = page.getByRole('button', { name: 'Watch the workflow', exact: true });
     await contextVideo.click();
     const contextDialog = page.getByRole('dialog', {
-      name: 'Keep project knowledge in Git with moldea',
+      name: 'Keep project context in Git with moldea',
       exact: true,
     });
     await contextDialog
-      .getByRole('button', { name: 'Play Keep project knowledge in Git with moldea', exact: true })
+      .getByRole('button', { name: 'Play Keep project context in Git with moldea', exact: true })
       .click();
-    await expect(
-      contextDialog.getByTitle('Keep project knowledge in Git with moldea'),
-    ).toBeVisible();
+    await expect(contextDialog.getByTitle('Keep project context in Git with moldea')).toBeVisible();
     await contextDialog.getByRole('button', { name: 'Close dialog', exact: true }).click();
     await expect(contextDialog).toBeHidden();
     await expect(page.locator('iframe')).toHaveCount(0);

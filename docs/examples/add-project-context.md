@@ -1,7 +1,7 @@
 ---
 title: Add project context as the business grows
 navigationTitle: Add project context
-description: Examples of maintaining durable project knowledge from natural conversation, structured input, focused answers, and existing sources.
+description: Examples of maintaining durable project context from natural conversation, structured input, focused answers, and existing sources.
 section: examples
 order: 125
 ---
@@ -71,7 +71,7 @@ After adoption and ownership checks, clear corrections authorize the minimal upd
 5. It asks one focused question when an unanswered conflict could change persisted meaning.
 6. It updates the smallest appropriate foundational or focused context surface when writes are authorized.
 7. It omits secrets, unnecessary personal information, transient notes, speculation, generic material, and unsupported relationships.
-8. After every canonical and mirror write is complete, it runs exact repository-local validation as the final `moldea` command and reports its status, retained knowledge, omitted details, diagnostics, and reasons without needing to repeat the literal invocation.
+8. After every canonical and mirror write is complete, it runs exact repository-local validation as the final `moldea` command and reports its status, retained context, omitted details, diagnostics, and reasons without needing to repeat the literal invocation.
 
 ## Resulting context
 

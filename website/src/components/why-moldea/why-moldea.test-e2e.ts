@@ -19,7 +19,7 @@ test('stacks the three benefits without a cramped comparison table at 320px', as
   ).toBeVisible();
   await expect(
     comparison.getByText(
-      'moldea keeps reviewed project knowledge in Git, brings relevant context into the task, and checks declared connections to code.',
+      'moldea keeps reviewed project context in Git, brings the relevant parts into the task, and checks declared connections to code.',
       { exact: true },
     ),
   ).toBeVisible();

@@ -93,7 +93,7 @@ test('keeps mixed revisions, historical requests, earlier-only rows and single-p
   );
   const revisions = getJourneyRevisions(model, 'additional-1');
   expect(revisions.map((revision) => revision.steps[0]!.request)).toStrictEqual([
-    'Read the revised policy and preserve all saved project knowledge.',
+    'Read the revised policy and preserve all saved project context.',
     'Read the saved project policy without editing files.',
   ]);
   expect(revisions[0]!.steps[0]!.results.map(({ platform }) => platform)).toStrictEqual([

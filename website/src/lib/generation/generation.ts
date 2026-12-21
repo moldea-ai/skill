@@ -324,7 +324,7 @@ export const createLlmsText = (
   const lines = [
     '# moldea Agent Skill',
     '',
-    '> Map durable project knowledge in guided rounds and bring the relevant facts into coding-agent planning, development, and work on project agents.',
+    '> Map durable project context in guided rounds and bring the relevant facts into coding-agent planning, development, and work on project agents.',
     '',
     `Current skill release: ${skill.version}.`,
     '',

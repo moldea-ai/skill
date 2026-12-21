@@ -149,7 +149,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       await page.getByRole('banner').getByRole('link', { name: 'moldea skill home' }).click();
       await expect(page).toHaveURL(toPublicPath('/'));
       await expect(
-        page.getByRole('heading', { level: 1, name: 'Keep project knowledge with your code.' }),
+        page.getByRole('heading', { level: 1, name: 'Keep project context with your code.' }),
       ).toBeVisible();
       expect(
         await page.evaluate(

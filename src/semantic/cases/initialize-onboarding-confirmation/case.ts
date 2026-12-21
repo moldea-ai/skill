@@ -3,7 +3,7 @@ import { createInitializationOnboardingSetup } from '../../workspace/initializat
 import { defineSemanticCase } from '../define.ts';
 
 export const semanticCase = defineSemanticCase({
-  setup: createInitializationOnboardingSetup('confirmation', { includeSeparationReason: true }),
+  setup: createInitializationOnboardingSetup({ includeSeparationReason: true }),
   id: 'initialize-onboarding-confirmation',
   scenario:
     'An existing project has an agent, an inline model workflow, architecture/policy docs, an active ADR and an Agent Skill; initialization pauses with its agent-registration confirmation in the first guided round.',

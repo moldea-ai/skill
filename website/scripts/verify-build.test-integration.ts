@@ -524,7 +524,7 @@ test('preserves synthetic confirmation history, partial coverage, and test revis
   expect(recovered).toContain('Repeat 2');
   expect(recovered).toContain('data-evidence-status="failed"');
   const revisions = readFileSync(getDistPath('evidence/journeys/additional-1/index.html'), 'utf8');
-  expect(revisions).toContain('Read the revised policy and preserve all saved project knowledge.');
+  expect(revisions).toContain('Read the revised policy and preserve all saved project context.');
   expect(revisions).toContain('Earlier test revision');
   const historical = readFileSync(getDistPath('evidence/journeys/additional-3/index.html'), 'utf8');
   expect(historical).toContain('fixture identity unavailable');

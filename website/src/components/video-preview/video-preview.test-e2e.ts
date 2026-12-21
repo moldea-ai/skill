@@ -15,7 +15,7 @@ const previews = [
   {
     route: '/#workflow-video',
     id: 'home-context-alignment-video',
-    title: 'Keep project knowledge in Git with moldea',
+    title: 'Keep project context in Git with moldea',
     triggerLabel: 'Watch the workflow',
     cover: 'context-alignment',
     videoId: 'j2M65xhlQoc',
@@ -31,7 +31,7 @@ const previews = [
   {
     route: '/how-it-works/#context-video',
     id: 'context-alignment-video',
-    title: 'Keep project knowledge in Git with moldea',
+    title: 'Keep project context in Git with moldea',
     triggerLabel: 'Watch the workflow',
     cover: 'context-alignment',
     videoId: 'j2M65xhlQoc',

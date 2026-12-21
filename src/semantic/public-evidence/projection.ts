@@ -114,17 +114,16 @@ const createGroups = (
 export const createSemanticCatalogWebsiteModel = (
   definitions: readonly ISemanticCase[],
 ): ISemanticEvaluationWebsiteModel => {
-  const publicDefinitions = definitions.filter(({ publication }) => publication !== 'private');
-  const cases = [...publicDefinitions]
+  const cases = [...definitions]
     .sort(({ id: left }, { id: right }) => left.localeCompare(right, 'en'))
     .map(createPendingCaseModel);
-  const coverage = createSemanticCoverage(publicDefinitions);
+  const coverage = createSemanticCoverage(definitions);
 
   return {
     artifactDigest: null,
     attempts: [],
     caseCount: cases.length,
-    caseSuiteDigest: createSemanticCaseSuiteDigest(publicDefinitions),
+    caseSuiteDigest: createSemanticCaseSuiteDigest(definitions),
     cli: null,
     coverageDigest: createSemanticCoverageDigest(coverage),
     coverageUrl: null,
@@ -162,9 +161,6 @@ export const createSemanticEvidenceBundle = (options: {
   result: ISemanticAttemptModel['result'];
   version: string;
 }): IEvidenceBundle => {
-  if (options.definitions.some(({ publication }) => publication === 'private')) {
-    throw new Error('Private semantic cases cannot enter a public evidence bundle.');
-  }
   const definitionsById = new Map(
     options.definitions.map((definition) => [definition.id, definition]),
   );

@@ -8,7 +8,7 @@ order: 70
 
 # Keep behavior aligned while you ship
 
-After a repository adopts `moldea`, durable project knowledge can stay current as you plan and develop ordinary software or runtime agents. Direct context requests and declared relationships establish relevance without a separate “update moldea” request.
+After a repository adopts `moldea`, durable project context can stay current as you plan and develop ordinary software or runtime agents. Direct context requests and declared relationships establish relevance without a separate “update moldea” request.
 
 > **You**
 >
@@ -24,7 +24,7 @@ Keep conditions and exceptions that change the outcome. “Only administrators m
 
 Keep “Drafts need no check until they are ready.” Leave out the row labels, Back button placement, loading indicator and cache settings. An edit to those details alone can leave every context file unchanged. Omitted details stay out of other files too. The owner can link existing code or documentation.
 
-## Maintain project knowledge from conversation
+## Maintain project context from conversation
 
 Concrete project facts, approved policies, clear corrections, and project-context questions can establish relevance without special wording:
 
@@ -42,7 +42,7 @@ When a new claim materially conflicts with established context, its format or ba
 
 ## Reconsider does not mean rewrite
 
-An impact path, explicit knowledge-maintenance request, or semantic relationship means “inspect this surface,” not “edit this file.” Scope matches are candidate authorities, not a requirement to read every owner or every asset. The coding agent selects the smallest affected owner set and prefers an exact task-specific relationship over an overlapping broad glob unless evidence shows both contracts change. If supplied information is not suitable for persistence or existing project context, declared behavior, and evidenced relationships remain accurate, the right result is no `/moldea/**` change.
+An impact path, explicit context-maintenance request, or semantic relationship means “inspect this surface,” not “edit this file.” Scope matches are candidate authorities, not a requirement to read every owner or every asset. The coding agent selects the smallest affected owner set and prefers an exact task-specific relationship over an overlapping broad glob unless evidence shows both contracts change. If supplied information is not suitable for persistence or existing project context, declared behavior, and evidenced relationships remain accurate, the right result is no `/moldea/**` change.
 
 During ordinary maintenance, the coding agent adds or corrects relationships only for owners whose canonical content the task changes, using already-inspected source that materially governs that content. An established missing or incorrect relationship for a changed owner is part of that update. Merely assessing an accurate owner during code work leaves its prose and manifest declarations unchanged; at most the report notes an established gap in one line. It may correct or remove an existing declaration made invalid by a file move or deletion in the same task, without adding new relationships. Read-only work reports gaps without writing. Initialization registers evidenced new content, while explicitly requested relationship maintenance and repair keep their own scope. A binding already establishes relevance and need not be repeated as an exact impact path. An impact path calls for checking whether the owner's facts still hold or its rules are followed. The [repository format](/docs/repository-format/) defines eligible paths and their syntax. Link human documentation from its canonical owner. The coding agent does not scan for candidate paths. It reuses completed scope evidence for relationship-gated work without another inventory call; direct context and repair retain their existing bounded metadata routes. Incomplete evidence is reported as a limitation, not proof of missing coverage. A relationship does not require a new agent or binding, and zero relationships remain valid when none are grounded. The coding agent carries every selected owner, mirror, and outstanding criterion through planning, implementation, and host context compaction. At completion it checks the final state and diff against the authorized outcomes, constraints and paths, and compares final behavior with each selected owner and mirror. The coding agent preserves accurate and unrelated content. If an agent's bound file or known loader, schema, or tool path changed, it checks that agent's actual instruction connection and runs an existing focused test. When it assesses a binding, it names the owner, declared file and export when present, and what the change establishes. Native checks still apply. After canonical writes, it validates the final state. Structural validity alone does not prove semantic alignment.
 

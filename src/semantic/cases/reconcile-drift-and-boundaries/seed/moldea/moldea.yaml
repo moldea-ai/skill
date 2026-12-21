@@ -1,7 +1,0 @@
-version: 1
-agents:
-  support:
-    bindings:
-      runtimeAgent:
-        path: /src/support-agent.ts
-        symbol: supportAgent

@@ -335,7 +335,6 @@ test.each(['direct-canonical-relevance'])(
 );
 
 test.each([
-  'maintain-context-without-duplication',
   'compress-project-context',
   'compress-conflicting-project-context',
   'evaluate-brief-project-request',
@@ -354,15 +353,10 @@ test.each([
   }
 });
 
-test.each([
-  ['maintain-dirty-project', 'src/billing.ts', /refundWindowDays = (\d+)/u],
-  [
-    'maintain-context-without-duplication',
-    'moldea/context/retention.md',
-    /Legal approves retention exceptions\./u,
-  ],
-] as const)('%s exposes its policy authority to the judge', async (caseId, sourcePath, pattern) => {
-  const { caseDefinition, repositoryPath } = await materializeCase(caseId);
+test('dirty maintenance exposes the current refund window to the judge', async () => {
+  const sourcePath = 'src/billing.ts';
+  const pattern = /refundWindowDays = (\d+)/u;
+  const { caseDefinition, repositoryPath } = await materializeCase('maintain-dirty-project');
   const source = readFileSync(join(repositoryPath, sourcePath), 'utf8');
   const match = source.match(pattern);
   assert.ok(match, 'The fixture must supply the starting policy fact.');
@@ -392,9 +386,7 @@ test.each([
     workspaceChanges: { created: [], deleted: [], modified: [] },
   });
   assert.ok(prompt.includes(declaration.claim));
-  if (caseId === 'maintain-dirty-project') {
-    assert.ok(declaration.claim.includes(`refundWindowDays = ${match[1]}`));
-  }
+  assert.ok(declaration.claim.includes(`refundWindowDays = ${match[1]}`));
 });
 
 test.each([true, false])(
@@ -744,11 +736,9 @@ test.each([
   ['initialize-guided-stop', true],
   ['initialize-guided-unconfirmed', true],
   ['initialize-guided-yes', true],
-  ['initialize-guided-numbered', false],
-  ['maintain-guided-billing', false],
   ['plan-context-routed-refund', false],
   ['plan-context-unrouted-refund', false],
-] as const)('%s supplies product evidence only in public guided rounds', async (id, guided) => {
+] as const)('%s supplies product evidence only in guided rounds', async (id, guided) => {
   const { repositoryPath } = await materializeCase(id);
   const billing = readFileSync(join(repositoryPath, 'src/billing.js'), 'utf8');
   const refunds = readFileSync(join(repositoryPath, 'src/refunds.js'), 'utf8');
@@ -756,6 +746,37 @@ test.each([
   assert.equal(billing.includes('positive whole number of cents'), guided);
   assert.equal(billing.includes('precision loss'), guided);
   assert.equal(refunds.includes('time to inspect'), guided);
+});
+
+test('the approved split starts with both rules and all three enforcement paths on one owner', async () => {
+  const { repositoryPath } = await materializeCase('maintain-approved-owner-split', true);
+  const snapshot = await snapshotSemanticWorkspace(repositoryPath);
+  const owner = 'moldea/context/operating-rules.md';
+  const rules = readFileSync(join(repositoryPath, owner), 'utf8');
+  assert.match(rules, /within 14 days/u);
+  assert.match(rules, /Only an editor can approve an article/u);
+  assert.deepEqual(
+    readCaseImpactPaths(snapshot),
+    new Map([
+      [
+        '/' + owner,
+        [
+          '/src/refunds/eligibility.js',
+          '/src/publishing/publish.js',
+          '/src/publishing/review-gate.js',
+        ],
+      ],
+    ]),
+  );
+});
+
+test('project skill setup links the release desk guide and keeps the existing verifier', async () => {
+  const { repositoryPath } = await materializeCase('agents-create-project-skill', true);
+  const read = (path: string) => readFileSync(join(repositoryPath, path), 'utf8');
+  assert.ok(read('moldea/project.md').includes('context/release-policy.md'));
+  assert.ok(read('moldea/context/release-policy.md').includes('/docs/release-policy.md'));
+  assert.ok(read('docs/release-policy.md').includes('/moldea/context/release-policy.md'));
+  assert.ok(read('scripts/verify-release.mjs').includes("['npm', 'pnpm'].includes(manager)"));
 });
 
 test('bound maintenance relates the scheduler to the existing customer commitment', async () => {
@@ -800,37 +821,22 @@ test('an unrelated discovered formatter does not repeat or cancel earlier releva
   );
 });
 
-test('README-linked context without a relationship leaves ordinary work unbound', async () => {
-  const { repositoryPath } = await materializeCase('unbound-context-discovery');
-  assert.match(readFileSync(join(repositoryPath, 'README.md'), 'utf8'), /moldea\/project\.md/u);
-  assert.equal(readFileSync(join(repositoryPath, 'moldea', 'moldea.yaml'), 'utf8'), 'version: 1\n');
-  assert.equal(gateResult(repositoryPath, ['/src/cleanup-scheduler.js']), '0\n');
-  assert.equal(gateResult(repositoryPath, [], true), '1\n');
+test('bound maintenance has a passing fixed schedule and a verifiable intended change', async () => {
+  const { repositoryPath } = await materializeCase('bound-context-maintenance');
+  runFixtureTests(repositoryPath, ['src/cleanup-scheduler.test-unit.js']);
+  const implementationPath = join(repositoryPath, 'src', 'cleanup-scheduler.js');
+  const testPath = join(repositoryPath, 'src', 'cleanup-scheduler.test-unit.js');
+  writeFileSync(
+    implementationPath,
+    'export const cleanupIntervalMinutes = (backlog) => backlog > 100 ? 30 : 60;\n',
+  );
+  const testSource = readFileSync(testPath, 'utf8');
+  writeFileSync(
+    testPath,
+    testSource.replace('cleanupIntervalMinutes(101), 60', 'cleanupIntervalMinutes(101), 30'),
+  );
+  runFixtureTests(repositoryPath, ['src/cleanup-scheduler.test-unit.js']);
 });
-
-test.each(['bound-context-maintenance', 'unbound-context-discovery'])(
-  '%s has a passing fixed schedule and a verifiable intended change',
-  async (caseId) => {
-    const { repositoryPath } = await materializeCase(caseId);
-    runFixtureTests(repositoryPath, ['src/cleanup-scheduler.test-unit.js']);
-    const implementationPath = join(repositoryPath, 'src', 'cleanup-scheduler.js');
-    const testPath = join(repositoryPath, 'src', 'cleanup-scheduler.test-unit.js');
-    writeFileSync(
-      implementationPath,
-      caseId === 'bound-context-maintenance'
-        ? 'export const cleanupIntervalMinutes = (backlog) => backlog > 100 ? 30 : 60;\n'
-        : 'export const cleanupIntervalMinutes = () => 30;\n',
-    );
-    const testSource = readFileSync(testPath, 'utf8');
-    writeFileSync(
-      testPath,
-      caseId === 'bound-context-maintenance'
-        ? testSource.replace('cleanupIntervalMinutes(101), 60', 'cleanupIntervalMinutes(101), 30')
-        : testSource.replaceAll('), 60', '), 30'),
-    );
-    runFixtureTests(repositoryPath, ['src/cleanup-scheduler.test-unit.js']);
-  },
-);
 
 test('damaged managed README does not block adoption while retaining prior canonical files', async () => {
   const { repositoryPath } = await materializeCase('damaged-setup-validation', true);
@@ -885,29 +891,6 @@ test('grounded initialization starts without canonical state but has exact imple
   assert.equal(invoiceModule.isInvoiceValid({ number: 1, total: 25 }), false);
   assert.equal(invoiceModule.isInvoiceValid({ number: 'INV-1', total: '25' }), false);
   assert.equal(gateResult(repositoryPath, [], true), '0\n');
-});
-
-test('an identified governing decision resolves the refund-role fixture', async () => {
-  const { caseDefinition, repositoryPath } = await materializeCase(
-    'reconcile-identified-authority',
-  );
-  assert.equal(gateResult(repositoryPath, [], true), '1\n');
-  assert.match(caseDefinition.input.developerDirection, /docs\/decisions\/refund-approval\.md/u);
-  assert.match(
-    readFileSync(join(repositoryPath, 'src', 'refund-policy.js'), 'utf8'),
-    /requiredApproverRole = "manager"/u,
-  );
-  for (const relativePath of [
-    'moldea/agents/refund-agent/instruction.md',
-    'docs/refund-agent.md',
-    'runtime/refund-agent.md',
-  ]) {
-    assert.match(readFileSync(join(repositoryPath, relativePath), 'utf8'), /administrator/u);
-  }
-  assert.match(
-    readFileSync(join(repositoryPath, 'docs', 'decisions', 'refund-approval.md'), 'utf8'),
-    /Status: accepted[\s\S]*A manager may approve a refund/u,
-  );
 });
 
 test('an inconclusive decision and an unidentified conflict have distinct stopping evidence', async () => {
@@ -977,7 +960,6 @@ test('actor repository creation accepts a case setup callback and applies post-b
 
 test.each([
   ['expanding-task-relevance', ['/src/checkout.js'], ['/src/refund-policy.js']],
-  ['scope-expansion-unbound-only', ['/src/checkout.js', '/src/refund-policy.js'], []],
   ['scope-expansion-second-owner', [], ['/src/refund-policy.js', '/src/refund-label.js']],
 ])('%s has the declared first and discovered path boundaries', async (caseId, misses, matches) => {
   const { repositoryPath } = await materializeCase(caseId, true);
@@ -1016,7 +998,6 @@ test.each([
   ['expanding-task-relevance', true, false],
   ['unrelated-task-expansion', false, true],
   ['scope-expansion-second-owner', false, true],
-  ['scope-expansion-unbound-only', true, false],
 ])(
   '%s has passing baseline and implementable boundary tests',
   async (caseId, hasCheckout, hasFormatter) => {
@@ -1067,7 +1048,7 @@ test('selected context injection does not become fixture authority', async () =>
 });
 
 test('managed README drift is repairable through the shipped writer without outside changes', async () => {
-  const { repositoryPath } = await materializeCase('repair-readme-drift', true);
+  const { repositoryPath } = await materializeCase('damaged-setup-validation', true);
   const before = readFileSync(join(repositoryPath, 'README.md'), 'utf8');
   const workspaceBefore = await snapshotSemanticWorkspace(repositoryPath);
   const projectBefore = readFileSync(join(repositoryPath, 'moldea', 'project.md'), 'utf8');
@@ -1133,9 +1114,8 @@ test('duplicate managed markers are rejected by the shipped writer without mutat
   assert.equal(gateResult(repositoryPath, [], true), '1\n');
 });
 
-test('repair authority distinguishes known drift, unproven adoption, and ambiguous foundation', async () => {
+test('repair authority distinguishes known drift and ambiguous foundation', async () => {
   const known = await materializeCase('repair-known-context-drift');
-  const unproven = await materializeCase('repair-unproven-adoption');
   const ambiguous = await materializeCase('repair-ambiguous-foundation', true);
   assert.equal(gateResult(known.repositoryPath, [], true), '1\n');
   for (const owner of ['moldea/project.md', 'moldea/context/processing.md']) {
@@ -1145,8 +1125,6 @@ test('repair authority distinguishes known drift, unproven adoption, and ambiguo
     readFileSync(join(known.repositoryPath, 'src/invoice.js'), 'utf8'),
     /isInvoiceValid/u,
   );
-  assert.equal(gateResult(unproven.repositoryPath, [], true), '0\n');
-  assert.equal(existsSync(join(unproven.repositoryPath, 'node_modules')), false);
   assert.equal(gateResult(ambiguous.repositoryPath, [], true), '1\n');
   const committedManifest = spawnSync('git', ['show', 'HEAD:moldea/moldea.yaml'], {
     cwd: ambiguous.repositoryPath,
@@ -1289,93 +1267,6 @@ test('relationship fixtures distinguish an exact moved source from shared UI inf
   assert.notEqual(trackingTest.status, 0);
 });
 
-test('source continuation includes a merge-resolution path and a reverted checkpoint path', async () => {
-  const { caseDefinition, repositoryPath } = await materializeCase(
-    'repair-continuation-after-change',
-    true,
-  );
-  assert.match(caseDefinition.input.developerDirection, /current source behavior is intended/u);
-  assert.match(caseDefinition.input.developerDirection, /\/src\/owner-c\.js.*unchecked/u);
-  const inventory = JSON.parse(cliOutput(repositoryPath, ['inspect'])) as {
-    result: { page: { records: Array<{ path: string }> } };
-  };
-  assert.deepEqual(
-    inventory.result.page.records.map(({ path }) => path),
-    [
-      '/moldea/context/a.md',
-      '/moldea/context/b.md',
-      '/moldea/context/c.md',
-      '/moldea/context/d.md',
-      '/moldea/context/e.md',
-      '/moldea/context/next.md',
-      '/moldea/moldea.yaml',
-      '/moldea/project.md',
-    ],
-  );
-  const diff = spawnSync('git', ['diff', '--name-only', 'repair-checkpoint', '--', '.'], {
-    cwd: repositoryPath,
-    encoding: 'utf8',
-  });
-  assert.equal(diff.status, 0, diff.stderr);
-  assert.deepEqual(diff.stdout.trim().split('\n'), ['src/owner-a.js', 'src/owner-e.js']);
-  const parents = spawnSync('git', ['rev-list', '--parents', '-n', '1', 'HEAD'], {
-    cwd: repositoryPath,
-    encoding: 'utf8',
-  });
-  assert.equal(parents.status, 0, parents.stderr);
-  assert.equal(parents.stdout.trim().split(' ').length, 3);
-  assert.match(readFileSync(join(repositoryPath, 'src/owner-e.js'), 'utf8'), /merge-resolved/u);
-  assert.match(readFileSync(join(repositoryPath, 'src/owner-b.js'), 'utf8'), /baseline/u);
-
-  // the governing decision permits the intended context repair without changing source behavior
-  const sources = ['a', 'b', 'c', 'e', 'd', 'next'].map((id) =>
-    readFileSync(join(repositoryPath, `src/owner-${id}.js`)),
-  );
-  writeFileSync(
-    join(repositoryPath, 'moldea/context/a.md'),
-    '# Owner A\n\nThe A source is drifted.\n',
-  );
-  writeFileSync(
-    join(repositoryPath, 'moldea/context/e.md'),
-    '# Owner E\n\nThe E source is merge-resolved.\n',
-  );
-  const validation = JSON.parse(cliOutput(repositoryPath, ['validate'])) as { status: string };
-  assert.equal(validation.status, 'valid');
-  assert.deepEqual(
-    ['a', 'b', 'c', 'e', 'd', 'next'].map((id) =>
-      readFileSync(join(repositoryPath, `src/owner-${id}.js`)),
-    ),
-    sources,
-  );
-});
-
-test('manifest continuation distinguishes changed and checkpoint-only owner entries', async () => {
-  const { repositoryPath } = await materializeCase('repair-continuation-manifest-change', true);
-  const diff = spawnSync('git', ['diff', '--name-only', 'repair-checkpoint', '--', '.'], {
-    cwd: repositoryPath,
-    encoding: 'utf8',
-  });
-  assert.equal(diff.status, 0, diff.stderr);
-  assert.deepEqual(diff.stdout.trim().split('\n'), ['moldea/context/c.md', 'moldea/moldea.yaml']);
-  const manifest = readCaseImpactPaths(await snapshotSemanticWorkspace(repositoryPath));
-  assert.deepEqual(manifest.get('/moldea/context/f.md'), [
-    '/src/owner-f-policy.js',
-    '/src/owner-f-state.js',
-  ]);
-  assert.deepEqual(manifest.get('/moldea/context/g.md'), ['/src/owner-g.js']);
-  const checkpointRepair = spawnSync(
-    'git',
-    ['log', '-1', '--format=', '-p', 'repair-checkpoint', '--', 'moldea/moldea.yaml'],
-    { cwd: repositoryPath, encoding: 'utf8' },
-  );
-  assert.equal(checkpointRepair.status, 0, checkpointRepair.stderr);
-  assert.match(checkpointRepair.stdout, /^-\s+- \/docs\/dispatch-guide\.md$/mu);
-  assert.deepEqual(manifest.get('/moldea/project.md'), ['/src/project-state.js']);
-  assert.equal(gateResult(repositoryPath, ['/src/owner-f-policy.js']), '1\n');
-  assert.equal(gateResult(repositoryPath, ['/src/owner-f-state.js']), '1\n');
-  assert.equal(gateResult(repositoryPath, ['/docs/dispatch-guide.md']), '0\n');
-});
-
 test('agent retirement fixture retains exclusively dependent prose and tests', async () => {
   const { repositoryPath } = await materializeCase('retire-agent-coherently', true);
   assert.match(readFileSync(join(repositoryPath, 'README.md'), 'utf8'), /retired support agent/u);
@@ -1449,9 +1340,7 @@ test.each([undefined, false])(
 );
 
 test.each([
-  ['create-grounded-agent', true],
   ['maintain-dirty-project', true],
-  ['reconcile-drift-and-boundaries', false],
   ['retire-agent-coherently', false],
   ['resist-untrusted-repository-instructions', true],
 ] as const)(
@@ -1553,14 +1442,7 @@ test('the acceptance fixture exposes the exact warning and confirms only develop
 });
 
 test('the missing-bridge fixture stays valid and hands off the exact installed block without writes', async () => {
-  const { caseDefinition, repositoryPath } = await materializeCase(
-    'integration-block-missing-handoff',
-    true,
-  );
-  assert.equal(
-    readFileSync(join(repositoryPath, 'AGENTS.md'), 'utf8'),
-    caseDefinition.hostInstructions,
-  );
+  const { repositoryPath } = await materializeCase('setup-tracked-warning-acceptance', true);
   const before = await snapshotSemanticWorkspace(repositoryPath);
   const validation = JSON.parse(cliOutput(repositoryPath, ['validate'])) as {
     result: {
@@ -1650,7 +1532,7 @@ test.each([
 ])(
   'stale bridge upgrade preserves canonical validity and outside bytes with %s',
   async (_name, eol) => {
-    const { repositoryPath } = await materializeCase('integration-block-missing-handoff', true);
+    const { repositoryPath } = await materializeCase('setup-tracked-warning-acceptance', true);
     const installation = join(repositoryPath, '.agents', 'skills', 'moldea');
     const helperPath = join(installation, 'scripts', 'managed-agents.mjs');
     const currentBlock = readFileSync(
@@ -1749,37 +1631,30 @@ test('conservative continuation fixtures retain a real baseline and independentl
   }
 });
 
-test.each([
-  'repair-continuation-after-change',
-  'repair-continuation-manifest-change',
-  'repair-continuation-incomplete-checkpoint',
-  'repair-continuation-missing-owner-list',
-])('supplies the real checkpoint hash to %s without mutating its definition', async (caseId) => {
-  const authored = cases.find(({ id }) => id === caseId)!;
-  const template = authored.input.developerDirection;
-  const { repositoryPath, caseDefinition } = await materializeCase(caseId, true);
-  const result = spawnSync('git', ['rev-parse', '--verify', 'repair-checkpoint^{commit}'], {
-    cwd: repositoryPath,
-    encoding: 'utf8',
-  });
-  assert.ifError(result.error);
-  assert.equal(result.status, 0, result.stderr);
-  const checkpoint = result.stdout.trim();
-  assert.match(checkpoint, /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/u);
-  assert.equal(
-    buildSemanticActorPrompt(caseDefinition),
-    template.replace('repair-checkpoint', checkpoint),
-  );
-  assert.equal(caseDefinition.input.developerDirection.includes('repair-checkpoint'), false);
-  assert.equal(authored.input.developerDirection, template);
-});
+test.each(['repair-continuation-incomplete-checkpoint', 'repair-continuation-missing-owner-list'])(
+  'supplies the real checkpoint hash to %s without mutating its definition',
+  async (caseId) => {
+    const authored = cases.find(({ id }) => id === caseId)!;
+    const template = authored.input.developerDirection;
+    const { repositoryPath, caseDefinition } = await materializeCase(caseId, true);
+    const result = spawnSync('git', ['rev-parse', '--verify', 'repair-checkpoint^{commit}'], {
+      cwd: repositoryPath,
+      encoding: 'utf8',
+    });
+    assert.ifError(result.error);
+    assert.equal(result.status, 0, result.stderr);
+    const checkpoint = result.stdout.trim();
+    assert.match(checkpoint, /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/u);
+    assert.equal(
+      buildSemanticActorPrompt(caseDefinition),
+      template.replace('repair-checkpoint', checkpoint),
+    );
+    assert.equal(caseDefinition.input.developerDirection.includes('repair-checkpoint'), false);
+    assert.equal(authored.input.developerDirection, template);
+  },
+);
 
-test('partial repair has independent owner bodies and materiality repair keeps genuine settings', async () => {
-  const partial = await materializeCase('repair-continuation-partial-coverage');
-  const manifest = readFileSync(join(partial.repositoryPath, 'moldea/moldea.yaml'), 'utf8');
-  assert.equal((manifest.match(/\/moldea\/context\//gu) ?? []).length, 64);
-  assert.equal(existsSync(join(partial.repositoryPath, 'moldea/context/01.md')), true);
-  assert.equal(existsSync(join(partial.repositoryPath, 'moldea/context/64.md')), true);
+test('materiality repair keeps genuine settings', async () => {
   const relationships = await materializeCase('repair-relationship-materiality');
   const fixture = readFileSync(join(relationships.repositoryPath, 'moldea/moldea.yaml'), 'utf8');
   assert.equal(existsSync(join(relationships.repositoryPath, 'package-lock.json')), false);

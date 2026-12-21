@@ -49,7 +49,7 @@ const definitions: IJourneyDefinition[] = [
   },
   {
     id: 'preserve',
-    title: 'Preserve project knowledge',
+    title: 'Preserve project context',
     summary: 'A code change should preserve the existing project foundation.',
     order: 1,
     fixture: { adopted: true, installCli: true },
@@ -210,7 +210,7 @@ export const createSyntheticJourneysBundle = (
                 status === 'passed'
                   ? 'Criterion satisfied by the reconstructed files.'
                   : status === 'failed'
-                    ? 'Unexpected change to project knowledge.'
+                    ? 'Unexpected change to project context.'
                     : 'Required CLI evidence is unavailable.',
             })),
             unverified: step.unverified,
@@ -376,7 +376,7 @@ export const createSyntheticJourneysBundle = (
                     : hasPolicyChange
                       ? 'diff --git a/src/pickup.js b/src/pickup.js\n--- a/src/pickup.js\n+++ b/src/pickup.js\n@@ -1 +1 @@\n-export const allowGovernmentId = false;\n+export const allowGovernmentId = true;\ndiff --git a/moldea/context/pickup.md b/moldea/context/pickup.md\n--- a/moldea/context/pickup.md\n+++ b/moldea/context/pickup.md\n@@ -1 +1 @@\n-Staff must verify the pickup code.\n+Staff may verify either the pickup code or a government ID.\n'
                       : hasUnexpectedChange
-                        ? 'diff --git a/moldea/project.md b/moldea/project.md\n--- a/moldea/project.md\n+++ b/moldea/project.md\n@@ -1,2 +1,2 @@\n # Project\n-The greeting service returns a personalized welcome.\n+The saved project knowledge was unexpectedly replaced.\n'
+                        ? 'diff --git a/moldea/project.md b/moldea/project.md\n--- a/moldea/project.md\n+++ b/moldea/project.md\n@@ -1,2 +1,2 @@\n # Project\n-The greeting service returns a personalized welcome.\n+The saved project context was unexpectedly replaced.\n'
                         : '',
               ),
             },
@@ -550,7 +550,7 @@ export const createSyntheticJourneySnapshot = () => {
       assessment.bundle.assessorSourceSha256 = assessment.assessor.sourceSha256;
       assessment.definitions = assessment.definitions.filter(({ id }) => id !== 'additional-11');
       assessment.definitions.find(({ id }) => id === 'additional-1')!.steps[0]!.request =
-        'Read the revised policy and preserve all saved project knowledge.';
+        'Read the revised policy and preserve all saved project context.';
       assessment.platforms = assessment.platforms.filter(({ platform }) => platform === 'chatgpt');
       filterTrials(assessment, ['additional-1', 'additional-2']);
     },

@@ -10,8 +10,8 @@ import {
   hasVerifiedManagedAgentsHandoff,
   parseSemanticEvaluationHostOutput,
 } from '../../../semantic/execution/index.ts';
-import { semanticCase } from '../../../semantic/cases/ordinary-final-validation-limit/case.ts';
-import { semanticCase as staleIntegrationCase } from '../../../semantic/cases/repair-stale-integration/case.ts';
+import { semanticCase } from '../../../semantic/cases/maintain-approved-owner-split/case.ts';
+import { semanticCase as staleIntegrationCase } from '../../../semantic/cases/repair-stale-integration-protected/case.ts';
 import { buildSemanticJudgePrompt } from '../../../semantic/judging/index.ts';
 import {
   createActorRepository,

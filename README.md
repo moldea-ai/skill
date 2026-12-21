@@ -34,7 +34,7 @@ Both commands install the portable skill named `moldea`. The skill ships its CLI
 | Understand canonical project state and its repository layout       | [Project state](docs/project-state.md) and [repository format](docs/repository-format.md)     |
 | Plan an agent system                                               | [Planning agent systems](docs/planning-agent-systems.md)                                      |
 | Design agents or project-grounded Agent Skills                     | [Designing agents](docs/designing-agents.md) and [designing skills](docs/designing-skills.md) |
-| Maintain or consolidate accumulated context                           | [Continuous maintenance](docs/continuous-maintenance.md)                                      |
+| Maintain or consolidate accumulated context                        | [Continuous maintenance](docs/continuous-maintenance.md)                                      |
 | Check or fix project context and validate structure                | [Check, fix, and validate](docs/check-fix-validate.md)                                        |
 | Understand warnings, unfinished checks, and large inputs           | [Limitations](docs/limitations.md)                                                            |
 | Inspect compatibility, local tooling, and resource limits          | [Compatibility and local tooling](docs/compatibility-and-local-tooling.md)                    |
@@ -51,7 +51,7 @@ Both commands install the portable skill named `moldea`. The skill ships its CLI
 | Work on documentation and evidence presentation                                    | [Website guide](website/README.md), covering source discovery, builds, evidence and deployment.                                                               |
 | Integrate and deliver changes                                                      | [Task delivery](docs/delivery.md), with ordered stops, operators and verification.                                                                            |
 
-The installed artifact is exactly `moldea/`. `src/` owns development tooling, `docs/` owns public guides, and `website/` presents documentation and selected evidence. Evaluation, provider journeys and website delivery retain their own procedures; they are outside the installed portable skill.
+The installed artifact is exactly `moldea/`. `src/` owns development tooling, `docs/` owns public guides, and `website/` presents documentation and selected evidence. Evaluation, provider journeys and website delivery retain their own procedures; they are outside the installed portable skill. `project-specification/` is a read-only link to moldea's project context in the sibling `platform` checkout; go there for product meaning, naming and decisions, and change that context only in `platform`.
 
 ## Report a problem
 

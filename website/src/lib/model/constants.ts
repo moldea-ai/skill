@@ -35,7 +35,7 @@ export const PRODUCT_PAGE_METADATA = {
   },
   howItWorks: {
     description:
-      'Follow a booking-agent change from relevant project context through connected code, deterministic checks, and saved knowledge for the next coding session.',
+      'Follow a booking-agent change from relevant project context through connected code, deterministic checks, and saved context for the next coding session.',
     route: '/how-it-works/',
     searchText:
       'how it works project context connections changes deterministic checks semantic assessment export coverage next coding agent session',

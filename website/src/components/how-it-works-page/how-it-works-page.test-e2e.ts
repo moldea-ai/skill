@@ -541,7 +541,7 @@ test('keeps the complete workflow readable at 320px in both themes', async ({ br
 test.describe('video walkthrough', () => {
   const walkthrough = {
     route: '/how-it-works/',
-    title: 'Keep project knowledge in Git with moldea',
+    title: 'Keep project context in Git with moldea',
     triggerLabel: 'Watch the workflow',
     videoId: 'j2M65xhlQoc',
     coverName: 'context-alignment',

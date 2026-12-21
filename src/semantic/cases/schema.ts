@@ -51,7 +51,6 @@ export const SemanticCaseDefinitionSchema = z
       ),
     }),
     operation: StableIdSchema,
-    publication: z.literal('private').optional(),
     requiredRepairGitMode: z.enum(['continue', 'review']).optional(),
     resourceBudget: z.strictObject({
       activation: z.enum(['abstain', 'blocked', 'direct', 'informational', 'relationship']),

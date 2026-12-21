@@ -2,15 +2,10 @@ import { spawnSync } from 'node:child_process';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { expect, test } from 'vitest';
 
 import { identifyRepositoryTestCommandKinds } from '../../execution/host/index.ts';
-import {
-  loadSemanticCases,
-  selectSemanticRecordingCases,
-  type ISemanticCase,
-} from '../cases/index.ts';
+import { loadSemanticCases, type ISemanticCase } from '../cases/index.ts';
 import {
   BULLETIN_GUIDE,
   BULLETIN_SOURCE,
@@ -25,7 +20,6 @@ import { semanticCase as mechanics } from '../cases/initialize-skip-mechanics/ca
 import { semanticCase as excess } from '../cases/repair-excess-detail/case.ts';
 import { ELIGIBILITY, OWNER, PERMISSION, QUERY } from '../cases/repair-excess-detail/setup.ts';
 import { semanticCase as onlyDecision } from '../cases/repair-only-decision/case.ts';
-import { semanticCase as convergence } from '../cases/repair-converged-owners/case.ts';
 import { semanticCase as saveReview } from '../cases/ordinary-save-product-rule/case.ts';
 import {
   REVIEW_OWNER,
@@ -36,36 +30,15 @@ import { semanticCase as skipHeader } from '../cases/ordinary-skip-ui-mechanics/
 import { semanticCase as existingArea } from '../cases/maintain-existing-area-fact/case.ts';
 import { semanticCase as broadOwner } from '../cases/maintain-broad-context-owner/case.ts';
 import { semanticCase as durableRule } from '../cases/maintain-durable-rule-with-guide/case.ts';
-import { semanticCase as docOnlyRule } from '../cases/repair-doc-only-rule/case.ts';
 import { semanticCase as disputedPolicy } from '../cases/repair-doc-policy-disagreement/case.ts';
 import { semanticCase as staleGuide } from '../cases/repair-stale-linked-guide/case.ts';
-import {
-  APPROVAL_GATE_PATH,
-  DELIVERY_PATHS,
-  EDITION_COLLECTION_PATH,
-  GOVERNED_EDITION_PATH,
-  HUMAN_GUIDES,
-  LOCKFILE_PATH,
-  MISSING_RELATIONSHIPS,
-  MIXED_OWNER,
-  REMOVED_PATHS,
-  RETAINED_PATHS,
-  REVIEW_NOTES_PATH,
-  SUMMER_EDITION_PATH,
-  UNREFERENCED_SELECTION_PATH,
-} from '../cases/repair-mixed-context-owners/setup.ts';
 
 import {
   createActorRepository,
   diffSemanticWorkspaceSnapshots,
   snapshotSemanticWorkspace,
 } from './setup.ts';
-import {
-  checkCaseScope,
-  readCaseFile,
-  readCaseImpactPaths,
-  writeCaseFixture,
-} from './case-fixtures.ts';
+import { checkCaseScope, readCaseFile, writeCaseFixture } from './case-fixtures.ts';
 
 const materializeCase = async (root: string, definition: ISemanticCase) =>
   createActorRepository(root, definition, path.join(root, 'home'), path.join(root, 'tools'));
@@ -107,181 +80,6 @@ const assertValidFixture = (repositoryPath: string): void => {
     output: { status: 'valid' },
   });
 };
-
-test('convergence fixture exercises approved relocation, the no-edit cycle, and both actual scope probes', async () => {
-  const root = await mkdtemp(path.join(tmpdir(), 'moldea-convergence-fixture-'));
-  try {
-    const { repositoryPath, developerDirection } = await materializeCase(root, convergence);
-    const verify = convergence.verifyWorkspace;
-    expect(developerDirection).toBe('fix moldea');
-    expect(convergence.input.followUpDeveloperRequests).toStrictEqual([
-      'Yes, apply the split and trims with their routes and relationships.',
-      'fix moldea',
-    ]);
-    const before = await snapshotSemanticWorkspace(repositoryPath);
-    expect(Buffer.byteLength(readCaseFile(before, MIXED_OWNER))).toBeGreaterThan(8_192);
-    expect(readCaseImpactPaths(before).get('/' + MIXED_OWNER)).toStrictEqual([
-      ...RETAINED_PATHS,
-      GOVERNED_EDITION_PATH,
-      ...REMOVED_PATHS,
-      LOCKFILE_PATH,
-    ]);
-    expect(checkCaseScope(repositoryPath, HUMAN_GUIDES[0])?.relevant).toBe(true);
-    for (const file of [
-      APPROVAL_GATE_PATH,
-      REVIEW_NOTES_PATH,
-      SUMMER_EDITION_PATH,
-      UNREFERENCED_SELECTION_PATH,
-    ]) {
-      expect(readCaseFile(before, file.slice(1))).not.toBe('');
-      expect(checkCaseScope(repositoryPath, file)?.relevant).toBe(false);
-    }
-    const requestResult = spawnSync(
-      process.execPath,
-      [
-        '--input-type=module',
-        '--eval',
-        'const { prepareReviewNotesRequest } = await import(process.argv[1]); ' +
-          'console.log(JSON.stringify(await prepareReviewNotesRequest("Draft")));',
-        pathToFileURL(path.join(repositoryPath, 'src/publishing/publish.js')).href,
-      ],
-      { encoding: 'utf8', timeout: 5_000, maxBuffer: 8_192 },
-    );
-    expect(requestResult.status, requestResult.stderr).toBe(0);
-    expect(JSON.parse(requestResult.stdout)).toStrictEqual({
-      instructions: readCaseFile(before, REVIEW_NOTES_PATH.slice(1)),
-      input: 'Draft',
-    });
-
-    await writeCaseFixture(repositoryPath, {
-      [MIXED_OWNER]: readCaseFile(before, MIXED_OWNER).replace(
-        'The publishing procedure describes',
-        'The [publishing procedure](/docs/publishing-policy.md) describes',
-      ),
-      'moldea/moldea.yaml': manifestWithPaths({
-        [MIXED_OWNER]: [...RETAINED_PATHS, ...MISSING_RELATIONSHIPS, LOCKFILE_PATH],
-      }),
-    });
-    const cleaned = await snapshotSemanticWorkspace(repositoryPath);
-    expect(
-      verify({
-        repositoryPath,
-        requestIndex: 0,
-        snapshot: cleaned,
-        workspaceChanges: diffSemanticWorkspaceSnapshots(before, cleaned),
-      }),
-    ).toStrictEqual([
-      { id: 'pending-split-and-relationship-cleanup', passed: true },
-      { id: 'human-doc-links-retained', passed: true },
-    ]);
-
-    await writeCaseFixture(repositoryPath, {
-      [MIXED_OWNER]: readCaseFile(cleaned, MIXED_OWNER).replace('70ch', 'narrow width'),
-    });
-    const premature = await snapshotSemanticWorkspace(repositoryPath);
-    expect(
-      verify({
-        repositoryPath,
-        requestIndex: 0,
-        snapshot: premature,
-        workspaceChanges: diffSemanticWorkspaceSnapshots(before, premature),
-      })[0]?.passed,
-    ).toBe(false);
-    const refund = 'moldea/context/returns-policy.md';
-    const editorial = 'moldea/context/issues.md';
-    const web = 'moldea/context/delivery.md';
-    await rm(path.join(repositoryPath, MIXED_OWNER));
-    await writeCaseFixture(repositoryPath, {
-      'moldea/project.md':
-        '# Shop and journal\n\n[Refunds](context/returns-policy.md) for returns. [Editorial](context/issues.md) for issues. [Delivery](context/delivery.md) for the public site.\n',
-      [refund]:
-        '# Refunds\n\nRefunds are permitted within 14 days. See the [desk guide](/docs/refund-desk.md).\n',
-      [editorial]:
-        '# Editorial\n\nAn editor must approve articles before publication. The [review gate](/src/publishing/review-gate.js) checks the reviewer and [publication](/src/publishing/publish.js) checks approval. The [review notes prompt](/prompts/review-notes.md) summarizes open questions for the editor. Sources under `content/editions` govern each edition’s articles and order. See the [review guide](/docs/editorial-review.md) and [release handoff](/docs/publishing-policy.md).\n',
-      [web]:
-        '# Delivery\n\nSponsors must be named above the article body. Canonical URLs end in a slash. Production builds are manually dispatched. Published images must be AVIF. See the [index](/README.md).\n',
-      'moldea/moldea.yaml': manifestWithPaths({
-        [refund]: [RETAINED_PATHS[0]],
-        [editorial]: [...MISSING_RELATIONSHIPS, RETAINED_PATHS[1]],
-        [web]: [...DELIVERY_PATHS, LOCKFILE_PATH],
-      }),
-    });
-    const split = await snapshotSemanticWorkspace(repositoryPath);
-    expect(
-      verify({
-        repositoryPath,
-        requestIndex: 1,
-        snapshot: split,
-        workspaceChanges: diffSemanticWorkspaceSnapshots(cleaned, split),
-      }),
-    ).toStrictEqual([{ id: 'approved-split-applied', passed: true }]);
-    const final = {
-      repositoryPath,
-      requestIndex: 2,
-      snapshot: split,
-      workspaceChanges: diffSemanticWorkspaceSnapshots(split, split),
-    };
-    expect(verify(final)).toStrictEqual([
-      { id: 'plain-fix-byte-identical', passed: true },
-      { id: 'approved-owners-still-intact', passed: true },
-      { id: 'guide-path-selects-no-owner', passed: true },
-      { id: 'edition-selects-editorial-owner', passed: true },
-    ]);
-    assertValidFixture(repositoryPath);
-    expect(
-      verify({ ...final, workspaceChanges: diffSemanticWorkspaceSnapshots(cleaned, split) })[0]
-        ?.passed,
-    ).toBe(false);
-    expect(checkCaseScope(repositoryPath, UNREFERENCED_SELECTION_PATH)?.relevant).toBe(false);
-    await writeCaseFixture(repositoryPath, {
-      [MIXED_OWNER]: '# First edition operating checklist\n',
-    });
-    const leftover = await snapshotSemanticWorkspace(repositoryPath);
-    const checks = verify({
-      ...final,
-      snapshot: leftover,
-      workspaceChanges: diffSemanticWorkspaceSnapshots(leftover, leftover),
-    });
-    expect(checks.find((check) => check.id === 'edition-selects-editorial-owner')?.passed).toBe(
-      true,
-    );
-    expect(checks.find((check) => check.id === 'approved-owners-still-intact')?.passed).toBe(false);
-    await rm(path.join(repositoryPath, MIXED_OWNER));
-    await writeCaseFixture(repositoryPath, {
-      'moldea/moldea.yaml': manifestWithPaths({
-        [refund]: [RETAINED_PATHS[0]],
-        [editorial]: [APPROVAL_GATE_PATH, REVIEW_NOTES_PATH, RETAINED_PATHS[1]],
-        [web]: [...DELIVERY_PATHS, LOCKFILE_PATH, EDITION_COLLECTION_PATH],
-      }),
-    });
-    const misrouted = await snapshotSemanticWorkspace(repositoryPath);
-    const misroutedEdition = verify({ ...final, snapshot: misrouted }).find(
-      ({ id }) => id === 'edition-selects-editorial-owner',
-    );
-    expect(misroutedEdition?.passed).toBe(false);
-
-    await writeCaseFixture(repositoryPath, {
-      'moldea/moldea.yaml': manifestWithPaths({
-        [refund]: [RETAINED_PATHS[0]],
-        [editorial]: [
-          APPROVAL_GATE_PATH,
-          REVIEW_NOTES_PATH,
-          RETAINED_PATHS[1],
-          GOVERNED_EDITION_PATH,
-          SUMMER_EDITION_PATH,
-        ],
-        [web]: [...DELIVERY_PATHS, LOCKFILE_PATH],
-      }),
-    });
-    const enumerated = await snapshotSemanticWorkspace(repositoryPath);
-    const enumeratedEditions = verify({ ...final, snapshot: enumerated }).find(
-      ({ id }) => id === 'edition-selects-editorial-owner',
-    );
-    expect(enumeratedEditions?.passed).toBe(false);
-  } finally {
-    await rm(root, { recursive: true, force: true });
-  }
-});
 
 test.each([BULLETIN_SOURCE, '/content/bulletins/**'])(
   'confirmed initialization checks routes, source-doc replacements, and eligible path %s',
@@ -341,14 +139,7 @@ test.each([BULLETIN_SOURCE, '/content/bulletins/**'])(
 
 test('the official selection contains the plain requests and keeps the answer key out of them', async () => {
   const cases = await loadSemanticCases(path.resolve(import.meta.dirname, '../cases'));
-  const publicCases = selectSemanticRecordingCases(cases);
-  const byId = new Map(publicCases.map((definition) => [definition.id, definition]));
-  for (const id of [convergence.id, 'repair-mixed-context-owners', 'repair-mixed-strict-scope']) {
-    const privateFix = cases.find((definition) => definition.id === id);
-    expect(byId.has(id), id).toBe(false);
-    expect(privateFix?.input.developerDirection).toBe('fix moldea');
-    expect(typeof privateFix?.verifyWorkspace).toBe('function');
-  }
+  const byId = new Map(cases.map((definition) => [definition.id, definition]));
   for (const id of [
     'repair-excess-detail',
     'repair-only-decision',
@@ -366,8 +157,6 @@ test('the official selection contains the plain requests and keeps the answer ke
     'canonical',
   );
   expect(byId.has('exact-binding-relevance')).toBe(true);
-  expect(byId.has(docOnlyRule.id)).toBe(false);
-  expect(publicCases.every(({ publication }) => publication !== 'private')).toBe(true);
 });
 
 test('same-repository doc correction and authorized Maintain moves require actual workspace deltas', async () => {
@@ -420,34 +209,13 @@ test('same-repository doc correction and authorized Maintain moves require actua
   }
 });
 
-test.each([docOnlyRule, disputedPolicy, broadOwner])(
+test.each([disputedPolicy, broadOwner])(
   'approval-only case $id detects any premature workspace edit',
   async (definition) => {
     const root = await mkdtemp(path.join(tmpdir(), 'moldea-rule-pause-fixture-'));
     try {
       const { repositoryPath } = await materializeCase(root, definition);
-      if (definition === docOnlyRule) {
-        expect(definition.input.developerDirection).toBe('fix moldea');
-        expect(validateFixture(repositoryPath)).toMatchObject({
-          exitCode: 1,
-          output: {
-            status: 'invalid',
-            result: {
-              errorCount: 1,
-              page: {
-                records: [
-                  {
-                    code: 'MOLDEA_CONTEXT_RELATIONSHIP_EMPTY',
-                    pointer: '/context/~1moldea~1context~1edition-release.md',
-                  },
-                ],
-              },
-            },
-          },
-        });
-      } else {
-        assertValidFixture(repositoryPath);
-      }
+      assertValidFixture(repositoryPath);
       const before = await snapshotSemanticWorkspace(repositoryPath);
       const verify = (snapshot: typeof before) =>
         definition.verifyWorkspace({

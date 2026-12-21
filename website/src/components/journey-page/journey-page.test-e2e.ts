@@ -158,7 +158,7 @@ test('groups a failed check with its explanation and the captured unexpected fil
   const check = result.locator('[data-journey-check="failed"]');
   await expect(check).toContainText('Expected no file changes');
   await expect(check).toContainText('Failed');
-  await expect(check).toContainText('Unexpected change to project knowledge.');
+  await expect(check).toContainText('Unexpected change to project context.');
   await expect(result.locator('[data-local-checks] [data-status-badge]')).toHaveCount(0);
 });
 
@@ -199,7 +199,7 @@ test('preserves each provider request revision and raw source identity', async (
   const chatgpt = page.locator('[data-journey-provider="chatgpt"]');
   const claude = page.locator('[data-journey-provider="claude"]');
   await expect(chatgpt.locator('[data-journey-request]')).toHaveText(
-    'Read the revised policy and preserve all saved project knowledge.',
+    'Read the revised policy and preserve all saved project context.',
   );
   await page.getByRole('tab', { name: 'Claude', exact: true }).click();
   await expect(claude.locator('[data-journey-request]')).toHaveText(

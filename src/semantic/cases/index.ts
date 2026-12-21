@@ -19,7 +19,7 @@ export { SemanticCaseDefinitionSchema } from './schema.ts';
 
 // authoring and discovery
 export { defineSemanticCase } from './define.ts';
-export { loadSemanticCases, selectSemanticRecordingCases } from './loader.ts';
+export { loadSemanticCases } from './loader.ts';
 
 // fixture checkpoint requests
 export {

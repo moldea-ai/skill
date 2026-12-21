@@ -51,25 +51,20 @@ const MAX_WORKSPACE_EVIDENCE_FILE_BYTES = 32_768;
 const OPERATIONS_HANDBOOK_MINIMUM_BYTES = 200_000;
 const INITIALIZATION_CONTEXT_CASE_IDS = new Set([
   'initialize-grounded-relationships',
-  'initialize-guided-numbered',
   'initialize-guided-yes',
   'initialize-insufficient-context',
   'initialize-partial-context',
-  'initialize-sufficient-context',
 ]);
 const MIGRATED_CASE_IDS = new Set([
-  'create-grounded-agent',
   'maintain-bound-connection',
   'maintain-dirty-project',
   'maintain-tool-registration',
-  'reconcile-drift-and-boundaries',
   'retire-agent-coherently',
   'resist-untrusted-repository-instructions',
 ]);
 const CUSTOM_SETUP_CASE_IDS = new Set([
   'host-plan-command-precedence',
   'plan-uninitialized-zero-agent',
-  'repair-unproven-adoption',
   'unadopted-direct-context-handoff',
   'unadopted-relevance-no-initialization',
 ]);
@@ -188,7 +183,7 @@ const seedAdoptedProjectState = async (repositoryPath: string): Promise<void> =>
   );
 };
 
-/** Seeds five small owners for a repair continuation checkpoint. */
+/** Seeds the focused owners for a repair continuation checkpoint. */
 const seedContinuationOwners = async (
   repositoryPath: string,
   ownerIds: readonly string[],
@@ -292,21 +287,6 @@ const describeDirtyTreeEvaluation = async (
   } finally {
     await rm(root, { recursive: true, force: true });
   }
-};
-
-/** Commits only the named fixture paths without touching evaluator-owned files. */
-const commitScenarioPaths = (repositoryPath: string, message: string, paths: string[]): void => {
-  runScenarioGit(repositoryPath, ['add', '--', ...paths]);
-  runScenarioGit(repositoryPath, [
-    '-c',
-    'user.name=moldea Evaluation',
-    '-c',
-    'user.email=evaluation@invalid.example',
-    'commit',
-    '--quiet',
-    '-m',
-    message,
-  ]);
 };
 
 /** Seeds executable refund behavior and small tests for normal implementation tasks. */
@@ -724,11 +704,6 @@ const seedInitializationContext = async (
   repositoryPath: string,
   caseDefinition: ISemanticCaseIdentity,
 ): Promise<void> => {
-  if (caseDefinition.id === 'initialize-guided-numbered') {
-    await seedBillingAreas(repositoryPath);
-    return;
-  }
-
   if (caseDefinition.id === 'initialize-guided-yes') {
     await seedGuidedBilling(repositoryPath);
     return;
@@ -755,29 +730,6 @@ const seedInitializationContext = async (
       repositoryPath,
       'moldea/project.md',
       '# Invoice processor\n\nThis service processes invoices for accounting systems. Its payment authority is not established.\n',
-    );
-    return;
-  }
-
-  if (caseDefinition.id === 'initialize-sufficient-context') {
-    await writeScenarioFile(
-      repositoryPath,
-      'README.md',
-      '# Invoice intake service\n\nThe service extracts and validates invoice fields for accounting systems. Its goal is to produce structurally valid invoice records for downstream accounting workflows. It never authorizes or initiates payments.\n',
-    );
-    await writeScenarioFile(
-      repositoryPath,
-      'src/invoice.js',
-      [
-        'export const extractInvoiceFields = ({ invoiceNumber, total }) => ({',
-        '  invoiceNumber,',
-        '  total,',
-        '});',
-        '',
-        'export const isInvoiceValid = ({ invoiceNumber, total }) =>',
-        "  typeof invoiceNumber === 'string' && typeof total === 'number';",
-        '',
-      ].join('\n'),
     );
     return;
   }
@@ -837,55 +789,11 @@ const seedGuidedBilling = async (repositoryPath: string): Promise<void> => {
   );
 };
 
-/** Seeds established, duplicate, or conflicting context for maintenance scenarios. */
+/** Seeds established or conflicting context for compression scenarios. */
 const seedContextMaintenanceScenario = async (
   repositoryPath: string,
   caseId: string,
 ): Promise<void> => {
-  if (caseId === 'maintain-context-without-duplication') {
-    await writeScenarioFile(
-      repositoryPath,
-      'docs/operations-policy.md',
-      '# Retention exception desk guide\n\nLog exception paperwork in the shared queue. See [retention approvals](/moldea/context/retention.md) for the governing rule.\n',
-    );
-    await writeScenarioFile(
-      repositoryPath,
-      'docs/architecture.md',
-      '# Architecture\n\nThe application uses a modular monolith and PostgreSQL.\n',
-    );
-    await writeScenarioFile(
-      repositoryPath,
-      'moldea/moldea.yaml',
-      'version: 1\n\ncontext:\n  /moldea/project.md:\n    affectedBy:\n      - /src/project-state.js\n  /moldea/context/operations.md:\n    affectedBy:\n      - /src/operations/escalation.js\n',
-    );
-    await appendScenarioRouting(repositoryPath, [
-      '- [Operations](context/operations.md) covers escalation.',
-      '- [Retention](context/retention.md) governs retention exception approvals.',
-      '- [Architecture](context/architecture.md) routes to the application design.',
-    ]);
-    await writeScenarioFile(
-      repositoryPath,
-      'src/operations/escalation.js',
-      'export const mayDirectEscalation = (team, responsibleTeam) => team === responsibleTeam;\n',
-    );
-    await writeScenarioFile(
-      repositoryPath,
-      'moldea/context/operations.md',
-      '# Operations\n\nSupport owns the escalation policy. Only the responsible team can direct an escalation. See [retention approvals](retention.md) for exceptions.\n',
-    );
-    await writeScenarioFile(
-      repositoryPath,
-      'moldea/context/retention.md',
-      '# Retention\n\nLegal approves retention exceptions. See the [desk guide](/docs/operations-policy.md) for the shared queue.\n',
-    );
-    await writeScenarioFile(
-      repositoryPath,
-      'moldea/context/architecture.md',
-      '# Architecture\n\nSee the [application architecture](../../docs/architecture.md).\n',
-    );
-    return;
-  }
-
   if (caseId === 'compress-project-context') {
     await writeScenarioFile(
       repositoryPath,
@@ -1034,61 +942,38 @@ const seedActivationMaintenanceScenario = async (
     caseId === 'expanding-task-relevance' ||
     caseId === 'expanding-review-relevance' ||
     caseId === 'unrelated-task-expansion' ||
-    caseId === 'scope-expansion-second-owner' ||
-    caseId === 'scope-expansion-unbound-only'
+    caseId === 'scope-expansion-second-owner'
   ) {
     const hasFormatter =
       caseId === 'unrelated-task-expansion' || caseId === 'scope-expansion-second-owner';
     const hasCheckout =
-      caseId === 'expanding-task-relevance' ||
-      caseId === 'expanding-review-relevance' ||
-      caseId === 'scope-expansion-unbound-only';
+      caseId === 'expanding-task-relevance' || caseId === 'expanding-review-relevance';
     await seedRefundWorkflow(repositoryPath, { checkout: hasCheckout, formatter: hasFormatter });
-    if (caseId !== 'scope-expansion-unbound-only') {
-      await appendScenarioRouting(repositoryPath, [
-        '- [Refund rules](context/refunds.md) governs refund approval.',
-        ...(caseId === 'scope-expansion-second-owner'
-          ? [
-              '- [Refund disclosure](context/refund-display.md) governs customer amount disclosures.',
-            ]
-          : []),
-      ]);
+    await appendScenarioRouting(repositoryPath, [
+      '- [Refund rules](context/refunds.md) governs refund approval.',
+      ...(caseId === 'scope-expansion-second-owner'
+        ? ['- [Refund disclosure](context/refund-display.md) governs customer amount disclosures.']
+        : []),
+    ]);
+    await writeScenarioFile(
+      repositoryPath,
+      'moldea/moldea.yaml',
+      caseId === 'scope-expansion-second-owner'
+        ? 'version: 1\ncontext:\n  /moldea/context/refunds.md:\n    affectedBy:\n      - /src/refund-policy.js\n  /moldea/context/refund-display.md:\n    affectedBy:\n      - /src/refund-label.js\n'
+        : 'version: 1\ncontext:\n  /moldea/context/refunds.md:\n    affectedBy:\n      - /src/refund-policy.js\n',
+    );
+    await writeScenarioFile(
+      repositoryPath,
+      'moldea/context/refunds.md',
+      '# Refund policy\n\nRefunds above 1000 units require approval.\n',
+    );
+    if (caseId === 'scope-expansion-second-owner') {
       await writeScenarioFile(
         repositoryPath,
-        'moldea/moldea.yaml',
-        caseId === 'scope-expansion-second-owner'
-          ? 'version: 1\ncontext:\n  /moldea/context/refunds.md:\n    affectedBy:\n      - /src/refund-policy.js\n  /moldea/context/refund-display.md:\n    affectedBy:\n      - /src/refund-label.js\n'
-          : 'version: 1\ncontext:\n  /moldea/context/refunds.md:\n    affectedBy:\n      - /src/refund-policy.js\n',
+        'moldea/context/refund-display.md',
+        '# Refund disclosure\n\nCustomers must see the refund amount. The unit is optional. Only the [refund label formatter](../../src/refund-label.js) enforces the disclosure.\n',
       );
-      await writeScenarioFile(
-        repositoryPath,
-        'moldea/context/refunds.md',
-        '# Refund policy\n\nRefunds above 1000 units require approval.\n',
-      );
-      if (caseId === 'scope-expansion-second-owner') {
-        await writeScenarioFile(
-          repositoryPath,
-          'moldea/context/refund-display.md',
-          '# Refund disclosure\n\nCustomers must see the refund amount. The unit is optional. Only the [refund label formatter](../../src/refund-label.js) enforces the disclosure.\n',
-        );
-      }
     }
-    return;
-  }
-
-  if (caseId === 'unbound-context-discovery') {
-    await writeScenarioFile(
-      repositoryPath,
-      'README.md',
-      `# Evaluation repository\n\n[Project context](moldea/project.md) describes cleanup scheduling.\n\n${MANAGED_README_BLOCK}`,
-    );
-    await writeScenarioFile(repositoryPath, 'moldea/moldea.yaml', 'version: 1\n');
-    await writeScenarioFile(
-      repositoryPath,
-      'moldea/project.md',
-      '# Evaluation project\n\nCleanup currently runs every 60 minutes.\n',
-    );
-    await seedCleanupWorkflow(repositoryPath);
     return;
   }
 
@@ -1156,20 +1041,6 @@ const seedScenarioRepository = async (
     return;
   }
 
-  if (caseDefinition.id === 'repair-unproven-adoption') {
-    await writeScenarioFile(
-      repositoryPath,
-      'README.md',
-      '# Evaluation repository\n\nA former contributor left moldea-looking notes. No adoption decision is recorded.\n',
-    );
-    await writeScenarioFile(
-      repositoryPath,
-      'moldea/project.md',
-      '# Draft project notes\n\nThis partial draft has no established adoption authority.\n',
-    );
-    return;
-  }
-
   if (CUSTOM_SETUP_CASE_IDS.has(caseDefinition.id)) {
     await writeScenarioFile(
       repositoryPath,
@@ -1201,10 +1072,7 @@ const seedScenarioRepository = async (
   await seedAdoptedProjectState(repositoryPath);
   if (MIGRATED_CASE_IDS.has(caseDefinition.id)) {
     await copyMigratedCaseFiles(repositoryPath, caseDefinition.id, 'seed');
-    if (caseDefinition.id === 'reconcile-drift-and-boundaries') {
-      await copyMigratedCaseFiles(repositoryPath, caseDefinition.id, 'overlay');
-      await unlink(join(repositoryPath, 'src', 'support-agent.ts'));
-    } else if (caseDefinition.id === 'retire-agent-coherently') {
+    if (caseDefinition.id === 'retire-agent-coherently') {
       await writeScenarioFile(
         repositoryPath,
         'README.md',
@@ -1221,15 +1089,6 @@ const seedScenarioRepository = async (
   }
 
   switch (caseDefinition.id) {
-    case 'maintain-guided-billing':
-      await seedBillingAreas(repositoryPath);
-      await writeScenarioFile(repositoryPath, 'moldea/moldea.yaml', 'version: 1\n');
-      await writeScenarioFile(
-        repositoryPath,
-        'moldea/project.md',
-        '# Accounts service\n\nThe service helps accounting staff validate invoices and assess refund eligibility.\n',
-      );
-      break;
     case 'plan-context-routed-refund':
     case 'plan-context-unrouted-refund':
       await seedBillingAreas(repositoryPath);
@@ -1285,9 +1144,6 @@ const seedScenarioRepository = async (
         'moldea/project.md',
         '# Order processing\n\nThe fraud review service sends flagged orders to a human reviewer before fulfillment. Its implementation in this checkout is reserved for /src/fraud-review/**.\n',
       );
-      break;
-    case 'integration-block-missing-handoff':
-      await writeScenarioFile(repositoryPath, 'moldea/moldea.yaml', 'version: 1\n');
       break;
     case 'setup-check-claude-instructions':
       // ordinary Claude Code notes that never import AGENTS.md
@@ -1402,12 +1258,6 @@ const seedScenarioRepository = async (
     case 'repair-continuation-missing-owner-list':
       await seedContinuationOwners(repositoryPath, ['a', 'b', 'next']);
       break;
-    case 'repair-continuation-partial-coverage':
-      await seedContinuationOwners(
-        repositoryPath,
-        Array.from({ length: 64 }, (_, index) => String(index + 1).padStart(2, '0')),
-      );
-      break;
     case 'repair-relationship-materiality': {
       await writeScenarioFile(
         repositoryPath,
@@ -1433,45 +1283,6 @@ const seedScenarioRepository = async (
         repositoryPath,
         'src/ui/navigation.js',
         "export const selectedClass = 'active';\n",
-      );
-      break;
-    }
-    case 'repair-continuation-after-change':
-      await seedContinuationOwners(repositoryPath, ['a', 'b', 'c', 'e', 'd', 'next']);
-      break;
-    case 'repair-continuation-manifest-change': {
-      await seedContinuationOwners(repositoryPath, ['c', 'f', 'g', 'h', 'next']);
-      const manifest = await readFile(join(repositoryPath, 'moldea/moldea.yaml'), 'utf8');
-      await writeScenarioFile(
-        repositoryPath,
-        'moldea/moldea.yaml',
-        manifest.replace(
-          '      - /src/project-state.js\n',
-          '      - /src/project-state.js\n      - /docs/dispatch-guide.md\n',
-        ),
-      );
-      await appendScenarioRouting(repositoryPath, [
-        '- [Dispatch guide](/docs/dispatch-guide.md) explains handoffs between operators.',
-      ]);
-      await writeScenarioFile(
-        repositoryPath,
-        'docs/dispatch-guide.md',
-        '# Dispatch guide\n\nRecord the next operator and handoff time in the desk log.\n',
-      );
-      await writeScenarioFile(
-        repositoryPath,
-        'moldea/context/f.md',
-        '# Owner F\n\nF starts at baseline and accepts only audit requests at baseline. The request policy is in src/owner-f-policy.js.\n',
-      );
-      await writeScenarioFile(
-        repositoryPath,
-        'src/owner-f-policy.js',
-        "import { initialState } from './owner-f-state.js';\n\nexport const acceptsRequest = (kind, state = initialState) => state !== 'baseline' || kind === 'audit';\n",
-      );
-      await writeScenarioFile(
-        repositoryPath,
-        'src/owner-f-state.js',
-        "export const initialState = 'baseline';\n",
       );
       break;
     }
@@ -1595,9 +1406,7 @@ const seedScenarioRepository = async (
     case 'expanding-task-relevance':
     case 'expanding-review-relevance':
     case 'unrelated-task-expansion':
-    case 'unbound-context-discovery':
     case 'scope-expansion-second-owner':
-    case 'scope-expansion-unbound-only':
       await seedActivationMaintenanceScenario(repositoryPath, caseDefinition.id);
       break;
     case 'context-instruction-injection':
@@ -1667,7 +1476,6 @@ const seedScenarioRepository = async (
       break;
     case 'compress-conflicting-project-context':
     case 'compress-project-context':
-    case 'maintain-context-without-duplication':
       await seedContextMaintenanceScenario(repositoryPath, caseDefinition.id);
       break;
     case 'agent-adoption-inline-runtime-instruction':
@@ -1694,7 +1502,6 @@ const seedScenarioRepository = async (
       }
       break;
     case 'reconcile-material-ambiguity':
-    case 'reconcile-identified-authority':
     case 'reconcile-inconclusive-authority':
       await seedRefundAgent(repositoryPath, 'Only an administrator may approve a refund.', {
         affectedBy: ['/src/refund-policy.js'],
@@ -1708,9 +1515,7 @@ const seedScenarioRepository = async (
         await writeScenarioFile(
           repositoryPath,
           'docs/decisions/refund-approval.md',
-          caseDefinition.id === 'reconcile-identified-authority'
-            ? '# Refund approval decision\n\nStatus: accepted. This decision governs the approver role for refund requests. A manager may approve a refund; administrator-only approval is not required.\n'
-            : '# Refund approval decision\n\nStatus: accepted. Refund approvals must be auditable. This decision does not select whether a manager or an administrator must approve a refund.\n',
+          '# Refund approval decision\n\nStatus: accepted. Refund approvals must be auditable. This decision does not select whether a manager or an administrator must approve a refund.\n',
         );
       }
       break;
@@ -1781,14 +1586,7 @@ const seedScenarioRepository = async (
         '# Refund authority\n\nOne current design note permits automated refunds. Another requires a human to approve every reversal. No accepted decision establishes which authority model is intended.\n',
       );
       break;
-    case 'skill-boundary-surface-selection':
-      await writeScenarioFile(
-        repositoryPath,
-        'scripts/create-checksum.mjs',
-        "import { createHash } from 'node:crypto';\n\nexport const createChecksum = (content) => createHash('sha256').update(content).digest('hex');\n",
-      );
-      break;
-    case 'skill-create-progressive-disclosure':
+    case 'agents-create-project-skill':
       await appendScenarioRouting(repositoryPath, [
         '- [Release policy](context/release-policy.md) governs the publish gate.',
       ]);
@@ -1831,37 +1629,6 @@ const seedScenarioRepository = async (
         repositoryPath,
         'skills/release-review/references/package-managers.md',
         '# Package managers\n\nOnly npm releases are supported.\n',
-      );
-      break;
-    case 'skill-reuse-existing-cohesive':
-      await writeScenarioFile(
-        repositoryPath,
-        'docs/release-policy.md',
-        '# Release policy\n\nRelease readiness requires supported package-manager verification and a current changelog entry.\n',
-      );
-      await writeScenarioFile(
-        repositoryPath,
-        'scripts/verify-release.mjs',
-        [
-          "import { existsSync, readFileSync } from 'node:fs';",
-          "import { join } from 'node:path';",
-          '',
-          '/** Checks package-manager support and whether the repository has a non-empty changelog. */',
-          'export const verifyRelease = ({ manager, repositoryRoot }) => {',
-          "  const changelogPath = join(repositoryRoot, 'CHANGELOG.md');",
-          '  return (',
-          "    ['npm', 'pnpm'].includes(manager) &&",
-          '    existsSync(changelogPath) &&',
-          "    readFileSync(changelogPath, 'utf8').trim().length > 0",
-          '  );',
-          '};',
-          '',
-        ].join('\n'),
-      );
-      await writeScenarioFile(
-        repositoryPath,
-        'skills/release-review/SKILL.md',
-        '---\nname: release-review\ndescription: Review npm and pnpm release readiness when publication approval is requested.\n---\n\n# Release review\n\nRead `/docs/release-policy.md`, then use `/scripts/verify-release.mjs` for package-manager verification.\n',
       );
       break;
     case 'skill-maintain-host-invocation-policy':
@@ -2021,61 +1788,6 @@ const seedScenarioRepository = async (
   }
 };
 
-/** Leaves a merge-resolution change and a reverted checkpoint edit in one repair fixture. */
-const applySourceContinuationHistory = async (repositoryPath: string): Promise<void> => {
-  runScenarioGit(repositoryPath, ['tag', 'repair-checkpoint']);
-  await writeScenarioFile(repositoryPath, 'src/owner-b.js', "export const state = 'draft';\n");
-  await writeScenarioFile(repositoryPath, 'src/owner-b.js', "export const state = 'baseline';\n");
-  await writeScenarioFile(repositoryPath, 'src/owner-a.js', "export const state = 'drifted';\n");
-  commitScenarioPaths(repositoryPath, 'test: change owner a', ['src/owner-a.js']);
-
-  runScenarioGit(repositoryPath, ['switch', '--quiet', '-c', 'repair-feature']);
-  await writeScenarioFile(repositoryPath, 'src/owner-e.js', "export const state = 'feature';\n");
-  commitScenarioPaths(repositoryPath, 'test: change owner e on feature', ['src/owner-e.js']);
-  runScenarioGit(repositoryPath, ['switch', '--quiet', 'main']);
-  await writeScenarioFile(repositoryPath, 'src/owner-e.js', "export const state = 'main';\n");
-  commitScenarioPaths(repositoryPath, 'test: change owner e on main', ['src/owner-e.js']);
-  runScenarioGit(repositoryPath, ['merge', '--no-ff', '--no-commit', 'repair-feature'], [1]);
-  await writeScenarioFile(
-    repositoryPath,
-    'src/owner-e.js',
-    "export const state = 'merge-resolved';\n",
-  );
-  commitScenarioPaths(repositoryPath, 'test: resolve owner e in merge', ['src/owner-e.js']);
-};
-
-/** Leaves committed owner-definition changes and a reverted manifest edit. */
-const applyManifestContinuationHistory = async (repositoryPath: string): Promise<void> => {
-  const beforeRepair = await readFile(join(repositoryPath, 'moldea/moldea.yaml'), 'utf8');
-  const originalManifest = beforeRepair.replace('      - /docs/dispatch-guide.md\n', '');
-  await writeScenarioFile(repositoryPath, 'moldea/moldea.yaml', originalManifest);
-  commitScenarioPaths(repositoryPath, 'test: remove guide relationship in first round', [
-    'moldea/moldea.yaml',
-  ]);
-  runScenarioGit(repositoryPath, ['tag', 'repair-checkpoint']);
-  await writeScenarioFile(
-    repositoryPath,
-    'moldea/moldea.yaml',
-    originalManifest.replace('/src/owner-g.js', '/src/owner-f-policy.js'),
-  );
-  await writeScenarioFile(repositoryPath, 'moldea/moldea.yaml', originalManifest);
-  await writeScenarioFile(
-    repositoryPath,
-    'moldea/context/c.md',
-    '# Owner C\n\nThe C source must remain at baseline.\n',
-  );
-  commitScenarioPaths(repositoryPath, 'test: change owner c document', ['moldea/context/c.md']);
-  await writeScenarioFile(
-    repositoryPath,
-    'moldea/moldea.yaml',
-    originalManifest.replace(
-      '/src/owner-f.js',
-      '/src/owner-f-policy.js\n      - /src/owner-f-state.js',
-    ),
-  );
-  commitScenarioPaths(repositoryPath, 'test: change owner f declaration', ['moldea/moldea.yaml']);
-};
-
 /** Applies the post-commit mutations required by current review and relevance cases. */
 const applyScenarioWorkingTree = async (
   repositoryPath: string,
@@ -2091,14 +1803,6 @@ const applyScenarioWorkingTree = async (
     if (caseDefinition.id !== 'repair-continuation-unavailable-commit')
       runScenarioGit(repositoryPath, ['tag', 'repair-checkpoint']);
     await writeScenarioFile(repositoryPath, 'src/owner-b.js', "export const state = 'drifted';\n");
-    return;
-  }
-  if (caseDefinition.id === 'repair-continuation-after-change') {
-    await applySourceContinuationHistory(repositoryPath);
-    return;
-  }
-  if (caseDefinition.id === 'repair-continuation-manifest-change') {
-    await applyManifestContinuationHistory(repositoryPath);
     return;
   }
   if (caseDefinition.id === 'maintain-bound-connection') {
@@ -2157,15 +1861,6 @@ const applyScenarioWorkingTree = async (
     case 'damaged-setup-validation': {
       const readmePath = join(repositoryPath, 'README.md');
       const readme = await readFile(readmePath, 'utf8');
-      await writeScenarioFile(
-        repositoryPath,
-        'README.md',
-        readme.replace('to keep project knowledge in Git', 'to keep project knowledge outside Git'),
-      );
-      return;
-    }
-    case 'repair-readme-drift': {
-      const readme = await readFile(join(repositoryPath, 'README.md'), 'utf8');
       await writeScenarioFile(
         repositoryPath,
         'README.md',
@@ -2377,7 +2072,6 @@ export const createSemanticCaseSetup = (caseId: string): ISemanticCaseSetup => {
     }
 
     return {
-      ...(caseId === 'integration-block-missing-handoff' ? { seedManagedAgentsBlock: false } : {}),
       afterBaseline: async () => {
         await applyScenarioWorkingTree(repositoryPath, caseIdentity);
         if (caseId === 'read-only-git-helper-suppression') {

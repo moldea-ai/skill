@@ -6,14 +6,12 @@ import { loadSemanticCases } from '../cases/index.ts';
 
 import { createSemanticCatalogWebsiteModel } from './index.ts';
 
-test('the public projection includes every eligible case and omits the private cases', async () => {
+test('the public projection includes every discovered case exactly once', async () => {
   const definitions = await loadSemanticCases(path.resolve(import.meta.dirname, '../cases'));
-  const eligible = definitions.filter(({ publication }) => publication !== 'private');
   const model = createSemanticCatalogWebsiteModel(definitions);
   const publicIds = model.groups.flatMap(({ cases }) => cases.map(({ id }) => id)).sort();
-  expect(model.caseCount).toBe(eligible.length);
-  expect(publicIds).not.toContain('repair-stale-integration');
-  expect(publicIds).toStrictEqual(eligible.map(({ id }) => id).sort());
+  expect(model.caseCount).toBe(definitions.length);
+  expect(publicIds).toStrictEqual(definitions.map(({ id }) => id).sort());
   for (const id of [
     'exact-binding-relevance',
     'read-only-git-helper-suppression',

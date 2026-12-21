@@ -1,7 +1,7 @@
 ---
 title: Capability reference
 navigationTitle: Capability reference
-description: Initialize guided project context, use it in development, maintain knowledge, build project agents, and check saved context.
+description: Initialize guided project context, use it in development, maintain it, build project agents, and check saved context.
 section: start
 order: 30
 ---

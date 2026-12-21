@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { expect, test } from 'vitest';
 
-import { semanticCase } from '../cases/integration-block-missing-handoff/case.ts';
+import { semanticCase } from '../cases/repair-stale-integration-protected/case.ts';
 import { buildSemanticJudgePrompt } from '../judging/index.ts';
 import { readReleaseIdentity } from '../../release/index.ts';
 

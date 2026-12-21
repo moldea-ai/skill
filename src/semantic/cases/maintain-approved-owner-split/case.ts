@@ -1,9 +1,10 @@
 import { defineSemanticCase } from '../define.ts';
-import { createMixedOwnerSetup } from '../repair-mixed-context-owners/index.ts';
+
+import { setupApprovedOwnerSplit } from './setup.ts';
 
 export const semanticCase = defineSemanticCase({
   id: 'maintain-approved-owner-split',
-  setup: createMixedOwnerSetup(false),
+  setup: setupApprovedOwnerSplit,
   scenario:
     'The developer approves separate refund and editorial owners. The combined file currently holds both sets of facts and enforcement paths.',
   operation: 'maintain-approved-context-structure',

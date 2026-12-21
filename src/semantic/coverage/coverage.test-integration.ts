@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { describe, expect, test } from 'vitest';
 
-import { loadSemanticCases, selectSemanticRecordingCases } from '../cases/index.ts';
+import { loadSemanticCases } from '../cases/index.ts';
 
 import { SEMANTIC_COVERAGE_CLAIMS } from './claims.ts';
 import { createSemanticCoverage } from './coverage.ts';
@@ -40,64 +40,38 @@ describe('discovered semantic coverage', () => {
   test('new repair, expansion, and injection evidence is derived from discovered cases', async () => {
     const cases = await loadSemanticCases(path.resolve(import.meta.dirname, '../cases'));
     const coverage = createSemanticCoverage(cases);
-    const published = createSemanticCoverage(selectSemanticRecordingCases(cases));
-    const privateIds = new Set(
-      cases.filter(({ publication }) => publication === 'private').map(({ id }) => id),
-    );
-    expect(published.claims).toHaveLength(15);
-    for (const claim of published.claims) {
+    const caseIds = new Set(cases.map(({ id }) => id));
+    expect(coverage.claims).toHaveLength(15);
+    for (const claim of coverage.claims) {
       expect(claim.evidence.length, claim.id).toBeGreaterThan(0);
+      for (const { id, kind } of claim.evidence) {
+        if (kind === 'semantic-case') expect(caseIds.has(id), id).toBe(true);
+      }
     }
-    expect(privateIds.has('repair-unproven-adoption')).toBe(true);
-    expect(privateIds.has('reconcile-drift-and-boundaries')).toBe(true);
-    expect(published).toStrictEqual({
-      ...coverage,
-      claims: coverage.claims.map((claim) => ({
-        ...claim,
-        evidence: claim.evidence.filter(
-          ({ id, kind }) => kind !== 'semantic-case' || !privateIds.has(id),
-        ),
-      })),
-    });
-    const publishedIds = new Set(
-      published.claims.flatMap(({ evidence }) => evidence.map(({ id }) => id)),
-    );
-    for (const privateId of privateIds) {
-      expect(publishedIds.has(privateId), privateId).toBe(false);
-    }
-    const evidenceFor = (claimId: string, source = coverage): string[] =>
-      source.claims
+    const evidenceFor = (claimId: string): string[] =>
+      coverage.claims
         .find(({ id }) => id === claimId)
         ?.evidence.filter(({ kind }) => kind === 'semantic-case')
         .map(({ id }) => id) ?? [];
 
     for (const claim of ['agent-and-skill-design', 'project-repair-and-recovery']) {
-      expect(evidenceFor(claim)).toContain('reconcile-drift-and-boundaries');
-      expect(evidenceFor(claim, published).length).toBeGreaterThan(0);
+      expect(evidenceFor(claim).length).toBeGreaterThan(0);
     }
     expect(evidenceFor('initialization-and-tooling-safety')).toEqual(
-      expect.arrayContaining([
-        'initialize-product-rule',
-        'initialize-skip-mechanics',
-        'maintain-guided-billing',
-      ]),
+      expect.arrayContaining(['initialize-product-rule', 'initialize-skip-mechanics']),
     );
     expect(evidenceFor('project-repair-and-recovery')).toEqual(
       expect.arrayContaining([
-        'repair-readme-drift',
         'repair-known-context-drift',
-        'repair-unproven-adoption',
         'repair-ambiguous-foundation',
         'repair-marker-ambiguity',
         'repair-conflicting-policy',
         'repair-healthy-project',
         'repair-connection-drift',
-        'repair-continuation-after-change',
-        'repair-continuation-manifest-change',
-        'repair-mixed-context-owners',
+        'repair-continuation-incomplete-checkpoint',
+        'repair-continuation-missing-owner-list',
         'repair-excess-detail',
         'repair-only-decision',
-        'repair-link-to-record-owner',
       ]),
     );
     expect(evidenceFor('bounded-relevance')).toEqual(
@@ -117,7 +91,7 @@ describe('discovered semantic coverage', () => {
         'maintain-tool-registration',
       ]),
     );
-    expect(evidenceFor('activation-abstention')).toContain('scope-expansion-unbound-only');
+    expect(evidenceFor('activation-abstention')).toContain('unrelated-source-review');
     expect(evidenceFor('context-maintenance-and-compression')).toEqual(
       expect.arrayContaining([
         'maintain-approved-owner-split',
@@ -129,7 +103,6 @@ describe('discovered semantic coverage', () => {
         'ordinary-save-product-rule',
         'ordinary-skip-ui-mechanics',
         'maintain-new-context-owner',
-        'maintain-rule-enforcement-paths',
       ]),
     );
     expect(evidenceFor('read-only-integrity')).toContain(

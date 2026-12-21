@@ -56,7 +56,6 @@ export type ISemanticCaseDefinition = {
     repositoryEvidence: ISemanticRepositoryEvidenceDeclaration[];
   };
   operation: string;
-  publication?: 'private';
   requiredRepairGitMode?: 'continue' | 'review';
   resourceBudget: IMoldeaResourceBudget;
   scenario: string;

@@ -500,7 +500,7 @@ test('reuses version-only host changes while rejecting every other host contract
   expect(recorded).toStrictEqual(original);
 });
 
-test.each(['private', 'fixed'] as const)(
+test.each(['removed', 'fixed'] as const)(
   'saved/load identities reuse every unaffected passing quorum when one case is %s',
   async (change) => {
     const root = await mkdtemp(path.join(tmpdir(), 'moldea-roundtrip-reuse-'));
@@ -526,19 +526,20 @@ test.each(['private', 'fixed'] as const)(
     }
     const candidates = await loadSemanticReusableTrials(root);
     expect(candidates).toHaveLength(5);
-    const changed = definitions.map((definition) =>
-      definition.id !== 'changed-case'
-        ? definition
-        : change === 'private'
-          ? { ...definition, publication: 'private' as const }
-          : {
-              ...definition,
-              expected: [{ label: 'expected', criterion: 'Corrected observable requirement.' }],
-            },
-    );
+    const changed =
+      change === 'removed'
+        ? definitions.filter(({ id }) => id !== 'changed-case')
+        : definitions.map((definition) =>
+            definition.id !== 'changed-case'
+              ? definition
+              : {
+                  ...definition,
+                  expected: [{ label: 'expected', criterion: 'Corrected observable requirement.' }],
+                },
+          );
     const reused: string[] = [];
     const needsExecution: string[] = [];
-    for (const definition of changed.filter(({ publication }) => publication !== 'private')) {
+    for (const definition of changed) {
       for (const candidate of candidates.filter(({ caseId }) => caseId === definition.id)) {
         const identities = createIdentities(definition, candidate.recordedTrial);
         const selected = selectSemanticReusableTrial({
@@ -569,7 +570,7 @@ test.each(['private', 'fixed'] as const)(
     expect(needsExecution).toStrictEqual(change === 'fixed' ? ['changed-case'] : []);
     const modelBoundary: string[] = [];
     const reusedResults = await executeSemanticCases({
-      cases: changed.filter(({ publication }) => publication !== 'private'),
+      cases: changed,
       checkpoint: null,
       repositoryRoot: root,
       workerCount: 2,

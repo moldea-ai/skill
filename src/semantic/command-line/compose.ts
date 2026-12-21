@@ -78,9 +78,7 @@ const run = async (): Promise<void> => {
           resolveContainedPath(REPOSITORY_ROOT, arguments_.reviewPath),
           SemanticCompositionReviewSchema,
         );
-  const catalog = (await loadSemanticCases(CASES_ROOT)).filter(
-    ({ publication }) => publication !== 'private',
-  );
+  const catalog = await loadSemanticCases(CASES_ROOT);
   const definitions =
     arguments_.caseIds === null
       ? catalog

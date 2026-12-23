@@ -47,6 +47,7 @@ After adoption, the coding agent uses `moldea` for agent and project-grounded sk
 - [Limitations](/docs/limitations/): understand warnings, unfinished checks, large inputs, and practical next steps.
 - [Repository format](/docs/repository-format/): see how a two-file foundation grows into focused, explicit project organization.
 - [Continuous maintenance](/docs/continuous-maintenance/): keep affected truth aligned and consolidate accumulated context on request without losing unique meaning.
+- [Keep your context healthy](/docs/keep-context-healthy/): copy short prompts that find missing context.
 - [Evidence](/evidence/): inspect selected semantic results, independently recorded project runs, and scripted journeys with their source provenance.
 - [Semantic evaluation](/docs/semantic-evaluation/): inspect actor blindness, sourced scenarios, protected repository controls, coverage, and release evidence.
 - [Examples](/examples/): follow complete developer, coding-agent, and skill interactions.

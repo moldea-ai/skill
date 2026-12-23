@@ -368,20 +368,37 @@ const bandLinkClass =
           <p class="mt-5 leading-8 text-muted-foreground">
             Ask for outcomes in your own words. You don't need to mention <code class="inline-code"
               >moldea</code
-            > again. A clear correction can update established project context, and a code change can
-            select the context it affects.
+            > in everyday work. A clear correction can update established project context, and a code
+            change can select the context it affects.
           </p>
-          <ActionLink
-            class="mt-6 font-bold"
-            href={withBase('/how-it-works/', basePath)}
-            variant="link"
-          >
-            How it works
-            <ArrowRight
-              class="size-4"
-              aria-hidden="true"
-            />
-          </ActionLink>
+          <p class="mt-4 text-sm leading-7 text-muted-foreground">
+            When the agent misses something, a short prompt helps you find and save the missing
+            context.
+          </p>
+          <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <ActionLink
+              class="font-bold"
+              href={withBase('/docs/keep-context-healthy/', basePath)}
+              variant="link"
+            >
+              Prompts for missing context
+              <ArrowRight
+                class="size-4"
+                aria-hidden="true"
+              />
+            </ActionLink>
+            <ActionLink
+              class="font-bold"
+              href={withBase('/how-it-works/', basePath)}
+              variant="link"
+            >
+              How it works
+              <ArrowRight
+                class="size-4"
+                aria-hidden="true"
+              />
+            </ActionLink>
+          </div>
         </div>
         <div class="min-w-0">
           <SkillConversation ariaLabel="Developer and coding agent maintenance conversation">

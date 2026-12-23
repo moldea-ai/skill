@@ -84,6 +84,8 @@ Consolidation operates on repository-owned context.
 
 Ask **Help moldea learn the billing area** for one round limited to Billing. A whole-cent invoicing requirement can merit confirmation. The numeric type’s internal limit stays out. The coding agent shows coverage, agent status, changed files and gaps, then offers up to five numbered proposals. Accept all with **yes**, answer by number, or **skip**. Only confirmed rules, decisions, relationships and routing are saved. Final validation follows the last write.
 
+[Keep your context healthy](/docs/keep-context-healthy/) has this and other short prompts for finding missing context.
+
 ## Adoption remains explicit
 
 The managed AGENTS.md block loads the skill and routes work. The managed README block explains the integration and links to setup and project context. Further `moldea` work requires direct project relevance, including project-context questions and project-grounded skill work, an explicit operation, canonical or managed-README work, or a declared relationship. The managed-block boundary limits `moldea`-specific maintenance; it does not prevent documentation changes independently authorized by the host task. Selection does not adopt `moldea` or authorize persistence. Initialization requires explicit developer intent, and adoption is established only by the complete canonical contract.

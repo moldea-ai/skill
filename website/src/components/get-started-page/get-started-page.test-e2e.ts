@@ -141,6 +141,9 @@ test('walks through the requirements and four setup steps in order', async ({ pa
     ['/moldea/moldea.yaml', 'Unchanged'],
     ['/moldea/project.md', 'Unchanged'],
   ]);
+  await expect(
+    keepWorking.getByRole('link', { name: 'Prompts for missing context' }),
+  ).toHaveAttribute('href', toPublicPath('/docs/keep-context-healthy/'));
   await expect(keepWorking.getByRole('link', { name: 'How it works' })).toHaveAttribute(
     'href',
     toPublicPath('/how-it-works/'),

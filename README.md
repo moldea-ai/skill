@@ -35,6 +35,7 @@ Both commands install the portable skill named `moldea`. The skill ships its CLI
 | Plan an agent system                                               | [Planning agent systems](docs/planning-agent-systems.md)                                      |
 | Design agents or project-grounded Agent Skills                     | [Designing agents](docs/designing-agents.md) and [designing skills](docs/designing-skills.md) |
 | Maintain or consolidate accumulated context                        | [Continuous maintenance](docs/continuous-maintenance.md)                                      |
+| Find missing context with short prompts                            | [Keep your context healthy](docs/keep-context-healthy.md)                                     |
 | Check or fix project context and validate structure                | [Check, fix, and validate](docs/check-fix-validate.md)                                        |
 | Understand warnings, unfinished checks, and large inputs           | [Limitations](docs/limitations.md)                                                            |
 | Inspect compatibility, local tooling, and resource limits          | [Compatibility and local tooling](docs/compatibility-and-local-tooling.md)                    |

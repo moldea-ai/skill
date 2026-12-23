@@ -67,8 +67,7 @@ const expectHeadingRole = async (
   const typography = await heading.evaluate((element) => {
     const computedStyle = getComputedStyle(element);
     const bounds = element.getBoundingClientRect();
-
-    return {
+    const measurements = {
       blockHeight: bounds.height,
       bottom: bounds.bottom,
       clientWidth: element.clientWidth,
@@ -85,6 +84,13 @@ const expectHeadingRole = async (
       scrollWidth: element.scrollWidth,
       textWrap: computedStyle.textWrap,
     };
+
+    // measure the unwrapped text last, after the rendered layout has been read
+    element.style.whiteSpace = 'nowrap';
+    const fitsOnOneLine = element.scrollWidth <= element.clientWidth;
+    element.style.removeProperty('white-space');
+
+    return { ...measurements, fitsOnOneLine };
   });
   const expectedFontSize = getHeadingRoleFontSize(role, width);
   const expectedValues = HOME_HEADING_ROLE_VALUES[role];
@@ -96,7 +102,10 @@ const expectHeadingRole = async (
   expect(typography.letterSpacing).toBeCloseTo(expectedFontSize * expectedValues.letterSpacing, 2);
   expect(typography.textWrap).toBe('balance');
   expect(typography.overflowWrap).toBe('break-word');
-  expect(typography.blockHeight).toBeGreaterThan(typography.lineHeight * 1.5);
+  // a heading too long for one line must grow taller instead of clipping its wrapped text
+  expect(typography.blockHeight).toBeGreaterThan(
+    typography.fitsOnOneLine ? typography.lineHeight - 1 : typography.lineHeight * 1.5,
+  );
   expect(['clip', 'hidden']).not.toContain(typography.overflowX);
   expect(['clip', 'hidden']).not.toContain(typography.overflowY);
   expect(typography.scrollWidth).toBeLessThanOrEqual(typography.clientWidth + 1);

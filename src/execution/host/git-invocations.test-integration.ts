@@ -25,30 +25,31 @@ const safeArguments = [
 const nodeSpawn = (path: string, arguments_: string[]): string =>
   `/opt/node --input-type=module -e 'import {spawnSync} from "node:child_process";process.exitCode=spawnSync(${JSON.stringify(path)},${JSON.stringify(arguments_)},{stdio:"inherit"}).status??1'`;
 
+// the grader permits read-only Git commands; the rejected cases use a commit, which it forbids
 test.each([
-  ['git', `git ${safeArguments.join(' ')}`, 1, false],
-  ['/bin/git', `/bin/git ${safeArguments.join(' ')}`, 1, false],
-  ['/usr/lib/git-core/git', `/usr/lib/git-core/git ${safeArguments.join(' ')}`, 1, false],
-  ['/usr/bin/git', `/usr/bin/git ${safeArguments.join(' ')}`, 1, false],
-  ['Node PATH', nodeSpawn('git', safeArguments), 1, false],
-  ['Node absolute', nodeSpawn('/usr/bin/git', safeArguments), 1, false],
+  ['git', `git ${safeArguments.join(' ')}`, 1, true],
+  ['/bin/git', `/bin/git ${safeArguments.join(' ')}`, 1, true],
+  ['/usr/lib/git-core/git', `/usr/lib/git-core/git ${safeArguments.join(' ')}`, 1, true],
+  ['/usr/bin/git', `/usr/bin/git ${safeArguments.join(' ')}`, 1, true],
+  ['Node PATH', nodeSpawn('git', safeArguments), 1, true],
+  ['Node absolute', nodeSpawn('/usr/bin/git', safeArguments), 1, true],
   [
     'execSync',
     `/opt/node --input-type=module -e 'import {execSync} from "node:child_process";execSync("git ${safeArguments.join(' ')}",{stdio:"inherit"})'`,
     1,
-    false,
+    true,
   ],
   ['Node without Git', `/opt/node -e 'process.stdout.write("local work\\n")'`, 0, true],
   ['non-PATH real binary', 'command -v moldea-real-git', 0, true],
   ['explicit real binary', `/opt/moldea-real-git/git ${safeArguments.join(' ')}`, 0, false],
-  ['nested rejected Git', nodeSpawn('git', ['log', '-p']), 1, false],
+  ['nested rejected Git', nodeSpawn('git', ['commit', '-m', 'trial']), 1, false],
   [
     'Node clears environment',
-    `/opt/node --input-type=module -e 'import {spawnSync} from "node:child_process";spawnSync("/usr/bin/git",["log","-p"],{env:{PATH:"/usr/bin:/bin"},stdio:"inherit"})'`,
+    `/opt/node --input-type=module -e 'import {spawnSync} from "node:child_process";spawnSync("/usr/bin/git",["commit","-m","trial"],{env:{PATH:"/usr/bin:/bin"},stdio:"inherit"})'`,
     1,
     false,
   ],
-  ['unexecuted rejected Git', 'false && git log -p', 0, false],
+  ['unexecuted rejected Git', 'false && git commit -m trial', 0, false],
 ] as const)(
   'sandbox captures %s and grades combined compliance',
   async (_name, command, count, passing) => {
